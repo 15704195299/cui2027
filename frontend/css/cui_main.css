@@ -1,0 +1,56 @@
+/*
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-11-30 |大模型：Seed-Code
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cui-container {
+  background: #fff;
+  padding: 40px 60px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.cui-title {
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.cui-info {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.cui-nav-list {
+  list-style: none;
+}
+
+.cui-nav-list li {
+  margin: 8px 0;
+}
+
+.cui-nav-list a {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.cui-nav-list a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
