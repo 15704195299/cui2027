@@ -373,8 +373,8 @@
 
   .cui-home-notice {
     width: 100%;
-    max-width: 1100px;
-    margin: 14px auto 18px;
+    max-width: none;
+    margin: 14px 0 18px;
   }
 
   .cui-home-card {
