@@ -179,3 +179,59 @@
 ```
 - 说明：配置了 LLM_API_KEY 时调用 OpenAI 兼容大模型接口；未配置或调用失败时回退本地标签匹配。密钥不返回前端。
 - 修改时间：2026-12-07
+
+### GET /api/users/:id（新增）
+- HTTP方法：GET
+- 请求参数：路径参数 id；需管理员登录 Cookie
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "cui_id": 2, "cui_username": "reader01", "cui_role": 1 } }
+```
+- 修改时间：2026-12-07
+
+### POST /api/users（新增）
+- HTTP方法：POST
+- 请求参数（JSON）：
+```json
+{ "cui_username": "reader10", "cui_password": "reader123", "cui_role": 1 }
+```
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "id": 11 } }
+```
+- 修改时间：2026-12-07
+
+### PUT /api/users/:id（新增）
+- HTTP方法：PUT
+- 请求参数（JSON）：
+```json
+{ "cui_username": "reader10", "cui_role": 2, "cui_password": "newpass" }
+```
+- 说明：cui_password 留空则不修改密码；用户名重复时返回 code=1。
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": null }
+```
+- 修改时间：2026-12-07
+
+### GET /api/ai/status（更新）
+- HTTP方法：GET
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "configured": false, "keyless": true } }
+```
+- 说明：keyless=true 表示免密钥公开模型通道可用。
+- 修改时间：2026-12-07
+
+### POST /api/ai/recommend（更新）
+- HTTP方法：POST
+- 请求参数（JSON）：
+```json
+{ "preference": "悬疑 推理 成长", "limit": 3 }
+```
+- 响应格式（真实大模型调用成功）：
+```json
+{ "code": 0, "msg": "ok", "data": { "source": "llm", "configured": false, "provider": "pollinations", "summary": "已根据偏好完成大模型推荐", "items": [{ "id": 4, "title": "蝴蝶效应", "author": "试喻诗", "reason": "悬疑题材匹配", "score": 9 }] } }
+```
+- 说明：优先使用自有密钥调用 OpenAI 兼容接口；无密钥时真实请求免密钥公开文本模型；两者都失败才回退 source=local。
+- 修改时间：2026-12-07

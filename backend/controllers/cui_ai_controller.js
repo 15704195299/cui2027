@@ -9,7 +9,10 @@ const cuiRes = require('../config/cui_res');
 
 const cuiAiController = {
   async cuiStatus(req, res) {
-    cuiRes(res, 0, 'ok', { configured: cuiLlmService.cuiConfigured() });
+    cuiRes(res, 0, 'ok', {
+      configured: cuiLlmService.cuiConfigured(),
+      keyless: cuiLlmService.cuiKeylessAvailable()
+    });
   },
   async cuiRecommend(req, res) {
     try {

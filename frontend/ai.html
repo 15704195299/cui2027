@@ -81,7 +81,10 @@ function cuiRenderAiResult(cuiData) {
   var cuiResult = document.getElementById('cui-ai-result');
   cuiResult.className = '';
   cuiResult.textContent = '';
-  document.getElementById('cui-ai-source').textContent = cuiData.source === 'llm' ? '大模型生成' : '本地智能推荐';
+  var cuiSourceText = cuiData.source === 'llm'
+    ? ('大模型生成' + (cuiData.provider ? ' · ' + cuiData.provider : ''))
+    : '本地智能推荐';
+  document.getElementById('cui-ai-source').textContent = cuiSourceText;
 
   var cuiSummary = document.createElement('div');
   cuiSummary.className = 'cui_ai_summary';
@@ -160,10 +163,10 @@ function cuiAskAi() {
 
 CUI.api('/api/ai/status').then(function (cuiRes) {
   console.log('AI status:', cuiRes);
-  if (cuiRes.code === 0 && cuiRes.data && cuiRes.data.configured) {
-    cuiSetStatus('大模型接口已配置，可以开始推荐。');
+  if (cuiRes.code === 0 && cuiRes.data && (cuiRes.data.configured || cuiRes.data.keyless)) {
+    cuiSetStatus('大模型接口可用：' + (cuiRes.data.configured ? '已配置自有密钥' : '免密钥公开模型') + '，可以开始推荐。');
   } else {
-    cuiSetStatus('当前未配置大模型密钥，将使用本地智能推荐；配置方法见 backend/.env.example。');
+    cuiSetStatus('当前没有可用大模型接口，将使用本地智能推荐；配置方法见 backend/.env.example。');
   }
 }).catch(function (cuiError) { console.error('AI status error:', cuiError); });
 </script>

@@ -7,9 +7,50 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const CUI_DEFAULT_BASE = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+const CUI_KEYLESS_URL = 'https://text.pollinations.ai/';
 
 function cuiConfigured() {
   return Boolean(process.env.LLM_API_KEY);
+}
+
+function cuiKeylessAvailable() {
+  return true;
+}
+
+async function cuiKeylessChat(cuiPrompt) {
+  try {
+    const cuiResponse = await fetch(CUI_KEYLESS_URL + encodeURIComponent(cuiPrompt), {
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!cuiResponse.ok) return { ok: false, reason: 'HTTP_' + cuiResponse.status };
+    const cuiText = await cuiResponse.text();
+    return { ok: true, content: String(cuiText).slice(0, 4000), provider: 'pollinations' };
+  } catch (cuiError) {
+    return { ok: false, reason: String(cuiError.message || cuiError).slice(0, 160) };
+  }
+}
+
+function cuiShortlist(cuiPreference, cuiCandidates, cuiLimit) {
+  const cuiTokens = String(cuiPreference || '')
+    .split(/[，,、\s;；]+/)
+    .filter(function (cuiToken) { return cuiToken.length >= 2; })
+    .slice(0, 8);
+  return cuiCandidates.map(function (cuiBook) {
+    const cuiText = [cuiBook.cui_title, cuiBook.cui_author, cuiBook.cui_tags, cuiBook.cui_intro].join(' ');
+    const cuiHits = cuiTokens.filter(function (cuiToken) { return cuiText.indexOf(cuiToken) >= 0; });
+    const cuiRating = parseFloat(cuiBook.cui_rating_avg) || 0;
+    return { book: cuiBook, score: cuiRating * 2 + cuiHits.length * 5 };
+  }).sort(function (a, b) { return b.score - a.score; })
+    .slice(0, Math.max(8, cuiLimit * 2))
+    .map(function (cuiRow) { return cuiRow.book; });
+}
+
+function cuiBuildPrompt(cuiPreference, cuiBrief, cuiLimit) {
+  return '你是好书推荐助手。只输出 JSON，不要输出解释文字。' +
+    'JSON 格式为 {"summary":"推荐说明","items":[{"id":1,"reason":"推荐理由","score":9}]}。' +
+    'id 必须来自候选书籍，不得编造。用户阅读偏好：' + cuiPreference +
+    '。候选书籍：' + JSON.stringify(cuiBrief) +
+    '。请选择最匹配的 ' + cuiLimit + ' 本并给出简短理由。';
 }
 
 function cuiCleanJson(cuiText) {
@@ -121,41 +162,49 @@ function cuiLocalRecommend(cuiPreference, cuiCandidates, cuiLimit) {
 
 async function cuiRecommend(cuiPreference, cuiCandidates, cuiLimit) {
   const cuiLimitSafe = Math.min(5, Math.max(1, parseInt(cuiLimit) || 3));
-  if (!cuiConfigured()) {
-    return Object.assign({
-      source: 'local',
-      configured: false,
-      note: '未配置 LLM_API_KEY，已使用本地智能推荐'
-    }, cuiLocalRecommend(cuiPreference, cuiCandidates, cuiLimitSafe));
-  }
-  const cuiBrief = cuiCandidates.map(function (cuiBook) {
+  const cuiShort = cuiShortlist(cuiPreference, cuiCandidates, cuiLimitSafe);
+  const cuiBrief = cuiShort.map(function (cuiBook) {
     return {
       id: cuiBook.cui_id,
       title: cuiBook.cui_title,
       author: cuiBook.cui_author,
       tags: cuiBook.cui_tags,
-      intro: String(cuiBook.cui_intro || '').slice(0, 60),
+      intro: String(cuiBook.cui_intro || '').slice(0, 50),
       rating: cuiBook.cui_rating_avg
     };
   });
+  const cuiPrompt = cuiBuildPrompt(cuiPreference, cuiBrief, cuiLimitSafe);
   const cuiMessages = [
-    { role: 'system', content: '你是好书推荐助手。只输出 JSON，不要输出解释文字。JSON 格式为 {"summary":"推荐说明","items":[{"id":1,"reason":"推荐理由","score":9}]}。id 必须来自候选书籍，不得编造。' },
-    { role: 'user', content: '用户阅读偏好：' + cuiPreference + '\n候选书籍：' + JSON.stringify(cuiBrief) + '\n请选择最匹配的 ' + cuiLimitSafe + ' 本并给出简短理由。' }
+    { role: 'system', content: '你是好书推荐助手。只输出 JSON，不要输出解释文字。' },
+    { role: 'user', content: cuiPrompt }
   ];
-  const cuiChatResult = await cuiChat(cuiMessages);
-  const cuiParsed = cuiChatResult.ok ? cuiParseRecommendation(cuiChatResult.content, cuiCandidates, cuiLimitSafe) : null;
+
+  let cuiChatResult = { ok: false, reason: 'LLM_API_KEY_NOT_SET' };
+  if (cuiConfigured()) {
+    cuiChatResult = await cuiChat(cuiMessages);
+  }
+  if (!cuiChatResult.ok && cuiKeylessAvailable()) {
+    cuiChatResult = await cuiKeylessChat(cuiPrompt);
+  }
+  const cuiParsed = cuiChatResult.ok ? cuiParseRecommendation(cuiChatResult.content, cuiShort, cuiLimitSafe) : null;
   if (cuiParsed) {
-    return Object.assign({ source: 'llm', configured: true }, cuiParsed);
+    return Object.assign({
+      source: 'llm',
+      configured: cuiConfigured(),
+      provider: cuiChatResult.provider || 'configured'
+    }, cuiParsed);
   }
   return Object.assign({
     source: 'local',
-    configured: true,
+    configured: cuiConfigured(),
     note: '大模型调用失败，已回退本地推荐：' + cuiChatResult.reason
   }, cuiLocalRecommend(cuiPreference, cuiCandidates, cuiLimitSafe));
 }
 
 module.exports = {
   cuiConfigured,
+  cuiKeylessAvailable,
   cuiRecommend,
-  cuiChat
+  cuiChat,
+  cuiKeylessChat
 };
