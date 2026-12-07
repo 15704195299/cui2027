@@ -275,6 +275,7 @@
   <div class="page-content" id="page-users">
     <div class="page-header">
       <div><h1>👥 用户管理</h1><div class="breadcrumb">首页 / 用户管理</div></div>
+      <button class="btn btn-primary" onclick="openUserModal()">+ 新增用户</button>
     </div>
     <div class="table-card">
       <div class="table-toolbar">
@@ -334,6 +335,10 @@ var cuiPageState = {
   categories: { page: 1, pageSize: 10 },
   users: { page: 1, pageSize: 10 }
 };
+
+function cuiEscapeJs(cuiText) {
+  return String(cuiText || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
 
 function cuiResetPage(cuiKey) {
   cuiPageState[cuiKey].page = 1;
@@ -538,13 +543,16 @@ function loadUsers() {
     var html = '';
     list.forEach(function(u){
       var roleBadge = (Number(u.cui_role) === 2) ? '<span class="badge badge-admin">管理员</span>' : '<span class="badge badge-user">普通用户</span>';
+      var cuiName = cuiEscapeJs(u.cui_username);
       html += '<tr>';
       html += '<td>' + u.cui_id + '</td>';
       html += '<td>' + u.cui_username + '</td>';
       html += '<td>' + roleBadge + '</td>';
       html += '<td>' + (u.cui_created_at ? new Date(u.cui_created_at).toLocaleString('zh-CN') : '-') + '</td>';
-      html += '<td><button class="btn btn-danger" onclick="deleteUser(' + u.cui_id + ', \'' + u.cui_username + '\')">删除</button></td>';
-      html += '</tr>';
+      html += '<td>';
+      html += '<button class="btn btn-outline" style="margin-right:6px;" onclick="openUserModal(' + u.cui_id + ')">编辑</button>';
+      html += '<button class="btn btn-danger" onclick="deleteUser(' + u.cui_id + ', \'' + cuiName + '\')">删除</button>';
+      html += '</td></tr>';
     });
     document.getElementById('cui-user-tbody').innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>';
     cuiRenderPager('users', total, 'cui-user-pager');
@@ -597,6 +605,29 @@ function openCategoryModal(id) {
   }
 }
 
+function openUserModal(id) {
+  if (id) {
+    CUI.api('/api/users/' + id).then(function(res){
+      if (res.code !== 0) return;
+      openModal('编辑用户', userFormHtml(res.data || {}), { type: 'user', id: id });
+    });
+  } else {
+    openModal('新增用户', userFormHtml({}), { type: 'user' });
+  }
+}
+
+function userFormHtml(u) {
+  var cuiRole = Number(u.cui_role) === 2 ? 2 : 1;
+  var cuiName = String(u.cui_username || '').replace(/"/g, '&quot;');
+  return '' +
+    '<div class="form-row"><label>用户名</label><input id="f-username" value="' + cuiName + '"></div>' +
+    '<div class="form-row"><label>密码</label><input id="f-password" type="password" placeholder="' + (u.cui_id ? '留空则不修改' : '请输入密码') + '"></div>' +
+    '<div class="form-row"><label>角色</label><select id="f-role">' +
+    '<option value="1"' + (cuiRole === 1 ? ' selected' : '') + '>普通用户</option>' +
+    '<option value="2"' + (cuiRole === 2 ? ' selected' : '') + '>管理员</option>' +
+    '</select></div>';
+}
+
 function saveModal() {
   if (!modalState) return closeModal();
   if (modalState.type === 'novel') {
@@ -621,6 +652,21 @@ function saveModal() {
     var method2 = modalState.id ? 'PUT' : 'POST';
     CUI.api(url2, { method: method2, body: cd }).then(function(res){
       if (res.code === 0) { alert('保存成功'); closeModal(); loadCategories(); }
+      else alert('保存失败: ' + res.msg);
+    });
+  } else if (modalState.type === 'user') {
+    var ud = {
+      cui_username: document.getElementById('f-username').value.trim(),
+      cui_role: parseInt(document.getElementById('f-role').value, 10) || 1
+    };
+    var cuiPassword = document.getElementById('f-password').value;
+    if (cuiPassword) ud.cui_password = cuiPassword;
+    if (!ud.cui_username) { alert('用户名不能为空'); return; }
+    if (!modalState.id && !cuiPassword) { alert('新增用户必须填写密码'); return; }
+    var url3 = modalState.id ? '/api/users/' + modalState.id : '/api/users';
+    var method3 = modalState.id ? 'PUT' : 'POST';
+    CUI.api(url3, { method: method3, body: ud }).then(function(res){
+      if (res.code === 0) { alert('保存成功'); closeModal(); loadUsers(); }
       else alert('保存失败: ' + res.msg);
     });
   }

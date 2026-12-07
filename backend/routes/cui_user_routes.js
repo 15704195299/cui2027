@@ -13,7 +13,10 @@ cuiRouter.post('/register', cuiCtrl.cuiRegister);
 cuiRouter.post('/logout', cuiCtrl.cuiLogout);
 cuiRouter.get('/current', cuiCtrl.cuiCurrent);
 cuiRouter.get('/page', cuiAdminRequired, cuiCtrl.cuiPage);
+cuiRouter.get('/:id', cuiAdminRequired, cuiCtrl.cuiDetail);
 cuiRouter.get('/', cuiAdminRequired, cuiCtrl.cuiList);
+cuiRouter.post('/', cuiAdminRequired, cuiCtrl.cuiCreate);
+cuiRouter.put('/:id', cuiAdminRequired, cuiCtrl.cuiUpdate);
 cuiRouter.delete('/:id', cuiAdminRequired, cuiCtrl.cuiDelete);
 
 module.exports = cuiRouter;

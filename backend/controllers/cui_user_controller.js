@@ -51,6 +51,31 @@ const cuiUserController = {
     try { cuiRes(res, 0, 'ok', await cuiUserModel.cuiPage(req.query)); }
     catch (e) { cuiRes(res, 1, e.message); }
   },
+  async cuiDetail(req, res) {
+    try {
+      const user = await cuiUserModel.cuiGetById(req.params.id);
+      if (!user) return cuiRes(res, 1, '用户不存在');
+      cuiRes(res, 0, 'ok', user);
+    } catch (e) { cuiRes(res, 1, e.message); }
+  },
+  async cuiCreate(req, res) {
+    try {
+      const { cui_username, cui_password, cui_role } = req.body;
+      if (!cui_username || !cui_password) return cuiRes(res, 1, '用户名或密码不能为空');
+      const r = await cuiUserModel.cuiAdminCreate({ cui_username, cui_password, cui_role });
+      if (r.code !== 0) return cuiRes(res, 1, r.msg);
+      cuiRes(res, 0, 'ok', { id: r.id });
+    } catch (e) { cuiRes(res, 1, e.message); }
+  },
+  async cuiUpdate(req, res) {
+    try {
+      const { cui_username, cui_password, cui_role } = req.body;
+      if (!cui_username) return cuiRes(res, 1, '用户名不能为空');
+      const r = await cuiUserModel.cuiAdminUpdate(req.params.id, { cui_username, cui_password, cui_role });
+      if (r.code !== 0) return cuiRes(res, 1, r.msg);
+      cuiRes(res, 0, 'ok');
+    } catch (e) { cuiRes(res, 1, e.message); }
+  },
   async cuiList(req, res) {
     try { cuiRes(res, 0, 'ok', await cuiUserModel.cuiList()); }
     catch (e) { cuiRes(res, 1, e.message); }

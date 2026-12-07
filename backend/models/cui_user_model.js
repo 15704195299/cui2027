@@ -49,6 +49,26 @@ const cuiUserModel = {
     const [res] = await cuiPool.query('INSERT INTO cui_users (cui_username,cui_password) VALUES (?,?)', [username, cuiHashPassword(password)]);
     return { code: 0, id: res.insertId };
   },
+  async cuiAdminCreate(data) {
+    const [exist] = await cuiPool.query('SELECT cui_id FROM cui_users WHERE cui_username=?', [data.cui_username]);
+    if (exist.length > 0) return { code: 1, msg: '用户名已存在' };
+    const [res] = await cuiPool.query('INSERT INTO cui_users (cui_username,cui_password,cui_role) VALUES (?,?,?)', [data.cui_username, cuiHashPassword(data.cui_password), Number(data.cui_role) || 1]);
+    return { code: 0, id: res.insertId };
+  },
+  async cuiAdminUpdate(id, data) {
+    const [exist] = await cuiPool.query('SELECT cui_id FROM cui_users WHERE cui_username=? AND cui_id<>?', [data.cui_username, id]);
+    if (exist.length > 0) return { code: 1, msg: '用户名已存在' };
+    let cuiSql = 'UPDATE cui_users SET cui_username=?,cui_role=?';
+    const cuiArgs = [data.cui_username, Number(data.cui_role) || 1];
+    if (data.cui_password) {
+      cuiSql += ',cui_password=?';
+      cuiArgs.push(cuiHashPassword(data.cui_password));
+    }
+    cuiSql += ' WHERE cui_id=?';
+    cuiArgs.push(id);
+    await cuiPool.query(cuiSql, cuiArgs);
+    return { code: 0 };
+  },
   async cuiDelete(id) {
     await cuiPool.query('DELETE FROM cui_users WHERE cui_id = ?', [id]);
   },
