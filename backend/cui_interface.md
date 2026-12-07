@@ -108,3 +108,74 @@
 
 ---
 �޸�ʱ��: 2026-12-03 | ��ģ��: Seed-Code
+
+### GET /api/captcha
+- HTTP方法：GET
+- 请求参数：无
+- 响应格式：SVG 验证码图片；同时写入 HttpOnly Cookie `cui_captcha`（4 位数字，5 分钟有效）
+- 修改时间：2026-12-07
+
+### POST /api/users/login（更新）
+- HTTP方法：POST
+- 请求参数（JSON）：
+```json
+{ "username": "admin", "password": "admin123", "captcha": "1234" }
+```
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "id": 1, "username": "admin", "role": 2 } }
+```
+- 说明：`captcha` 必填且校验后立即失效；数据库中密码以 `cui_` 前缀加 MD5 摘要存储，明文旧数据登录时自动升级。
+- 修改时间：2026-12-07
+
+### GET /api/users/page（新增）
+- HTTP方法：GET
+- 请求参数：keyword、limit、offset；需管理员登录 Cookie
+- 请求示例：`/api/users/page?keyword=reader&limit=10&offset=0`
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "list": [{ "cui_id": 2, "cui_username": "reader01", "cui_role": 1 }], "total": 9 } }
+```
+- 修改时间：2026-12-07
+
+### GET /api/categories/page（新增）
+- HTTP方法：GET
+- 请求参数：keyword、limit、offset；需管理员登录 Cookie
+- 请求示例：`/api/categories/page?keyword=经典&limit=10&offset=0`
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "list": [{ "cui_id": 7, "cui_name": "经典" }], "total": 1 } }
+```
+- 修改时间：2026-12-07
+
+### GET /api/admin/novels（更新）
+- HTTP方法：GET
+- 请求参数：keyword、limit、offset；需管理员登录 Cookie
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "list": [{ "cui_id": 1, "cui_title": "斗破苍穹" }], "total": 43 } }
+```
+- 说明：`data` 由原来的数组改为 `{list,total}` 分页结构；所有 `/api/admin/*` 接口及用户/分类写接口均需管理员身份。
+- 修改时间：2026-12-07
+
+### GET /api/ai/status
+- HTTP方法：GET
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "configured": false } }
+```
+- 说明：configured 表示后端是否已配置 LLM_API_KEY。
+- 修改时间：2026-12-07
+
+### POST /api/ai/recommend
+- HTTP方法：POST
+- 请求参数（JSON）：
+```json
+{ "preference": "喜欢悬疑推理和成长题材", "limit": 3 }
+```
+- 响应格式：
+```json
+{ "code": 0, "msg": "ok", "data": { "source": "local", "configured": false, "summary": "已按偏好关键词与评分完成本地智能筛选。", "items": [{ "id": 4, "title": "蝴蝶效应", "author": "冯贺", "reason": "匹配偏好「悬疑」，评分 4.5", "score": 14.0 }] } }
+```
+- 说明：配置了 LLM_API_KEY 时调用 OpenAI 兼容大模型接口；未配置或调用失败时回退本地标签匹配。密钥不返回前端。
+- 修改时间：2026-12-07
