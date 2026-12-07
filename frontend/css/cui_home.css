@@ -1,0 +1,448 @@
+/*
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+首页仿图专属样式
+*/
+
+.cui-home {
+  background: #f7f7f7;
+  padding-bottom: 67px;
+}
+
+.cui-home-header {
+  background: #fff;
+}
+
+.cui-status-bar {
+  display: block;
+  width: 100%;
+  height: 49px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.cui-home-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 13px 18px 8px;
+  color: #8d8d8d;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 18px;
+}
+
+.cui-home-top .cui-home-top-active {
+  color: #222;
+  font-size: 21px;
+}
+
+.cui-home-search {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #4a4a4a;
+  border-radius: 50%;
+  position: relative;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.cui-home-search::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: -3px;
+  width: 11px;
+  height: 2px;
+  background: #4a4a4a;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.cui-home-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 18px 15px;
+  color: #969696;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cui-home-tabs::-webkit-scrollbar { display: none; }
+
+.cui-home-tab {
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cui-home-tab.cui-home-tab-active {
+  color: #252525;
+  font-size: 17px;
+}
+
+.cui-home-tab.cui-home-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1px;
+  bottom: -6px;
+  height: 4px;
+  border-radius: 4px;
+  background: #71d6cd;
+}
+
+.cui-home-main {
+  padding-top: 8px;
+}
+
+.cui-home-banner {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 0 14px;
+  aspect-ratio: 1020 / 270;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #eef3ff;
+}
+
+.cui-home-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cui-home-quick {
+  position: relative;
+  margin: 16px 14px 0;
+  width: calc(100% - 28px);
+  height: auto;
+  aspect-ratio: 1080 / 240;
+  overflow: hidden;
+}
+
+.cui-home-quick img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cui-home-quick-links {
+  position: absolute;
+  inset: 0 0 21px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.cui-home-quick-links a {
+  display: block;
+  font-size: 0;
+}
+
+.cui-home-notice {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 5px 14px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cui-home-notice img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cui-home-card {
+  margin: 0 0 8px;
+  padding: 17px 14px 16px;
+  background: #fff;
+}
+
+.cui-home-card-title {
+  margin: 0 0 14px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+.cui-home-book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px 9px;
+}
+
+.cui-home-book {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.cui-home-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #f1f1f1;
+}
+
+.cui-home-book-name,
+.cui-home-book-author {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+
+.cui-home-book-name {
+  margin-top: 6px;
+  color: #383838;
+  font-size: 13px;
+}
+
+.cui-home-book-author {
+  margin-top: 1px;
+  color: #a9a9a9;
+  font-size: 11px;
+}
+
+.cui-home-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cui-home-list-item {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.cui-home-list-cover {
+  width: 68px;
+  height: 90px;
+  flex: 0 0 68px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #f1f1f1;
+}
+
+.cui-home-list-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.cui-home-list-name {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  color: #303030;
+  line-height: 1.3;
+}
+
+.cui-home-list-desc {
+  margin-top: 5px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 12px;
+  color: #8f8f8f;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cui-home-list-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.cui-home-list-author {
+  color: #9a9a9a;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 11px;
+}
+
+.cui-home-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f6f6f6;
+  color: #a2a2a2;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cui-home-list-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.cui-home-action {
+  padding: 9px 0;
+  border: none;
+  border-radius: 5px;
+  background: #f5f6fa;
+  color: #777;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cui-home-end {
+  height: 8px;
+  background: #f7f7f7;
+}
+
+@media (min-width: 768px) {
+  .cui-home {
+    padding-bottom: 74px;
+  }
+
+  .cui-status-bar {
+    display: none;
+  }
+
+  .cui-home-header {
+    padding-top: 14px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .cui-home-top,
+  .cui-home-tabs {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: clamp(24px, 5vw, 72px);
+    padding-right: clamp(24px, 5vw, 72px);
+  }
+
+  .cui-home-top {
+    padding-top: 16px;
+    padding-bottom: 8px;
+    font-size: 22px;
+  }
+
+  .cui-home-top .cui-home-top-active {
+    font-size: 26px;
+  }
+
+  .cui-home-tabs {
+    gap: 34px;
+    padding-top: 4px;
+    padding-bottom: 18px;
+    font-size: 18px;
+  }
+
+  .cui-home-tab.cui-home-tab-active {
+    font-size: 20px;
+  }
+
+  .cui-home-main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 22px clamp(24px, 5vw, 72px) 100px;
+  }
+
+  .cui-home-banner {
+    width: 100%;
+    margin: 0;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+  .cui-home-quick {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 240;
+    margin: 22px 0 0;
+  }
+
+  .cui-home-quick-links {
+    inset: 0 0 22%;
+  }
+
+  .cui-home-notice {
+    width: 100%;
+    max-width: 1100px;
+    margin: 14px auto 18px;
+  }
+
+  .cui-home-card {
+    margin-bottom: 16px;
+    padding: 28px 30px;
+    border-radius: 12px;
+  }
+
+  .cui-home-card-title {
+    margin-bottom: 22px;
+    font-size: 24px;
+  }
+
+  .cui-home-book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 22px;
+  }
+
+  .cui-home-book-name {
+    font-size: 17px;
+  }
+
+  .cui-home-book-author {
+    font-size: 14px;
+  }
+
+  .cui-home-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .cui-home-list-cover {
+    width: 96px;
+    height: 128px;
+    flex-basis: 96px;
+  }
+
+  .cui-home-list-name {
+    font-size: 19px;
+  }
+
+  .cui-home-list-desc {
+    font-size: 15px;
+  }
+
+  .cui-home-list-author {
+    font-size: 14px;
+  }
+
+  .cui-home-pill {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+
+  .cui-home-list-actions {
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .cui-home-action {
+    padding: 11px 0;
+    font-size: 16px;
+  }
+
+  .cui-home-end {
+    display: none;
+  }
+}

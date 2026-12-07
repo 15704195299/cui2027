@@ -1,0 +1,264 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+书库列表页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>书库 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+</head>
+<body>
+<canvas id="cui-canvas-bg"></canvas>
+
+<div class="cui-mobile">
+  <div class="cui-header">
+    <div class="cui-back" onclick="history.back()">‹</div>
+    <div class="cui-title">📚 全部书库</div>
+    <div class="cui-search-icon" onclick="CUI.go('search.html')">🔍</div>
+  </div>
+
+  <div class="cui-tabs">
+    <div class="cui-tab active" data-sort="default">📖 综合</div>
+    <div class="cui-tab" data-sort="hot">🔥 热门</div>
+    <div class="cui-tab" data-sort="score">⭐ 评分</div>
+    <div class="cui-tab" data-sort="latest">🆕 最新</div>
+  </div>
+
+  <div style="padding:10px 16px;overflow-x:auto;">
+    <div id="cui-cat-filter" style="display:flex;gap:8px;">
+      <span class="cui-filter-chip active" data-id="0">全部</span>
+    </div>
+  </div>
+
+  <div class="cui-book-list" id="cui-book-list">
+    <div class="cui-loading">加载中...</div>
+  </div>
+
+  <div id="cui-load-more" style="text-align:center;padding:16px;color:var(--cui-text-gray);font-size:12px;"></div>
+
+  <div class="cui-tabbar" data-cui-active="store">
+    <a class="cui-tabbar-item" href="bookshelf.html" aria-label="书架"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5 0 4 .8 5 2v11c-1-1.3-2.5-2-5-2z"/><path d="M20 5.5c-2.5 0-4 .8-5 2v11c1-1.3 2.5-2 5-2z"/><path d="M6.4 9h1.4M6.4 11.5h1.4"/></svg></span><span class="cui-tabbar-label">书架</span></a>
+    <a class="cui-tabbar-item active" href="index.html" aria-label="书城"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 14c1.2 1.3 3.8 1.3 5 0"/></svg></span><span class="cui-tabbar-label">书城</span></a>
+    <a class="cui-tabbar-item" href="pond.html" aria-label="鱼塘"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M15 9v5.4c0 1.5-1 2.6-2.5 2.6S10 16 10 14.5 11.2 12 13 12h2"/><path d="M19 12a7 7 0 0 0-7-7"/></svg></span><span class="cui-tabbar-label">鱼塘</span></a>
+    <a class="cui-tabbar-item" href="profile.html" aria-label="我的"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4"/><circle class="cui-nav-dot" cx="9" cy="11" r="1"/><circle class="cui-nav-dot" cx="15" cy="11" r="1"/><path d="M9.5 15c1.3 1.1 3.7 1.1 5 0"/></svg></span><span class="cui-tabbar-label">我的</span></a>
+  </div>
+</div>
+
+<style>
+  .cui-filter-chip {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    background: #fff;
+    border-radius: 14px;
+    font-size: 12px;
+    color: var(--cui-text-gray);
+    border: 1px solid var(--cui-border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cui-filter-chip.active {
+    background: var(--cui-primary);
+    color: #fff;
+    border-color: var(--cui-primary);
+  }
+</style>
+
+<script src="js/cui_common.js"></script>
+<script src="js/cui_catalog.js"></script>
+<script>
+CUI.renderCanvas('cui-canvas-bg');
+
+var cuiParams = new URLSearchParams(location.search);
+var cuiIsCatalog = cuiParams.get('catalog') === '1';
+var cuiCategoryId = 0;
+var cuiSort = cuiParams.get('sort') || 'default';
+var cuiOffset = 0;
+var cuiLimit = 10;
+
+var cuiGroupNames = {
+  weekly: '本周力荐', selling: '畅销热榜', rising: '人气飙升', short: '短篇完结', new: '新秀飙升'
+};
+
+function cuiSetTitle(cuiText) {
+  document.querySelector('.cui-title').textContent = cuiText;
+}
+
+function cuiGetStaticBooks() {
+  var cuiBooks = cuiCatalog.slice();
+  var cuiGroup = cuiParams.get('group');
+  var cuiCategory = cuiParams.get('category');
+  var cuiStatus = cuiParams.get('status');
+  var cuiFree = cuiParams.get('free');
+  var cuiBooklist = cuiParams.get('booklist') || cuiParams.get('tag');
+  var cuiAudio = cuiParams.get('audio');
+
+  if (cuiGroup) cuiBooks = cuiBooks.filter(function (b) { return b.cui_group === cuiGroup; });
+  if (cuiCategory) cuiBooks = cuiBooks.filter(function (b) { return b.cui_category === cuiCategory; });
+  if (cuiStatus === '2') cuiBooks = cuiBooks.filter(function (b) { return b.cui_finished; });
+  if (cuiFree === '1') cuiBooks = cuiBooks.filter(function (b) { return b.cui_free; });
+  if (cuiBooklist === '1' || cuiBooklist === '书单') cuiBooks = cuiBooks.filter(function (b) { return b.cui_booklist; });
+  if (cuiAudio === '1') cuiBooks = [];
+
+  if (cuiSort === 'hot' || cuiSort === 'score') {
+    cuiBooks.sort(function (a, b) { return b.cui_rating - a.cui_rating; });
+  } else if (cuiSort === 'latest' || cuiSort === 'new') {
+    cuiBooks.reverse();
+  }
+  return cuiBooks;
+}
+
+function cuiRenderStaticChips() {
+  var cuiCategories = ['言情', '纯爱', '原创', '百合', '同人', '经典'];
+  var cuiCurrent = cuiParams.get('category') || '';
+  var cuiHtml = '<span class="cui-filter-chip' + (cuiCurrent ? '' : ' active') + '" data-id="">全部</span>';
+  cuiCategories.forEach(function (c) {
+    cuiHtml += '<span class="cui-filter-chip' + (c === cuiCurrent ? ' active' : '') + '" data-id="' + c + '">' + c + '</span>';
+  });
+  document.getElementById('cui-cat-filter').innerHTML = cuiHtml;
+  document.querySelectorAll('.cui-filter-chip').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var cuiNext = new URLSearchParams(location.search);
+      if (el.dataset.id) cuiNext.set('category', el.dataset.id);
+      else cuiNext.delete('category');
+      location.href = 'list.html?' + cuiNext.toString();
+    });
+  });
+}
+
+function cuiRenderStaticBooks() {
+  var cuiBooks = cuiGetStaticBooks();
+  var cuiGroup = cuiParams.get('group');
+  var cuiTitle = '';
+  if (cuiGroup && cuiGroupNames[cuiGroup]) cuiTitle = cuiGroupNames[cuiGroup];
+  else if (cuiParams.get('category')) cuiTitle = cuiParams.get('category') + '小说';
+  else if (cuiParams.get('status') === '2') cuiTitle = '完结精选';
+  else if (cuiParams.get('free') === '1') cuiTitle = '免费好书';
+  else if (cuiParams.get('booklist') || cuiParams.get('tag')) cuiTitle = '精选书单';
+  else if (cuiParams.get('audio') === '1') cuiTitle = '有声小说';
+  else if (cuiSort === 'hot') cuiTitle = '热门榜单';
+  else cuiTitle = '全部书库';
+  cuiSetTitle('📚 ' + cuiTitle);
+
+  var cuiEmptyText = cuiParams.get('audio') === '1' ? '暂无有声书' : (cuiParams.get('category') === '百合' ? '暂无百合分类书籍' : '暂无符合条件的书籍');
+  if (!cuiBooks.length) {
+    document.getElementById('cui-book-list').innerHTML = '<div class="cui-empty"><div class="cui-empty-icon">📭</div>' + cuiEmptyText + '</div>';
+    document.getElementById('cui-load-more').textContent = '—— 到底了 ——';
+    return;
+  }
+  var cuiHtml = '';
+  cuiBooks.forEach(function (b) {
+    cuiHtml += '<div class="cui-book-item" onclick="CUI.go(\'detail.html?key=' + b.cui_key + '\')">';
+    cuiHtml += '<img class="cui-book-cover" src="' + b.cui_cover + '" alt="' + b.cui_title + '" style="object-fit:cover;">';
+    cuiHtml += '<div class="cui-book-info">';
+    cuiHtml += '<h4>' + b.cui_title + '</h4>';
+    cuiHtml += '<div class="cui-book-meta">' + b.cui_author + ' · ' + b.cui_category + '</div>';
+    cuiHtml += '<div class="cui-book-intro">' + b.cui_intro + '</div>';
+    cuiHtml += '<div class="cui-book-tags"><span class="cui-book-tag">⭐ ' + b.cui_rating + '</span><span class="cui-book-tag">📖 ' + b.cui_words + '</span></div>';
+    cuiHtml += '</div></div>';
+  });
+  document.getElementById('cui-book-list').innerHTML = cuiHtml;
+  document.getElementById('cui-load-more').textContent = '—— 到底了 ——';
+}
+
+function loadCategories() {
+  return CUI.api('/api/categories').then(function (res) {
+    if (res.code === 0) {
+      var html = '<span class="cui-filter-chip active" data-id="0">全部</span>';
+      res.data.forEach(function (c) {
+        html += '<span class="cui-filter-chip" data-id="' + c.cui_id + '">' + c.cui_name + '</span>';
+      });
+      document.getElementById('cui-cat-filter').innerHTML = html;
+      document.querySelectorAll('.cui-filter-chip').forEach(function (el) {
+        el.addEventListener('click', function () {
+          document.querySelectorAll('.cui-filter-chip').forEach(function (e) { e.classList.remove('active'); });
+          el.classList.add('active');
+          cuiCategoryId = parseInt(el.dataset.id);
+          cuiOffset = 0;
+          loadBooks(true);
+        });
+      });
+    }
+  });
+}
+
+function loadBooks(reset) {
+  if (reset) document.getElementById('cui-book-list').innerHTML = '<div class="cui-loading">加载中...</div>';
+  var url = '/api/novels?limit=' + cuiLimit + '&offset=' + cuiOffset;
+  if (cuiCategoryId > 0) url += '&category_id=' + cuiCategoryId;
+  CUI.api(url).then(function (res) {
+    console.log('list:', res);
+    if (res.code !== 0) return;
+    var list = res.data.list || [];
+    if (list.length === 0) {
+      document.getElementById('cui-book-list').innerHTML = '<div class="cui-empty"><div class="cui-empty-icon">📭</div>暂无书籍</div>';
+      return;
+    }
+    var html = reset ? '' : document.getElementById('cui-book-list').innerHTML;
+    list.forEach(function (n) {
+      var cov = CUI.cover(n.cui_title);
+      html += '<div class="cui-book-item" onclick="CUI.go(\'detail.html?id=' + n.cui_id + '\')">';
+      html += '<div class="cui-book-cover" style="background:' + cov.bg + ';">' + n.cui_title + '</div>';
+      html += '<div class="cui-book-info">';
+      html += '<h4>' + n.cui_title + '</h4>';
+      html += '<div class="cui-book-meta">' + n.cui_author + (n.cui_category_name ? ' · ' + n.cui_category_name : '') + '</div>';
+      html += '<div class="cui-book-intro">' + (n.cui_intro || '暂无简介') + '</div>';
+      html += '<div class="cui-book-tags"><span class="cui-book-tag">⭐ ' + (n.cui_rating_avg || 0) + '</span><span class="cui-book-tag">📖 ' + (n.cui_word_count || 0) + '字</span></div>';
+      html += '</div></div>';
+    });
+    document.getElementById('cui-book-list').innerHTML = html;
+    cuiOffset += list.length;
+    if (cuiOffset >= res.data.total) {
+      document.getElementById('cui-load-more').textContent = '—— 到底了 ——';
+    } else {
+      document.getElementById('cui-load-more').textContent = '上拉加载更多';
+    }
+  });
+}
+
+document.querySelectorAll('.cui-tab').forEach(function (el) {
+  el.addEventListener('click', function () {
+    document.querySelectorAll('.cui-tab').forEach(function (e) { e.classList.remove('active'); });
+    el.classList.add('active');
+    cuiSort = el.dataset.sort;
+    if (cuiIsCatalog) {
+      var cuiNext = new URLSearchParams(location.search);
+      if (cuiSort === 'default') cuiNext.delete('sort');
+      else cuiNext.set('sort', cuiSort);
+      location.href = 'list.html?' + cuiNext.toString();
+      return;
+    }
+    cuiOffset = 0;
+    loadBooks(true);
+  });
+});
+
+if (cuiIsCatalog) {
+  document.querySelectorAll('.cui-tab').forEach(function (el) {
+    el.classList.toggle('active', el.dataset.sort === cuiSort || (cuiSort === 'new' && el.dataset.sort === 'latest'));
+  });
+  cuiRenderStaticChips();
+  cuiRenderStaticBooks();
+} else {
+  loadCategories().then(function () {
+    var preCat = new URLSearchParams(location.search).get('category_id');
+    if (preCat) {
+      cuiCategoryId = parseInt(preCat);
+      var chips = document.querySelectorAll('.cui-filter-chip');
+      chips.forEach(function (c) { c.classList.toggle('active', parseInt(c.dataset.id) === cuiCategoryId); });
+    }
+    loadBooks(true);
+  });
+
+  window.addEventListener('scroll', function () {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+      loadBooks(false);
+    }
+  });
+}
+</script>
+</body>
+</html>

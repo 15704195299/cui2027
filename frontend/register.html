@@ -1,0 +1,82 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+注册页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <style>
+    .cui-auth-bg { background: #f7f7f7; min-height: 100vh; display: flex; flex-direction: column; }
+    .cui-auth-logo { text-align: center; padding: 50px 24px 30px; color: #2f2f2f; }
+    .cui-auth-logo .cui-big-icon { font-size: 50px; margin-bottom: 8px; }
+    .cui-auth-logo h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; font-family: "STKaiti", "KaiTi", "楷体", serif; }
+    .cui-auth-card { background: #fff; margin: 0 20px; border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); flex: 1; }
+    .cui-form-input { width: 100%; padding: 12px 14px; border: 1px solid var(--cui-border); border-radius: 10px; font-size: 15px; outline: none; font-family: inherit; background: #fafafa; margin-bottom: 14px; }
+    .cui-form-input:focus { border-color: var(--cui-primary); background: #fff; }
+    .cui-form-submit { width: 100%; padding: 13px; background: var(--cui-primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .cui-auth-footer { text-align: center; padding: 20px; color: #8a8a8a; font-size: 13px; }
+    .cui-auth-footer a { color: var(--cui-primary-dark); text-decoration: underline; }
+    .cui-error { color: #e74c3c; font-size: 13px; text-align: center; margin: 8px 0; }
+    .cui-success { color: #22c55e; font-size: 13px; text-align: center; margin: 8px 0; }
+  </style>
+</head>
+<body>
+<canvas id="cui-canvas-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:0.3;"></canvas>
+
+<div class="cui-mobile cui-auth-bg">
+  <div class="cui-auth-logo">
+    <div class="cui-big-icon">📝</div>
+    <h1>注册新账号</h1>
+  </div>
+
+  <div class="cui-auth-card">
+    <input type="text" id="cui-username" class="cui-form-input" placeholder="请输入用户名">
+    <input type="password" id="cui-password" class="cui-form-input" placeholder="请输入密码（至少6位）">
+    <input type="password" id="cui-password2" class="cui-form-input" placeholder="请再次确认密码">
+    <div id="cui-msg" class="cui-error" style="display:none;"></div>
+    <button class="cui-form-submit" onclick="doRegister()">注 册</button>
+  </div>
+
+  <div class="cui-auth-footer">
+    已有账号？<a href="login.html">立即登录</a> · <a href="index.html">返回首页</a>
+  </div>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script>
+CUI.renderCanvas('cui-canvas-bg');
+
+function showMsg(text, ok) {
+  var el = document.getElementById('cui-msg');
+  el.textContent = text;
+  el.style.display = text ? 'block' : 'none';
+  el.className = ok ? 'cui-success' : 'cui-error';
+}
+
+function doRegister() {
+  var username = document.getElementById('cui-username').value.trim();
+  var password = document.getElementById('cui-password').value;
+  var password2 = document.getElementById('cui-password2').value;
+  if (!username || !password) return showMsg('请填写用户名和密码');
+  if (password.length < 6) return showMsg('密码至少6位');
+  if (password !== password2) return showMsg('两次密码不一致');
+  showMsg('');
+  CUI.api('/api/users/register', { method: 'POST', body: { username: username, password: password } })
+    .then(function (res) {
+      console.log('register:', res);
+      if (res.code === 0) {
+        showMsg('注册成功！即将跳转到登录页', true);
+        setTimeout(function () { CUI.go('login.html'); }, 1500);
+      } else {
+        showMsg(res.msg);
+      }
+    }).catch(function () { showMsg('网络错误'); });
+}
+</script>
+</body>
+</html>

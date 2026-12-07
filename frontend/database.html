@@ -1,0 +1,274 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-11-30 |大模型：Seed-Code
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 - 崔溢文</title>
+  <link rel="stylesheet" href="css/cui_main.css">
+  <style>
+    .cui-form-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 40px 50px;
+      max-width: 520px;
+      margin: 60px auto;
+    }
+    .cui-form-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, #fff, #c0c4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cui-form-group {
+      margin-bottom: 22px;
+    }
+    .cui-form-group label {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .cui-form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cui-form-group input::placeholder { color: rgba(255, 255, 255, 0.35); }
+    .cui-form-group input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+    }
+    .cui-form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .cui-btn {
+      flex: 1;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .cui-btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    .cui-btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(102, 126, 234, 0.5); }
+    .cui-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cui-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .cui-btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+    .cui-result {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .cui-result-show { display: block; }
+    .cui-result-success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+    .cui-result-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .cui-back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .cui-back-link a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+    .cui-back-link a:hover { color: #fff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <canvas id="cui-canvas-bg"></canvas>
+
+  <div class="cui-wrapper">
+    <div class="cui-form-card">
+      <h2 class="cui-form-title">MySQL 数据库连接测试</h2>
+      <form id="cui-db-form" autocomplete="off">
+        <div class="cui-form-group">
+          <label>用户名</label>
+          <input type="text" id="cui-username" value="root" placeholder="请输入 MySQL 用户名">
+        </div>
+        <div class="cui-form-group">
+          <label>密码</label>
+          <input type="password" id="cui-password" value="root" placeholder="请输入 MySQL 密码">
+        </div>
+        <div class="cui-form-actions">
+          <button type="submit" class="cui-btn cui-btn-primary" id="cui-submit-btn">连接数据库</button>
+          <button type="reset" class="cui-btn cui-btn-secondary" id="cui-reset-btn">重置</button>
+        </div>
+      </form>
+      <div id="cui-result" class="cui-result"></div>
+      <div class="cui-back-link">
+        <a href="index.html">← 返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var cuiCanvas = document.getElementById('cui-canvas-bg');
+    var cuiCtx = cuiCanvas.getContext('2d');
+    var cuiParticles = [];
+    var cuiConnectDist = 130;
+
+    function cuiResize() {
+      cuiCanvas.width = window.innerWidth;
+      cuiCanvas.height = window.innerHeight;
+    }
+    cuiResize();
+    window.addEventListener('resize', cuiResize);
+
+    function cuiParticle() {
+      this.x = Math.random() * cuiCanvas.width;
+      this.y = Math.random() * cuiCanvas.height;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.r = Math.random() * 2 + 1;
+    }
+
+    for (var i = 0; i < 80; i++) { cuiParticles.push(new cuiParticle()); }
+
+    var cuiMouse = { x: null, y: null };
+    cuiCanvas.addEventListener('mousemove', function (e) { cuiMouse.x = e.clientX; cuiMouse.y = e.clientY; });
+    cuiCanvas.addEventListener('mouseleave', function () { cuiMouse.x = null; cuiMouse.y = null; });
+
+    (function cuiAnimate() {
+      cuiCtx.clearRect(0, 0, cuiCanvas.width, cuiCanvas.height);
+      for (var i = 0; i < cuiParticles.length; i++) {
+        var p = cuiParticles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > cuiCanvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > cuiCanvas.height) p.vy *= -1;
+        cuiCtx.beginPath();
+        cuiCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cuiCtx.fillStyle = 'rgba(180, 200, 255, 0.85)';
+        cuiCtx.fill();
+        if (cuiMouse.x !== null) {
+          var dx = cuiMouse.x - p.x, dy = cuiMouse.y - p.y;
+          var distM = Math.sqrt(dx * dx + dy * dy);
+          if (distM < cuiConnectDist + 60) {
+            cuiCtx.beginPath();
+            cuiCtx.moveTo(p.x, p.y); cuiCtx.lineTo(cuiMouse.x, cuiMouse.y);
+            cuiCtx.strokeStyle = 'rgba(180, 200, 255,' + (1 - distM / (cuiConnectDist + 60)) * 0.6 + ')';
+            cuiCtx.lineWidth = 1; cuiCtx.stroke();
+          }
+        }
+        for (var j = i + 1; j < cuiParticles.length; j++) {
+          var p2 = cuiParticles[j];
+          var dx2 = p.x - p2.x, dy2 = p.y - p2.y;
+          var dist = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+          if (dist < cuiConnectDist) {
+            cuiCtx.beginPath();
+            cuiCtx.moveTo(p.x, p.y); cuiCtx.lineTo(p2.x, p2.y);
+            cuiCtx.strokeStyle = 'rgba(180, 200, 255,' + (1 - dist / cuiConnectDist) * 0.35 + ')';
+            cuiCtx.lineWidth = 0.8; cuiCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(cuiAnimate);
+    })();
+  })();
+
+  (function () {
+    var cuiForm = document.getElementById('cui-db-form');
+    var cuiResult = document.getElementById('cui-result');
+    var cuiSubmitBtn = document.getElementById('cui-submit-btn');
+
+    function cuiShowResult(code, msg, data) {
+      cuiResult.className = 'cui-result cui-result-show ' + (code === 0 ? 'cui-result-success' : 'cui-result-error');
+      var cuiText = msg;
+      if (data) {
+        cuiText += '\n\n详细信息：\n';
+        cuiText += '  MySQL 版本：' + (data.mysqlVersion || '-') + '\n';
+        cuiText += '  连接主机：' + (data.host || '-') + '\n';
+        cuiText += '  连接时间：' + (data.connectedAt || '-');
+      }
+      cuiResult.textContent = cuiText;
+    }
+
+    cuiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cuiUsername = document.getElementById('cui-username').value.trim();
+      var cuiPassword = document.getElementById('cui-password').value;
+      if (!cuiUsername) {
+        cuiShowResult(1, '错误：用户名不能为空');
+        return;
+      }
+
+      cuiSubmitBtn.disabled = true;
+      cuiSubmitBtn.textContent = '连接中...';
+      cuiResult.className = 'cui-result';
+      cuiResult.textContent = '';
+
+      fetch('/api/db/test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: cuiUsername, password: cuiPassword })
+      })
+      .then(function (cuiRes) { return cuiRes.json(); })
+      .then(function (cuiData) {
+        console.log('数据库连接测试结果：', cuiData);
+        cuiShowResult(cuiData.code, cuiData.msg, cuiData.data);
+      })
+      .catch(function (cuiErr) {
+        console.error('请求失败：', cuiErr);
+        cuiShowResult(1, '请求失败：无法连接到后端服务');
+      })
+      .finally(function () {
+        cuiSubmitBtn.disabled = false;
+        cuiSubmitBtn.textContent = '连接数据库';
+      });
+    });
+
+    document.getElementById('cui-reset-btn').addEventListener('click', function () {
+      cuiResult.className = 'cui-result';
+      cuiResult.textContent = '';
+    });
+  })();
+  </script>
+</body>
+</html>

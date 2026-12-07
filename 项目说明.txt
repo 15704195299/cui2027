@@ -1,0 +1,193 @@
+ ## 结论
+
+**项目定位**：移动端好书推荐展示网站，后端选**路径 B（Supabase）**。AI LLM 功能采用**“AI 阅读助手·章节速读与问答”**，算法采用**“基于阅读行为的混合推荐（Item-CF + 内容标签相似度）”**。两者均可在指导书评分项 14（LLM 调用）和评分项 18（扩展技术）中拿满 5 分，且与“好书阅读”场景强绑定，答辩时有真实业务可讲。
+
+---
+
+## 一、项目总体定位
+
+| 项 | 内容 |
+|---|---|
+| 项目名称 | 好书推荐展示网站（移动端） |
+| 端 | 移动端（375px 基准，Flex/Grid 布局，不要求响应式） |
+| 后端路径 | **路径 B：Supabase**（真实数据库 + Edge Functions，评分项 10 不扣分） |
+| 命名前缀 | 以本人姓名拼音为准（下文以 `zhangsan` 代指） |
+| 核心业务 | 浏览书库 → 分类/搜索 → 阅读章节 → 加入书架/评分 → 个人中心；后台管理小说、分类、用户、评论；仪表盘图表；AI 阅读助手 |
+
+路径 B 的优势：Supabase 提供 Postgres 数据库、Auth 登录、Edge Functions 服务端逻辑，API Key 可存于 Secrets 不暴露前端，满足“密钥不暴露”的评分要求。
+
+---
+
+## 二、AI LLM 应用功能设计（评分项 14，满分策略）
+
+### 推荐方案：**AI 阅读助手 —— 章节速读 + 全书问答**
+
+**功能定位**：用户在阅读页/详情页点击“AI 助手”，可选择：
+1. **本章速读**：对当前章节内容生成 100 字以内摘要，帮助快速了解本章要点。
+2. **全书问答**：针对当前小说提问（如“主角目前修为是什么境界？”“第 3 章出现的玉佩有什么伏笔？”），AI 基于已读章节上下文回答。
+
+该设计对标华为阅读“小艺·阅读助手”的找书/问答能力逻辑，但轻量化为课程项目可落地的版本。
+
+**技术实现（路径 B，密钥安全）**：
+1. 在 Supabase Edge Function 中编写 `zhangsan_ai_reading_assistant`，API Key 存于 Supabase Secrets（`supabase secrets set`），前端仅调用函数 URL。
+2. 前端 `js/zhangsan_ai.js` 调用 `supabase.functions.invoke('zhangsan_ai_reading_assistant', { body: { action, novelId, chapterId, question } })`。
+3. Edge Function 内部流程：
+   - `action === 'summary'`：查当前章节正文 → 组装 Prompt → 调用大模型（推荐阿里云百炼 qwen-turbo 或火山引擎豆包，均有免费额度）→ 返回摘要文本。
+   - `action === 'qa'`：查该小说当前用户已读章节正文 + 用户问题 → 组装 Prompt → 调用大模型 → 返回回答。
+4. **降级策略**：API 额度耗尽或超时，前端回退到“本章字数/阅读进度提示”或“暂无法回答，请稍后重试”，保证演示不翻车。
+
+**Prompt 示例（写入提示词记录）**：
+```
+你是好书阅读助手。用户正在读《{title}》第{chapterNo}章。
+章节正文：{content}（截断至3000字）
+用户问题：{question}
+请基于以上内容回答，不超过150字，不要编造正文没有的信息。
+```
+
+**为什么能拿满分**：真实调用（非形式化）✅；与项目核心功能（阅读）深度耦合 ✅；密钥在服务端 ✅；报告可写目的、方式、效果截图 ✅。
+
+---
+
+## 三、算法设计（评分项 18 扩展技术，冲满分）
+
+### 推荐方案：**Item-Based 协同过滤 + 内容标签相似度的加权混合推荐**
+
+放在“个人中心 → 猜你喜欢”或首页“为你推荐”模块。数据量小，前端 JS 即可实现，便于答辩讲代码。
+
+**数据来源**：用户书架（隐式评分：收藏=3）、评分表（显式 1–5 分）、阅读记录（点击章节=1）。特征来自小说分类 + 标签。
+
+**算法步骤**：
+
+1. **构建用户-小说评分矩阵**：对每个用户 u 和小说 i，有评分则取实际分，仅有行为则按权重赋值（收藏=3，读过=1）。
+2. **Item-CF 相似度**：计算小说间余弦相似度：
+   `sim_item(i,j) = Σ(r_ui · r_uj) / (√Σr_ui² · √Σr_uj²)`
+   取 Top-K 相似小说，预测用户对未读小说的分数。
+3. **内容相似度**：小说特征向量 = 分类 one-hot + 标签 TF-IDF，计算书间余弦相似度。用户历史高评分书的相似书作为补充推荐。
+4. **混合加权**：`finalScore = α · ItemCF分 + (1-α) · 内容分`，α 取 0.65（可在报告中给出 α 调参对比表）。
+5. **冷启动**：新用户无行为时，回退到“全站高分 + 热门书架数”排序；新小说无交互时，依赖内容相似度推荐。
+
+**答辩可讲点**：Item-CF 与 User-CF 的区别（小说数量相对稳定，物品相似度更稳定）、α 为什么偏向 Item-CF（用户行为稀疏时物品维度更可靠）、冷启动的双层兜底策略。
+
+---
+
+## 四、数据实体设计（≥3 个，路径 B 建表）
+
+| 表名（前缀 zhangsan） | 主键 | 关键字段 | 关联 |
+|---|---|---|---|
+| `zhangsan_novels` | id | title, author, cover_url, category_id, intro, status, word_count, rating_avg, bookshelf_count | category_id → 分类 |
+| `zhangsan_chapters` | id | novel_id, chapter_no, title, content, word_count | novel_id → 小说 |
+| `zhangsan_categories` | id | name, sort, icon | — |
+| `zhangsan_users` | id (Supabase Auth uid) | username, avatar, role | — |
+| `zhangsan_bookshelf` | id | user_id, novel_id, created_at | 用户 × 小说 |
+| `zhangsan_ratings` | id | user_id, novel_id, score, created_at | 用户 × 小说 |
+| `zhangsan_comments` | id | user_id, novel_id, content, created_at | 评论（可选第 4 实体） |
+
+> 注：章节内容单独成表，详情页只取简介，阅读页按 `chapter_id` 取正文，符合“详情内容多于列表”的评分要求。
+
+---
+
+## 五、接口清单（≥5 个，含列表/详情/搜索）
+
+统一响应：`{code, message, data}`；401 未登录。路径 B 下由 Supabase Data API + Edge Functions 实现。
+
+| 接口 | 方法 | 路径/函数 | 说明 |
+|---|---|---|---|
+| 小说列表 | GET | `/rest/v1/zhangsan_novels?select=*&category_id=eq.2&limit=10&offset=0` | 分页 + 分类筛选 |
+| 小说详情 | GET | `/rest/v1/zhangsan_novels?id=eq.3` | 单条完整数据 |
+| 搜索 | GET | `/rest/v1/zhangsan_novels?title=ilike.*关键词*` | 关键词过滤分页 |
+| 章节列表 | GET | `/rest/v1/zhangsan_chapters?novel_id=eq.3&select=id,chapter_no,title` | 阅读页目录 |
+| 章节正文 | GET | `/rest/v1/zhangsan_chapters?id=eq.15` | 单章内容 |
+| 登录/注册 | — | Supabase Auth | 内置 JWT |
+| 书架操作 | POST/DELETE | `/rest/v1/zhangsan_bookshelf` | 需 token |
+| 管理-增删改 | — | Supabase RLS + Edge Function | 管理员角色校验 |
+| 统计概览 | GET | Edge Function `zhangsan_stat_overview` | 仪表盘数据 |
+| AI 助手 | POST | Edge Function `zhangsan_ai_reading_assistant` | 摘要/问答 |
+| 个性推荐 | GET | Edge Function `zhangsan_recommend` 或前端算法 | 混合推荐结果 |
+
+Supabase 的 Row Level Security（RLS）可实现“未登录只能读小说/章节，登录后才能写书架/评分”，管理员通过 custom claims 区分角色。
+
+---
+
+## 六、前台页面清单（≥8 页，移动端）
+
+| 序号 | 文件 | 名称 | 层级 | 主要功能 |
+|---|---|---|---|---|
+| 1 | index.html | 首页 | 一级 | 轮播推荐、分类入口、热门榜、AI 助手入口 |
+| 2 | list.html | 书库列表页 | 二级 | 分类筛选、卡片 Grid、分页/加载更多 |
+| 3 | detail.html | 小说详情页 | 三级 | URL 传参 id、简介、章节列表、加入书架/评分 |
+| 4 | reader.html | 阅读页 | 三级 | 章节正文、上一章/下一章、AI 速读按钮 |
+| 5 | login.html | 登录页 | — | 表单校验、Supabase Auth |
+| 6 | register.html | 注册页 | — | 校验、注册 |
+| 7 | profile.html | 个人中心 | — | 用户信息、我的书架、阅读历史、“猜你喜欢”（算法） |
+| 8 | search.html | 搜索结果页 | 自选 | 关键词搜索、搜索历史（localStorage） |
+| 9 | ai.html | AI 阅读助手页 | 自选 | 对话式问答（LLM 功能页） |
+| 后台 | admin/*.html | 管理端 | — | 仪表盘、小说/分类/用户/评论管理 |
+
+**高精度还原页**：`reader.html` 或 `index.html` 对标“起点读书/番茄小说”移动端截图，报告附参考图。
+
+---
+
+## 七、JS 效果与动画
+
+| 类型 | 效果 | 页面 |
+|---|---|---|
+| JS | 轮播图 | 首页 |
+| JS | tab 选项卡 | 首页/列表（分类切换） |
+| JS | 搜索过滤 | 搜索页 |
+| JS | 滚动监听 | 全站（阅读进度条、返回顶部） |
+| JS | 本地存储 | 搜索历史、阅读位置记录 |
+| JS | 表单校验 | 登录/注册/后台 |
+| 动画 | transition | 卡片点击反馈 |
+| 动画 | animation | 加载骨架屏 |
+| 动画 | canvas | 首页背景粒子/书页翻页效果 |
+
+---
+
+## 八、后台管理与仪表盘
+
+- 3 个实体：小说、分类、用户（评论可选），均含列表/搜索/分页/增/改/删。
+- 鉴权：Supabase Auth + RLS，未登录无法写管理表；管理员角色通过 custom claims 区分。
+- 仪表盘：ECharts ≥1 图（“各分类小说数量”饼图 + “近 7 天新增书架”折线），**数据来自 Edge Function 真实查询**，不写死。
+
+---
+
+## 九、规范与提交要点
+
+- 根目录 `agents.md`：命名前缀 `zhangsan`、目录约定、代码风格。
+- 所有文件头注释：姓名/学号/时间。
+- `css/zhangsan.css` 统一外部样式；iconfont 本地字体文件，自定义图标 ≥3 处；**禁止 CDN**。
+- 目录：`css/ js/ images/ fonts/ backend/supabase/`（Edge Functions + 配置）。
+- 提示词记录 ≥10 条（时间/模型/提示词），放在根目录 `prompts.md`。
+- 数据库文档：Supabase 表导出 SQL + 测试数据；接口文档含请求/响应示例。
+- 演示视频 1–3 分钟，真人讲解，展示 AI 助手运行与推荐算法效果。
+
+---
+
+## 十、评分自查对照
+
+| 评分项 | 本方案要点 |
+|---|---|
+| 1 总体设计 | 9 前台页 + 后台，viewport，结构完整 |
+| 2 目录结构 | 前后端分离，Supabase 配置独立目录，README 完整 |
+| 3 规范命名 | `zhangsan` 前缀 + agents.md + 头注释 |
+| 4 相似度 | reader.html 高精度还原 + 参考截图 |
+| 5 美观 | 统一阅读类 App 配色/间距 |
+| 6 静态资源 | iconfont 本地 ≥3 处 |
+| 7 列表详情 | URL 传参 + 章节正文单独接口 |
+| 8 JS 效果 | 6 个以上 |
+| 9 动画 | canvas + transition + animation |
+| 10 数据接口 | 路径 B 真实库 + ≥5 接口 |
+| 11 登录注册 | Supabase Auth（密码加密内置） |
+| 12 后台 | 3 实体 CRUD + RLS 鉴权 |
+| 13 图表 | Edge Function 真实数据 |
+| 14 LLM | AI 阅读助手，Edge Function 调用 |
+| 15 过程记录 | 提示词 ≥10、接口/数据库文档 |
+| 16 视频报告 | 真人讲解 1–3 分钟 |
+| 17 发布 | Supabase + 静态托管在线可访问 |
+| 18 扩展 | 混合推荐算法 |
+| 19 创新实用 | AI 速读解决“追更遗忘/阅读疲劳”真实痛点 |
+| 20 问答 | 熟悉 Item-CF 与 AI 调用链路 |
+
+---
+
+需要我继续输出以下任一项的完整代码骨架：① Supabase 建表 SQL + RLS 策略 + Edge Function（AI 助手/统计）代码；② `zhangsan_recommend.js` 混合推荐算法完整实现；③ 阅读页 `reader.html` 的 HTML+CSS+JS 骨架（含 AI 速读按钮）；④ `agents.md` 与接口文档模板？

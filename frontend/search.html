@@ -1,0 +1,163 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+搜索页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>搜索 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <style>
+    .cui-search-history-section { padding: 16px; }
+    .cui-section-label { font-size: 13px; color: var(--cui-text-gray); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .cui-section-label span:last-child { cursor: pointer; font-size: 12px; }
+    .cui-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cui-tag { padding: 6px 12px; background: #fff; border-radius: 14px; font-size: 12px; color: #555; cursor: pointer; border: 1px solid var(--cui-border); }
+    .cui-hot-section { padding: 0 16px 16px; }
+    .cui-hot-search-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; background: #fff; border-radius: 8px;
+      margin-bottom: 8px; cursor: pointer;
+    }
+    .cui-rank { width: 24px; height: 24px; border-radius: 4px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #999; flex-shrink: 0; }
+    .cui-rank.top1 { background: #4bb8af; color: #fff; }
+    .cui-rank.top2 { background: #71d6cd; color: #fff; }
+    .cui-rank.top3 { background: #ffb400; color: #fff; }
+    .cui-result-list { padding: 0 16px; }
+  </style>
+</head>
+<body>
+<canvas id="cui-canvas-bg"></canvas>
+
+<div class="cui-mobile">
+  <div class="cui-search-bar">
+    <input type="text" id="cui-keyword" class="cui-search-input" placeholder="搜索小说、作者..." autofocus>
+    <button class="cui-search-btn" onclick="doSearch()">搜索</button>
+  </div>
+
+  <div id="cui-default-view">
+    <div class="cui-search-history-section">
+      <div class="cui-section-label"><span>🔍 历史搜索</span><span onclick="clearHistory()">清除</span></div>
+      <div id="cui-history" class="cui-tags">加载中...</div>
+    </div>
+
+    <div class="cui-hot-section">
+      <div class="cui-section-label"><span>🔥 搜索热榜</span></div>
+      <div id="cui-hot-search"></div>
+    </div>
+  </div>
+
+  <div id="cui-result-view" style="display:none;">
+    <div id="cui-result-count" style="padding:12px 16px;color:var(--cui-text-gray);font-size:12px;"></div>
+    <div class="cui-book-list" id="cui-search-results"></div>
+  </div>
+
+  <div class="cui-tabbar" data-cui-active="store">
+    <a class="cui-tabbar-item" href="bookshelf.html" aria-label="书架"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5 0 4 .8 5 2v11c-1-1.3-2.5-2-5-2z"/><path d="M20 5.5c-2.5 0-4 .8-5 2v11c1-1.3 2.5-2 5-2z"/><path d="M6.4 9h1.4M6.4 11.5h1.4"/></svg></span><span class="cui-tabbar-label">书架</span></a>
+    <a class="cui-tabbar-item active" href="index.html" aria-label="书城"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 14c1.2 1.3 3.8 1.3 5 0"/></svg></span><span class="cui-tabbar-label">书城</span></a>
+    <a class="cui-tabbar-item" href="pond.html" aria-label="鱼塘"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M15 9v5.4c0 1.5-1 2.6-2.5 2.6S10 16 10 14.5 11.2 12 13 12h2"/><path d="M19 12a7 7 0 0 0-7-7"/></svg></span><span class="cui-tabbar-label">鱼塘</span></a>
+    <a class="cui-tabbar-item" href="profile.html" aria-label="我的"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4"/><circle class="cui-nav-dot" cx="9" cy="11" r="1"/><circle class="cui-nav-dot" cx="15" cy="11" r="1"/><path d="M9.5 15c1.3 1.1 3.7 1.1 5 0"/></svg></span><span class="cui-tabbar-label">我的</span></a>
+  </div>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script src="js/cui_catalog.js"></script>
+<script>
+CUI.renderCanvas('cui-canvas-bg');
+
+var HOT_KEYWORDS = ['斗破苍穹', '凡人修仙传', '剑来', '仙逆', '择天记', '全职高手', '雪中悍刀行', '庆余年', '诡秘之主', '完美世界'];
+
+function loadHistory() {
+  var h = [];
+  try { h = JSON.parse(localStorage.getItem('cui_search_history') || '[]'); } catch (e) {}
+  var el = document.getElementById('cui-history');
+  if (!h.length) { el.innerHTML = '<span style="color:#aaa;font-size:12px;">暂无历史</span>'; return; }
+  var html = '';
+  h.forEach(function (k) { html += '<span class="cui-tag" onclick="quickSearch(\'' + k + '\')">' + k + '</span>'; });
+  el.innerHTML = html;
+}
+
+function clearHistory() {
+  localStorage.removeItem('cui_search_history');
+  loadHistory();
+}
+
+function loadHotSearch() {
+  var el = document.getElementById('cui-hot-search');
+  var html = '';
+  HOT_KEYWORDS.forEach(function (k, i) {
+    var cls = i === 0 ? 'top1' : (i === 1 ? 'top2' : (i === 2 ? 'top3' : ''));
+    html += '<div class="cui-hot-search-item" onclick="quickSearch(\'' + k + '\')">';
+    html += '<div class="cui-rank ' + cls + '">' + (i + 1) + '</div>';
+    html += '<span style="font-size:14px;color:#333;">' + k + '</span>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+function quickSearch(k) {
+  document.getElementById('cui-keyword').value = k;
+  doSearch();
+}
+
+function cuiRenderSearchResults(cuiList, cuiKeyword) {
+  document.getElementById('cui-result-count').textContent = '找到 ' + cuiList.length + ' 本与「' + cuiKeyword + '」相关的小说';
+  var html = '';
+  cuiList.forEach(function (n) {
+    var cuiUrl = n.cui_key ? ('detail.html?key=' + encodeURIComponent(n.cui_key)) : ('detail.html?id=' + n.cui_id);
+    var cuiCover = n.cui_cover
+      ? '<img class="cui-book-cover" src="' + n.cui_cover + '" alt="' + n.cui_title + '" style="object-fit:cover;">'
+      : '<div class="cui-book-cover" style="background:' + CUI.cover(n.cui_title).bg + ';">' + n.cui_title + '</div>';
+    html += '<div class="cui-book-item" onclick="CUI.go(\'' + cuiUrl + '\')">';
+    html += cuiCover;
+    html += '<div class="cui-book-info">';
+    html += '<h4>' + n.cui_title + '</h4>';
+    html += '<div class="cui-book-meta">' + n.cui_author + '</div>';
+    html += '<div class="cui-book-intro">' + (n.cui_intro || '') + '</div>';
+    html += '</div></div>';
+  });
+  if (!html) html = '<div class="cui-empty"><div class="cui-empty-icon">🔍</div>没有找到相关小说</div>';
+  document.getElementById('cui-search-results').innerHTML = html;
+}
+
+function cuiGetStaticMatches(cuiKeyword) {
+  return cuiCatalog.filter(function (b) {
+    return (b.cui_title + b.cui_author + b.cui_tags.join('') + b.cui_intro).indexOf(cuiKeyword) >= 0;
+  });
+}
+
+function doSearch() {
+  var kw = document.getElementById('cui-keyword').value.trim();
+  if (!kw) return;
+  try {
+    var h = JSON.parse(localStorage.getItem('cui_search_history') || '[]');
+    h = [kw].concat(h.filter(function (x) { return x !== kw; })).slice(0, 10);
+    localStorage.setItem('cui_search_history', JSON.stringify(h));
+  } catch (e) {}
+  document.getElementById('cui-default-view').style.display = 'none';
+  document.getElementById('cui-result-view').style.display = 'block';
+  document.getElementById('cui-search-results').innerHTML = '<div class="cui-loading" style="padding:40px;">搜索中...</div>';
+  var cuiStaticMatches = cuiGetStaticMatches(kw);
+  CUI.api('/api/novels?keyword=' + encodeURIComponent(kw) + '&limit=30').then(function (res) {
+    console.log('search:', res);
+    var cuiDbMatches = res.code === 0 ? (res.data.list || []) : [];
+    var cuiTitles = cuiStaticMatches.map(function (b) { return b.cui_title; });
+    cuiDbMatches.forEach(function (n) {
+      if (cuiTitles.indexOf(n.cui_title) < 0) cuiStaticMatches.push(n);
+    });
+    cuiRenderSearchResults(cuiStaticMatches, kw);
+  }).catch(function (e) {
+    console.error('search failed:', e);
+    cuiRenderSearchResults(cuiStaticMatches, kw);
+  });
+}
+
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(); });
+loadHistory();
+loadHotSearch();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+鱼塘页 - 纯文字发帖讨论社区
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>鱼塘 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <link rel="stylesheet" href="css/cui_social.css">
+</head>
+<body>
+<div class="cui-mobile cui-social-page">
+  <header class="cui-social-header">
+    <nav class="cui-social-tabs">
+      <span class="cui-social-tab active" data-cui-tab="follow">关注</span>
+      <span class="cui-social-tab" data-cui-tab="square">广场</span>
+      <button class="cui-social-add" onclick="cuiToggleCompose()" aria-label="发布">+</button>
+    </nav>
+  </header>
+
+  <section class="cui-post-compose" id="cui-compose">
+    <textarea id="cui-compose-text" placeholder="写下你想讨论的内容..."></textarea>
+    <div class="cui-post-compose-actions">
+      <button onclick="cuiToggleCompose()">取消</button>
+      <button class="primary" onclick="cuiPublish()">发布</button>
+    </div>
+  </section>
+
+  <div class="cui-pond-feed" id="cui-pond-feed"></div>
+
+  <div class="cui-tabbar" data-cui-active="pond">
+    <a class="cui-tabbar-item" href="bookshelf.html" aria-label="书架"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5 0 4 .8 5 2v11c-1-1.3-2.5-2-5-2z"/><path d="M20 5.5c-2.5 0-4 .8-5 2v11c1-1.3 2.5-2 5-2z"/><path d="M6.4 9h1.4M6.4 11.5h1.4"/></svg></span><span class="cui-tabbar-label">书架</span></a>
+    <a class="cui-tabbar-item" href="index.html" aria-label="书城"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 14c1.2 1.3 3.8 1.3 5 0"/></svg></span><span class="cui-tabbar-label">书城</span></a>
+    <a class="cui-tabbar-item active" href="pond.html" aria-label="鱼塘"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M15 9v5.4c0 1.5-1 2.6-2.5 2.6S10 16 10 14.5 11.2 12 13 12h2"/><path d="M19 12a7 7 0 0 0-7-7"/></svg></span><span class="cui-tabbar-label">鱼塘</span></a>
+    <a class="cui-tabbar-item" href="profile.html" aria-label="我的"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4"/><circle class="cui-nav-dot" cx="9" cy="11" r="1"/><circle class="cui-nav-dot" cx="15" cy="11" r="1"/><path d="M9.5 15c1.3 1.1 3.7 1.1 5 0"/></svg></span><span class="cui-tabbar-label">我的</span></a>
+  </div>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script>
+var cuiCurrentTab = 'follow';
+var cuiPosts = [
+  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '5小时前', text: '《直男就是这样》by奶神不落 网页链接<br>已完结 / 血皿 / 直掰弯 / 透心事<br>假绿茶真阴湿男大 × 花花蝴蝶直男大少<br>赵景年 × 谢闻', tag: '#非原文', likes: 7, comments: 6 },
+  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '昨天 12:00', text: '《初恋大件事》by扑呲 网页链接<br>破镜重圆 / 都市 / 酸甜<br>久别重逢后，他还是先低下了头。', tag: '#完结可看', likes: 12, comments: 3 },
+  { tab: 'follow', avatar: '📖', name: '今晚读什么', badge: '', time: '2小时前', text: '最近沉迷短篇，三万字以内那种。看完《麦迪心》之后一直走不出来，太会写暗恋了。', tag: '#短篇完结', likes: 9, comments: 4 },
+  { tab: 'follow', avatar: '💬', name: '书荒互助会', badge: '', time: '3小时前', text: '求推荐“先婚后爱 + 都市”的完结文，不要狗血误会，最好双方都长嘴。', tag: '#求书', likes: 15, comments: 11 },
+  { tab: 'follow', avatar: '🌙', name: '月下读书', badge: '', time: '6小时前', text: '《仙人观我》的师徒线好细腻，仙人跌落凡尘之后反而更像人了。', tag: '#同人', likes: 8, comments: 2 },
+  { tab: 'square', avatar: '📚', name: '今晚读什么', badge: '', time: '2小时前', text: '《狐月旧花园》真的好适合夜晚看。旧花园、月光和未寄出的信，氛围感拉满。', tag: '#本周力荐', likes: 24, comments: 8 },
+  { tab: 'square', avatar: '💬', name: '书荒互助会', badge: '', time: '4小时前', text: '求推荐完结甜宠，不要虐，最好有猫！评论区互换书单～', tag: '#求书', likes: 16, comments: 21 },
+  { tab: 'square', avatar: '🐟', name: '鱼塘管理员', badge: '✓', time: '1小时前', text: '广场新规：发帖请文明讨论，剧透请打标记，书荒求助请写清喜欢的类型。', tag: '#公告', likes: 32, comments: 5 },
+  { tab: 'square', avatar: '🍵', name: '绿茶研究所', badge: '', time: '5小时前', text: '《非常关系》里两个人的相处方式太真实了，明明在意却装作无所谓。', tag: '#言情', likes: 18, comments: 7 },
+  { tab: 'square', avatar: '✍️', name: '写文的小周', badge: '', time: '昨天 21:30', text: '新手作者报到！想问问大家，开头三章怎么留人比较自然？', tag: '#创作讨论', likes: 11, comments: 13 }
+];
+
+function cuiEscape(cuiText) {
+  return String(cuiText).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function cuiRenderPond(cuiTab) {
+  var cuiHtml = '';
+  for (var i = 0; i < cuiPosts.length; i++) {
+    var p = cuiPosts[i];
+    if (p.tab !== cuiTab) continue;
+    cuiHtml += '<article class="cui-post-card">';
+    cuiHtml += '<div class="cui-post-head"><div class="cui-post-avatar">' + p.avatar + '</div>' +
+      '<div class="cui-post-user"><div class="cui-post-name">' + p.name + ' ' + p.badge + '</div>' +
+      '<div class="cui-post-time">' + p.time + '</div></div></div>';
+    cuiHtml += '<div class="cui-post-text">' + p.text + '</div>';
+    if (p.tag) cuiHtml += '<span class="cui-post-tag">' + p.tag + '</span>';
+    cuiHtml += '<div class="cui-post-actions"><span onclick="cuiLike(this)">👍 ' + p.likes + '</span>' +
+      '<span onclick="alert(\'评论区整理中\')">💬 评论 ' + p.comments + '</span></div>';
+    cuiHtml += '</article>';
+  }
+  document.getElementById('cui-pond-feed').innerHTML = cuiHtml;
+}
+
+function cuiLike(cuiEl) {
+  var cuiMatched = cuiEl.textContent.match(/\d+/);
+  var cuiNum = cuiMatched ? parseInt(cuiMatched[0]) : 0;
+  if (cuiEl.classList.toggle('active')) cuiNum += 1;
+  else cuiNum = Math.max(0, cuiNum - 1);
+  cuiEl.textContent = '👍 ' + cuiNum;
+}
+
+function cuiToggleCompose() {
+  var cuiBox = document.getElementById('cui-compose');
+  cuiBox.style.display = cuiBox.style.display === 'block' ? 'none' : 'block';
+}
+
+function cuiPublish() {
+  var cuiText = document.getElementById('cui-compose-text').value.trim();
+  if (!cuiText) { alert('先写点内容吧'); return; }
+  cuiPosts.unshift({
+    tab: cuiCurrentTab, avatar: '😊', name: '轻悦读者', badge: '', time: '刚刚',
+    text: cuiEscape(cuiText).replace(/\n/g, '<br>'), tag: '#我的帖子', likes: 0, comments: 0
+  });
+  document.getElementById('cui-compose-text').value = '';
+  document.getElementById('cui-compose').style.display = 'none';
+  cuiRenderPond(cuiCurrentTab);
+}
+
+document.querySelectorAll('.cui-social-tab[data-cui-tab]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    document.querySelectorAll('.cui-social-tab[data-cui-tab]').forEach(function (e) { e.classList.remove('active'); });
+    el.classList.add('active');
+    cuiCurrentTab = el.dataset.cuiTab;
+    cuiRenderPond(cuiCurrentTab);
+  });
+});
+
+cuiRenderPond(cuiCurrentTab);
+</script>
+</body>
+</html>

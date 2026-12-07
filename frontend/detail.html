@@ -1,0 +1,356 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-03 |大模型：Seed-Code
+小说详情页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小说详情 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <style>
+    .cui-detail-hero {
+      padding: 20px;
+      background: linear-gradient(180deg, #eef7f7, #fff);
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    .cui-detail-cover {
+      width: 110px;
+      height: 148px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .cui-detail-info { flex: 1; color: #333; }
+    .cui-detail-info h1 { font-size: 20px; margin-bottom: 6px; }
+    .cui-detail-info .cui-author { font-size: 13px; color: #666; margin-bottom: 4px; }
+    .cui-detail-info .cui-cat-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 11px;
+      color: var(--cui-primary);
+      margin-top: 4px;
+    }
+    .cui-stats-bar {
+      display: flex;
+      background: #fff;
+      margin: 0 16px 12px;
+      border-radius: 10px;
+      padding: 14px 0;
+      box-shadow: var(--cui-shadow);
+    }
+    .cui-stat {
+      flex: 1;
+      text-align: center;
+      border-right: 1px solid var(--cui-border);
+    }
+    .cui-stat:last-child { border-right: none; }
+    .cui-stat .cui-num { font-size: 18px; font-weight: 700; color: var(--cui-primary); }
+    .cui-stat .cui-label { font-size: 11px; color: var(--cui-text-gray); margin-top: 2px; }
+    .cui-detail-section {
+      background: #fff;
+      margin: 0 16px 12px;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--cui-shadow);
+    }
+    .cui-detail-section h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--cui-primary);
+    }
+    .cui-detail-section .cui-intro {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #555;
+      text-indent: 2em;
+    }
+    .cui-chapter-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cui-border);
+      cursor: pointer;
+    }
+    .cui-chapter-item:last-child { border-bottom: none; }
+    .cui-chapter-item .cui-chap-title { font-size: 14px; color: #333; }
+    .cui-chapter-item .cui-chap-word { font-size: 11px; color: var(--cui-text-gray); }
+    .cui-actions-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 375px;
+      background: #fff;
+      display: flex;
+      border-top: 1px solid var(--cui-border);
+      padding: 10px 16px;
+      gap: 10px;
+      z-index: 200;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    }
+    .cui-action-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cui-btn-shelf {
+      background: #fff;
+      border: 1px solid var(--cui-primary) !important;
+      color: var(--cui-primary);
+    }
+    .cui-btn-read {
+      background: var(--cui-primary);
+      color: #fff;
+    }
+    .cui-comment-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cui-border);
+    }
+    .cui-comment-item:last-child { border-bottom: none; }
+    .cui-comment-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--cui-text-gray);
+      margin-bottom: 4px;
+    }
+    .cui-comment-name { color: var(--cui-primary); font-weight: 600; }
+    .cui-comment-content { font-size: 13px; color: #333; line-height: 1.6; }
+  </style>
+</head>
+<body>
+<canvas id="cui-canvas-bg"></canvas>
+
+<div class="cui-mobile" style="padding-bottom:70px;">
+  <div class="cui-header">
+    <div class="cui-back" onclick="history.back()">‹</div>
+    <div class="cui-title">小说详情</div>
+    <div class="cui-search-icon" onclick="CUI.go('search.html')">🔍</div>
+  </div>
+
+  <div id="cui-detail-box" class="cui-detail-hero" style="background:linear-gradient(180deg,#eef7f7,#fff);">
+    <div style="color:#fff;font-size:14px;padding:40px 0;">加载中...</div>
+  </div>
+
+  <div id="cui-stats" class="cui-stats-bar" style="visibility:hidden;">
+    <div class="cui-stat"><div class="cui-num" id="cui-score">-</div><div class="cui-label">评分</div></div>
+    <div class="cui-stat"><div class="cui-num" id="cui-rating-count">-</div><div class="cui-label">评分人数</div></div>
+    <div class="cui-stat"><div class="cui-num" id="cui-word-count">-</div><div class="cui-label">字数</div></div>
+    <div class="cui-stat"><div class="cui-num" id="cui-chap-count">-</div><div class="cui-label">章节</div></div>
+  </div>
+
+  <div class="cui-detail-section">
+    <h3>📖 作品简介</h3>
+    <div id="cui-intro" class="cui-intro">加载中...</div>
+  </div>
+
+  <div class="cui-detail-section">
+    <h3>💬 读者评论</h3>
+    <div id="cui-comments">加载中...</div>
+  </div>
+
+  <div class="cui-actions-bar">
+    <button class="cui-action-btn cui-btn-shelf" id="cui-shelf-btn" onclick="cuiToggleShelf()">❤️ 加入书架</button>
+    <button class="cui-action-btn cui-btn-read" onclick="cuiStartRead()">📖 开始阅读</button>
+  </div>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script src="js/cui_catalog.js"></script>
+<script>
+CUI.renderCanvas('cui-canvas-bg');
+
+var cuiParams = new URLSearchParams(location.search);
+var cuiKey = cuiParams.get('key');
+var cuiNovelId = cuiParams.get('id');
+var cuiIsStatic = !!cuiKey;
+var cuiChapters = [];
+var cuiCurrentNovel = null;
+
+function cuiGetShelfItems() {
+  try { return JSON.parse(localStorage.getItem('cui_bookshelf_items') || '[]'); } catch (e) { return []; }
+}
+
+function cuiSaveShelfItems(cuiItems) {
+  localStorage.setItem('cui_bookshelf_items', JSON.stringify(cuiItems));
+}
+
+function cuiIsInShelf(cuiBook) {
+  var cuiItems = cuiGetShelfItems();
+  for (var i = 0; i < cuiItems.length; i++) {
+    if (cuiBook.cui_key && cuiItems[i].cui_key === cuiBook.cui_key) return true;
+    if (cuiBook.cui_id && cuiItems[i].cui_id === cuiBook.cui_id) return true;
+  }
+  return false;
+}
+
+function cuiSetShelfUi(cuiAdded) {
+  var cuiBtn = document.getElementById('cui-shelf-btn');
+  if (cuiAdded) {
+    cuiBtn.textContent = '💔 已在书架';
+    cuiBtn.style.color = '#888';
+    cuiBtn.style.borderColor = '#ccc';
+  } else {
+    cuiBtn.textContent = '❤️ 加入书架';
+    cuiBtn.style.color = '';
+    cuiBtn.style.borderColor = '';
+  }
+}
+
+function cuiToggleShelf() {
+  if (cuiIsStatic) {
+    var cuiBook = cuiFindBook(cuiKey);
+    var cuiItems = cuiGetShelfItems();
+    var cuiIdx = -1;
+    for (var i = 0; i < cuiItems.length; i++) {
+      if (cuiItems[i].cui_key === cuiKey) { cuiIdx = i; break; }
+    }
+    if (cuiIdx >= 0) cuiItems.splice(cuiIdx, 1);
+    else if (cuiBook) cuiItems.unshift({
+      cui_key: cuiBook.cui_key, cui_title: cuiBook.cui_title, cui_author: cuiBook.cui_author,
+      cui_cover: cuiBook.cui_cover, words: cuiBook.cui_words, finished: cuiBook.cui_finished,
+      category: cuiBook.cui_category
+    });
+    cuiSaveShelfItems(cuiItems);
+    cuiSetShelfUi(cuiIdx < 0);
+    return;
+  }
+  CUI.api('/api/actions/bookshelf/toggle', { method: 'POST', body: { user_id: 2, novel_id: cuiNovelId } }).then(function (res) {
+    console.log('toggle shelf:', res);
+    if (res.code !== 0) return;
+    var cuiAdded = res.data.action === 'add' || res.data.action === 'added';
+    var cuiItems = cuiGetShelfItems();
+    var cuiIdx = -1;
+    for (var i = 0; i < cuiItems.length; i++) {
+      if (cuiItems[i].cui_id === cuiNovelId) { cuiIdx = i; break; }
+    }
+    if (cuiAdded && cuiIdx < 0 && cuiCurrentNovel) {
+      cuiItems.unshift({
+        cui_id: cuiNovelId, cui_title: cuiCurrentNovel.cui_title, cui_author: cuiCurrentNovel.cui_author,
+        cui_cover: cuiCurrentNovel.cui_cover_url || '', words: (cuiCurrentNovel.cui_word_count || 0) + '字',
+        finished: cuiCurrentNovel.cui_status === 2, category: '数据库'
+      });
+    } else if (!cuiAdded && cuiIdx >= 0) {
+      cuiItems.splice(cuiIdx, 1);
+    }
+    cuiSaveShelfItems(cuiItems);
+    cuiSetShelfUi(cuiAdded);
+  }).catch(function (e) { console.error('toggle shelf failed:', e); });
+}
+
+function cuiStartRead() {
+  if (!cuiChapters.length) { alert('暂无章节'); return; }
+  if (cuiIsStatic) CUI.go('reader.html?cui_key=' + encodeURIComponent(cuiKey) + '&chapter_no=1');
+  else CUI.go('reader.html?chapter_id=' + cuiChapters[0].cui_id + '&novel_id=' + cuiNovelId);
+}
+
+function cuiRenderStaticDetail() {
+  var cuiBook = cuiFindBook(cuiKey);
+  if (!cuiBook) {
+    document.getElementById('cui-detail-box').innerHTML = '<div style="padding:40px;text-align:center;color:#fff;">小说不存在</div>';
+    return;
+  }
+  cuiCurrentNovel = cuiBook;
+  var cuiHero = document.getElementById('cui-detail-box');
+  cuiHero.style.background = 'linear-gradient(180deg,#dce9ff,#fff)';
+  cuiHero.innerHTML =
+    '<img class="cui-detail-cover" src="' + cuiBook.cui_cover + '" alt="' + cuiBook.cui_title + '" style="object-fit:cover;">' +
+    '<div class="cui-detail-info">' +
+      '<h1>' + cuiBook.cui_title + '</h1>' +
+      '<div class="cui-author">' + cuiBook.cui_author + ' 著</div>' +
+      '<div class="cui-cat-pill">' + cuiBook.cui_category + '</div>' +
+    '</div>';
+  document.getElementById('cui-score').textContent = cuiBook.cui_rating;
+  document.getElementById('cui-word-count').textContent = cuiBook.cui_words;
+  document.getElementById('cui-stats').style.visibility = 'visible';
+  document.getElementById('cui-intro').textContent = cuiBook.cui_intro;
+
+  var cuiFullChapters = cuiBuildChapters(cuiBook);
+  cuiChapters = cuiFullChapters.map(function (c, i) { return { cui_id: i + 1, cui_title: c.cui_title, cui_word_count: c.cui_word_count }; });
+  document.getElementById('cui-chap-count').textContent = cuiChapters.length;
+  document.getElementById('cui-rating-count').textContent = 128;
+
+  var cuiCommentHtml = '';
+  cuiBuildComments(cuiBook).forEach(function (c) {
+    cuiCommentHtml += '<div class="cui-comment-item">';
+    cuiCommentHtml += '<div class="cui-comment-head"><span class="cui-comment-name">👤 ' + c.cui_username + '</span><span>' + c.cui_created_at + '</span></div>';
+    cuiCommentHtml += '<div class="cui-comment-content">' + c.cui_content + '</div></div>';
+  });
+  document.getElementById('cui-comments').innerHTML = cuiCommentHtml;
+
+  cuiSetShelfUi(cuiIsInShelf(cuiBook));
+}
+
+if (cuiIsStatic) {
+  cuiRenderStaticDetail();
+} else {
+  CUI.api('/api/novels/' + cuiNovelId).then(function (res) {
+    console.log('detail:', res);
+    if (res.code !== 0) {
+      document.getElementById('cui-detail-box').innerHTML = '<div style="padding:40px;text-align:center;color:#fff;">小说不存在</div>';
+      return;
+    }
+    var n = res.data.novel;
+    cuiCurrentNovel = n;
+    var cov = CUI.cover(n.cui_title, n.cui_category_name);
+    var hero = document.getElementById('cui-detail-box');
+    hero.style.background = 'linear-gradient(180deg,#eef7f7,#fff)';
+    hero.innerHTML =
+      '<div class="cui-detail-cover" style="background:' + cov.bg + ';">' + n.cui_title + '</div>' +
+      '<div class="cui-detail-info">' +
+        '<h1>' + n.cui_title + '</h1>' +
+        '<div class="cui-author">' + n.cui_author + ' 著</div>' +
+        '<div class="cui-cat-pill">' + (res.data.category ? res.data.category.cui_name : '未分类') + '</div>' +
+      '</div>';
+    document.getElementById('cui-score').textContent = (n.cui_rating_avg || 0).toFixed ? n.cui_rating_avg.toFixed(1) : (n.cui_rating_avg || 0);
+    document.getElementById('cui-word-count').textContent = (n.cui_word_count || 0) + '字';
+    document.getElementById('cui-stats').style.visibility = 'visible';
+    document.getElementById('cui-intro').textContent = n.cui_intro || '暂无简介';
+  }).catch(function (e) { console.error('load detail failed:', e); });
+
+  CUI.api('/api/chapters/novel/' + cuiNovelId).then(function (res) {
+    if (res.code !== 0) return;
+    cuiChapters = res.data || [];
+    document.getElementById('cui-chap-count').textContent = cuiChapters.length;
+    document.getElementById('cui-rating-count').textContent = cuiChapters.length * 100;
+  }).catch(function (e) { console.error('load chapters failed:', e); });
+
+  CUI.api('/api/actions/comments/' + cuiNovelId).then(function (res) {
+    if (res.code !== 0) return;
+    var comments = res.data || [];
+    var html = '';
+    comments.forEach(function (c) {
+      html += '<div class="cui-comment-item">';
+      html += '<div class="cui-comment-head"><span class="cui-comment-name">👤 ' + (c.cui_username || ('用户' + c.cui_user_id)) + '</span><span>' + (c.cui_created_at || '') + '</span></div>';
+      html += '<div class="cui-comment-content">' + (c.cui_content || '') + '</div>';
+      html += '</div>';
+    });
+    if (!html) html = '<div style="padding:16px;text-align:center;color:var(--cui-text-gray);">还没有评论，快来抢沙发～</div>';
+    document.getElementById('cui-comments').innerHTML = html;
+  }).catch(function (e) { console.error('load comments failed:', e); });
+}
+</script>
+</body>
+</html>

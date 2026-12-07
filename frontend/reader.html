@@ -1,0 +1,266 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+好书阅读页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>阅读 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <style>
+    .cui-reader-page {
+      min-height: 100vh;
+      background: #f5f0e8;
+      padding-bottom: 80px;
+    }
+    .cui-reader-topbar {
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      max-width: 375px; margin: 0 auto;
+      z-index: 100;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(-100%);
+      transition: transform 0.3s;
+    }
+    .cui-reader-topbar.show { transform: translateY(0); }
+    .cui-reader-topbar .cui-back { font-size: 22px; cursor: pointer; }
+    .cui-reader-topbar .cui-title { flex: 1; font-size: 15px; text-align: center; font-weight: 600; }
+    .cui-reader-content { padding: 60px 20px 40px; }
+    .cui-reader-content h1 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 28px;
+      color: #2a2520;
+      font-weight: 700;
+    }
+    .cui-reader-content p {
+      font-size: 17px;
+      line-height: 2;
+      color: #3a3530;
+      text-indent: 2em;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+    .cui-reader-toolbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      max-width: 375px; margin: 0 auto;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+      z-index: 100;
+    }
+    .cui-reader-toolbar.show { transform: translateY(0); }
+    .cui-reader-toolbar button {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cui-reader-toolbar button:active { background: #eee; }
+    .cui-settings-panel {
+      position: fixed;
+      bottom: 64px; left: 0; right: 0;
+      max-width: 375px; margin: 0 auto;
+      background: #fff;
+      padding: 16px;
+      border-top: 1px solid #ddd;
+      display: none;
+      z-index: 99;
+    }
+    .cui-settings-panel.show { display: block; }
+    .cui-setting-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .cui-setting-label { font-size: 13px; color: #666; width: 60px; }
+    .cui-font-btn {
+      width: 32px; height: 32px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .cui-theme-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .cui-theme-dot.active { border-color: var(--cui-primary); }
+    .cui-progress-bar {
+      position: fixed;
+      top: 0; left: 0; height: 3px;
+      background: var(--cui-primary);
+      z-index: 101;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+
+<div id="cui-progress" class="cui-progress-bar" style="width:0;"></div>
+
+<div class="cui-mobile cui-reader-page" id="cui-reader-page">
+  <div class="cui-reader-topbar" id="cui-topbar">
+    <div class="cui-back" onclick="cuiBack()">‹</div>
+    <div class="cui-title" id="cui-topbar-title">轻悦小说</div>
+    <div class="cui-back" style="font-size:16px;opacity:0;">...</div>
+  </div>
+
+  <div class="cui-reader-content" id="cui-content">
+    <div class="cui-loading" style="padding:100px 20px;">正在加载章节内容...</div>
+  </div>
+
+  <div class="cui-reader-toolbar" id="cui-toolbar">
+    <button onclick="cuiPrevChapter()">◀ 上一章</button>
+    <button onclick="cuiToggleSettings()">⚙️ 设置</button>
+    <button onclick="cuiNextChapter()">下一章 ▶</button>
+  </div>
+
+  <div class="cui-settings-panel" id="cui-settings">
+    <div class="cui-setting-row">
+      <span class="cui-setting-label">字体大小</span>
+      <button class="cui-font-btn" onclick="cuiChangeFont(-1)">A-</button>
+      <button class="cui-font-btn" onclick="cuiChangeFont(1)">A+</button>
+    </div>
+    <div class="cui-setting-row">
+      <span class="cui-setting-label">阅读主题</span>
+      <div class="cui-theme-dot active" style="background:#f5f0e8;" onclick="cuiSetTheme('#f5f0e8', '#3a3530', this)"></div>
+      <div class="cui-theme-dot" style="background:#ffffff;" onclick="cuiSetTheme('#ffffff', '#333333', this)"></div>
+      <div class="cui-theme-dot" style="background:#1a1a2e;" onclick="cuiSetTheme('#1a1a2e', '#cccccc', this)"></div>
+      <div class="cui-theme-dot" style="background:#c7edcc;" onclick="cuiSetTheme('#c7edcc', '#2a4a2a', this)"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script src="js/cui_catalog.js"></script>
+<script>
+var cuiParams = new URLSearchParams(location.search);
+var cuiKey = cuiParams.get('cui_key');
+var cuiStaticBook = cuiKey ? cuiFindBook(cuiKey) : null;
+var cuiNovelId = cuiParams.get('novel_id') || 1;
+var cuiChapterId = cuiParams.get('chapter_id');
+var cuiChapterNo = parseInt(cuiParams.get('chapter_no') || '1');
+var cuiFullChapters = [];
+var cuiChapters = [];
+var cuiCurrentIdx = 0;
+var cuiFontSize = 17;
+var cuiTopbarShown = false;
+
+document.addEventListener('click', function () {
+  cuiTopbarShown = !cuiTopbarShown;
+  document.getElementById('cui-topbar').classList.toggle('show', cuiTopbarShown);
+  document.getElementById('cui-toolbar').classList.toggle('show', cuiTopbarShown);
+  if (!cuiTopbarShown) cuiToggleSettings(true);
+});
+
+window.addEventListener('scroll', function () {
+  var h = document.documentElement;
+  var pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('cui-progress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+
+function cuiBack() {
+  if (cuiStaticBook) CUI.go('detail.html?key=' + encodeURIComponent(cuiKey));
+  else CUI.go('detail.html?id=' + cuiNovelId);
+}
+
+function cuiToggleSettings(force) {
+  var s = document.getElementById('cui-settings');
+  if (force) s.classList.remove('show');
+  else s.classList.toggle('show');
+}
+
+function cuiChangeFont(delta) {
+  cuiFontSize = Math.max(14, Math.min(22, cuiFontSize + delta));
+  document.getElementById('cui-content').style.fontSize = cuiFontSize + 'px';
+}
+
+function cuiSetTheme(bg, color, el) {
+  document.getElementById('cui-reader-page').style.background = bg;
+  document.getElementById('cui-content').style.color = color;
+  document.querySelectorAll('.cui-theme-dot').forEach(function (d) { d.classList.remove('active'); });
+  if (el) el.classList.add('active');
+}
+
+function cuiRenderContent(cuiTitle, cuiContent) {
+  var contentHtml = '<h1>' + cuiTitle + '</h1>';
+  (cuiContent || '').split(/\n+/).forEach(function (p) { if (p.trim()) contentHtml += '<p>' + p.trim() + '</p>'; });
+  document.getElementById('cui-content').innerHTML = contentHtml;
+  document.getElementById('cui-topbar-title').textContent = cuiTitle;
+  window.scrollTo(0, 0);
+  document.title = cuiTitle + ' - 轻悦小说';
+}
+
+function cuiLoadChapter(cuiId) {
+  if (cuiStaticBook) {
+    var c = cuiFullChapters[cuiId - 1];
+    if (c) cuiRenderContent(c.cui_title, c.cui_content);
+    return;
+  }
+  CUI.api('/api/chapters/' + cuiId).then(function (res) {
+    if (res.code !== 0) return;
+    var c = res.data;
+    cuiRenderContent(c.cui_title, c.cui_content);
+  }).catch(function (e) { console.error('load chapter failed:', e); });
+}
+
+function cuiPrevChapter() {
+  if (cuiCurrentIdx > 0) {
+    cuiCurrentIdx--;
+    cuiLoadChapter(cuiChapters[cuiCurrentIdx].cui_id);
+  }
+}
+function cuiNextChapter() {
+  if (cuiCurrentIdx < cuiChapters.length - 1) {
+    cuiCurrentIdx++;
+    cuiLoadChapter(cuiChapters[cuiCurrentIdx].cui_id);
+  } else {
+    alert('已是最后一章');
+  }
+}
+
+if (cuiStaticBook) {
+  cuiFullChapters = cuiBuildChapters(cuiStaticBook);
+  cuiChapters = cuiFullChapters.map(function (c, i) { return { cui_id: i + 1, cui_title: c.cui_title }; });
+  cuiCurrentIdx = Math.max(0, Math.min(cuiChapters.length - 1, cuiChapterNo - 1));
+  cuiLoadChapter(cuiChapters[cuiCurrentIdx].cui_id);
+} else {
+  CUI.api('/api/chapters/novel/' + cuiNovelId).then(function (res) {
+    if (res.code !== 0) return;
+    cuiChapters = res.data || [];
+    if (!cuiChapters.length) {
+      document.getElementById('cui-content').innerHTML = '<div class="cui-empty"><div class="cui-empty-icon">📭</div>该小说暂无章节内容</div>';
+      return;
+    }
+    var startId = cuiChapterId ? parseInt(cuiChapterId) : cuiChapters[0].cui_id;
+    cuiCurrentIdx = cuiChapters.findIndex(function (c) { return c.cui_id === startId; });
+    if (cuiCurrentIdx < 0) cuiCurrentIdx = 0;
+    cuiLoadChapter(cuiChapters[cuiCurrentIdx].cui_id);
+  }).catch(function (e) { console.error('load chapter list failed:', e); });
+}
+</script>
+</body>
+</html>

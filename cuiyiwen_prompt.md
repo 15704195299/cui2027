@@ -1,0 +1,29 @@
+## Prompt 记录
+
+2026-11-30 | 在当前项目根目录创建AGENTS.md，写入以下规则。（项目结构、技术栈、命名规范、记录文件规则等） | Seed-Code
+2026-11-30 | 请初始化本项目：git init + .gitignore + 首次提交；按 AGENTS.md 规则创建前后端目录骨架、安装依赖 | Seed-Code
+2026-11-30 | 创建前端首页index.html（姓名崔溢文、学号24001010122、项目名称、项目类别自选/模仿、canvas背景动画、页面链接导航）；创建readme.md | Seed-Code
+2026-11-30 | 创建运行项目的bat文件，在根目录下，运行后跳转到前端首页，注意字符集 | Seed-Code
+2026-11-30 | 创建database.html页面，输入用户名，密码，链接数据库，数据库使用mysql，成功和错误都有提示，默认用户名root，密码root | Seed-Code
+2026-12-03 | /Spec �����Ŀ�滮����ƣ�����С˵�Ķ���վ���ƶ��ˣ�375px��׼����������ҳ�����ҵ�ҳ�� | Seed-Code
+2026-12-07 | @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\a1998b625e754cce23f532ad82177bba_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\c7e79fafa879c4c8b609646ddafa383d_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\1fbc950528ecd297c4b73f0c23779a82_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\61f5eb68163b67903f8a1e400d247c4c_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\101b7820911bf5cbaf953c5f1408f081_compress.jpg 把首页以及底部的导航栏改成完全和图片一样，这些图片都是首页的 | claude-opus-6
+2026-12-07 | 让这个网站适应整个电脑屏幕 | claude-opus-6
+2026-12-07 | @image:C:\Users\pc\AppData\Local\CodeBuddyExtension\Data\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\CodeBuddyIDE\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\history\94e2b44bfb2e3681d1787c9b327c21d5\264e5e099c2340598a2014c9ad23796d\assets\image.e704e9995a.png @image:C:\Users\pc\AppData\Local\CodeBuddyExtension\Data\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\CodeBuddyIDE\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\history\94e2b44bfb2e3681d1787c9b327c21d5\264e5e099c2340598a2014c9ad23796d\assets\image.b1d6ace021.png @image:C:\Users\pc\AppData\Local\CodeBuddyExtension\Data\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\CodeBuddyIDE\5371dc7c-854b-44c9-8a5d-b2d60f6720c2\history\94e2b44bfb2e3681d1787c9b327c21d5\264e5e099c2340598a2014c9ad23796d\assets\image.afdeb9f643.png 人气佳作那部分不要，其他两张图的图片为什么显示不全 | claude-opus-6
+2026-12-07 | @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\90e3d208b96733cd4991a25fa8d4dc90_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\e8d021690c8f71a68aafe8975b386817_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\eeb266bf1fa3c3e00f96523bdc52df14_compress.jpg @C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\8428023e4a97661a5bff251d4e72710b_compress.jpg 把顶部轮播图换成图片上的这四个，其他地方不变 | claude-opus-6
+2026-12-07 | 现在每一个点进去都要符合内容 | claude-opus-6
+2026-12-07 | 每个东西点进去整体背景风格要符合首页，不要现在那个大橙色 | claude-opus-6
+2026-12-07 | 底部导航栏要和这长得一样，不点的情况下是白色的，点哪个哪个就变成绿色的，像图片上那样，然后书架要能点进去，点进去要有内容，一本书被我加入书架之后我要在书架试试看到这本书,然后鱼塘点进去要类似图片这种 像网友发帖讨论的这种，我的点进去要类似图片这种，高级一点 | claude-opus-6
+2026-12-07 | 我底部导航栏哪去了 | claude-opus-6
+2026-12-07 | 每张圈红圈的地方都不要，另外，底部导航栏要和我给你发的图片完全一致，鱼塘里面多几个发帖，发帖不需要发图片，文字就行，鱼塘里面的广场大概是这个样子 | claude-opus-6
+2026-12-07 | [22张书籍封面图片] 这里是一些书的封面图片，给他放进我的项目里，这些书也要可以点进去 | claude-opus-6
+2026-12-07 | [22张书籍封面图片] 这里是一些书的封面图片，给他放进我的项目里，这些书也要可以点进去，给这些书就加进现有首页的那几个分类里就行 | claude-opus-6
+2026-12-07 | 然后在书城首页的图书分类那里再加一个经典的分类，让这些经典书也能点进去（点击进入对应内容） | claude-opus-6
+2026-12-07 | @image:...image.2d1e6ee034.png 为什么点进去是这样，然后轮播图正常不可以点进去，但是现在能点，改一下，然后我的里面的东西要可以点进去 | claude-opus-6
+2026-12-07 | [4张后台截图] 为什么我的后台管理里面什么都没有 | claude-opus-6
+2026-12-07 | 这个后台管理要和我现在的前台匹配 | claude-opus-6
+2026-12-07 | [截图] 每个小说点进去的时候不要显示这个（目录章节标题），然后每个小说的章节数都要不一样，但章节数要稍微多一点 | claude-opus-6
+2026-12-07 | [章节列表截图] 每个书点进去的这个位置都不要了，[章节数字截图] 每个小说点进去这个位置的数量都要不一样 | claude-opus-6
+2026-12-07 | [红圈截图] 圈红圈的地方想和轮播图的长度一样 | claude-opus-6
+2026-12-07 | [截图] 协调一点，可以和轮播图离得远一点，但是该露出来的地方要露全 | claude-opus-6
+2026-12-07 | [柱状图截图] 为什么柱状图没有，[用户管理截图] 点击删除要出现弹窗显示二次确认 | claude-opus-6
+2026-12-07 | 把这个项目里所有的在线小说阅读网站改成好书推荐展示网站 | claude-opus-6

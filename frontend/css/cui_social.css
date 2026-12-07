@@ -1,0 +1,554 @@
+/*
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+书架、鱼塘、个人中心共享样式
+*/
+
+.cui-social-page {
+  background: #f7f7f7;
+  min-height: 100vh;
+}
+
+.cui-status-bar {
+  display: block;
+  width: 100%;
+  height: 49px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.cui-social-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cui-social-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+}
+
+.cui-social-title {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2f2f2f;
+}
+
+.cui-social-action {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cui-social-tabs {
+  display: flex;
+  gap: 26px;
+  padding: 4px 18px 12px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.cui-social-tab {
+  position: relative;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 17px;
+  color: #9a9a9a;
+  cursor: pointer;
+  padding-bottom: 6px;
+}
+
+.cui-social-tab.active {
+  color: #2f2f2f;
+  font-weight: 700;
+}
+
+.cui-social-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: #71d6cd;
+}
+
+.cui-social-add {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: #28c6b9;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cui-social-chips {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.cui-social-chip {
+  flex: 0 0 auto;
+  padding: 6px 15px;
+  border-radius: 16px;
+  background: #fff;
+  color: #8a8a8a;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cui-social-chip.active {
+  background: #e7f8f6;
+  color: #209d92;
+}
+
+.cui-shelf-list {
+  padding: 0 16px 20px;
+}
+
+.cui-shelf-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid #efefef;
+  cursor: pointer;
+}
+
+.cui-shelf-cover {
+  width: 72px;
+  height: 96px;
+  flex: 0 0 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eee;
+}
+
+.cui-shelf-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cui-shelf-name {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #333;
+}
+
+.cui-shelf-meta {
+  margin-top: 5px;
+  color: #8f8f8f;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cui-shelf-tag {
+  display: inline-block;
+  margin-top: 7px;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #eaf8f7;
+  color: #209d92;
+  font-size: 11px;
+}
+
+.cui-shelf-more {
+  color: #aaa;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cui-social-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #aaa;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+
+.cui-social-section-title {
+  padding: 18px 16px 8px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #444;
+}
+
+.cui-post-compose {
+  display: none;
+  margin: 12px 14px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.cui-post-compose textarea {
+  width: 100%;
+  min-height: 86px;
+  padding: 10px;
+  border: 1px solid var(--cui-border);
+  border-radius: 10px;
+  background: #fafafa;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  resize: none;
+  outline: none;
+}
+
+.cui-post-compose-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cui-post-compose-actions button {
+  padding: 7px 16px;
+  border: 1px solid var(--cui-border);
+  border-radius: 16px;
+  background: #fff;
+  color: #777;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cui-post-compose-actions button.primary {
+  border-color: #28c6b9;
+  background: #28c6b9;
+  color: #fff;
+}
+
+.cui-pond-feed {
+  padding: 10px 14px 20px;
+}
+
+.cui-post-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.cui-post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cui-post-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eaf8f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex: 0 0 42px;
+}
+
+.cui-post-user {
+  flex: 1;
+}
+
+.cui-post-name {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.cui-post-time {
+  margin-top: 2px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.cui-post-text {
+  margin-top: 14px;
+  color: #3a3a3a;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.cui-post-link {
+  color: #20b7aa;
+  text-decoration: underline;
+}
+
+.cui-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.cui-post-shot {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #f1eee8;
+  padding: 6px;
+  font-size: 8px;
+  color: #9a9388;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.cui-post-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.cui-post-actions {
+  display: flex;
+  gap: 26px;
+  margin-top: 14px;
+  color: #777;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cui-post-actions span.active { color: #20b7aa; }
+
+.cui-profile-hero {
+  background: #fff;
+  padding: 30px 18px 18px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cui-profile-avatar {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #eaf8f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  border: 2px solid #c9eeea;
+}
+
+.cui-profile-name {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.cui-profile-sub {
+  margin-top: 4px;
+  color: #999;
+  font-size: 12px;
+}
+
+.cui-profile-grid-card {
+  margin: 12px 14px;
+  padding: 18px 6px;
+  background: #fff;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.cui-profile-tile {
+  text-align: center;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.cui-profile-tile-icon {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 6px;
+  border: 2px solid #59c9bf;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #28b5aa;
+  font-size: 18px;
+  background: #fff;
+}
+
+.cui-profile-tile-label {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 12px;
+  color: #555;
+}
+
+.cui-profile-card {
+  margin: 12px 14px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.cui-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: pointer;
+}
+
+.cui-profile-row:last-child { border-bottom: none; }
+
+.cui-profile-row-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #eaf8f7;
+  color: #28b5aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex: 0 0 30px;
+}
+
+.cui-profile-row-text {
+  flex: 1;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  color: #3a3a3a;
+}
+
+.cui-profile-row-note {
+  color: #aaa;
+  font-size: 12px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+
+.cui-profile-arrow { color: #bbb; }
+
+.cui-detail-body { padding-bottom: 80px; }
+
+.cui-detail-head {
+  margin: 14px;
+  padding: 18px;
+  background: linear-gradient(135deg, #e8f8f5, #f4fbf9);
+  border-radius: 14px;
+}
+
+.cui-detail-head-title {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2f6f68;
+}
+
+.cui-detail-head-desc {
+  margin-top: 6px;
+  color: #6a9a94;
+  font-size: 13px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+
+.cui-detail-card {
+  margin: 0 14px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.cui-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.cui-detail-item:last-child { border-bottom: none; }
+
+.cui-detail-item[onclick] { cursor: pointer; }
+.cui-detail-item[onclick]:active { background: #f7fbf9; }
+
+.cui-detail-item-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eef8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.cui-detail-item-main { flex: 1; min-width: 0; }
+
+.cui-detail-item-title {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  color: #2f2f2f;
+}
+
+.cui-detail-item-desc {
+  margin-top: 4px;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+
+@media (min-width: 768px) {
+  .cui-social-page > .cui-social-header,
+  .cui-social-page > .cui-social-chips,
+  .cui-social-page > .cui-pond-feed,
+  .cui-social-page > .cui-shelf-list,
+  .cui-social-page > .cui-profile-hero,
+  .cui-social-page > .cui-profile-grid-card,
+  .cui-social-page > .cui-profile-card {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cui-profile-grid-card {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .cui-pond-feed {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cui-post-card { margin-bottom: 0; }
+}
