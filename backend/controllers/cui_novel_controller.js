@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-03 |大模型：Seed-Code
+时间：2026-12-07 |大模型：claude-opus-6
 小说控制器
 */
 const cuiNovelModel = require('../models/cui_novel_model');
@@ -40,8 +40,8 @@ const cuiNovelController = {
   },
   async cuiAdminList(req, res) {
     try {
-      const list = await cuiNovelModel.cuiList({ keyword: req.query.keyword, limit: 50, offset: 0 });
-      cuiRes(res, 0, 'ok', list);
+      const data = await cuiNovelModel.cuiPage(req.query);
+      cuiRes(res, 0, 'ok', data);
     } catch (e) { cuiRes(res, 1, e.message); }
   },
   async cuiAdminCreate(req, res) {

@@ -167,6 +167,12 @@
     .modal-actions {
       display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;
     }
+    .cui_pager {
+      display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0;
+    }
+    .cui_pager button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cui_page_info { font-size: 12px; color: #8b8fa3; }
     @media (max-width: 900px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; }
@@ -235,7 +241,7 @@
     </div>
     <div class="table-card">
       <div class="table-toolbar">
-        <input type="text" id="cui-novel-search" placeholder="搜索小说标题..." style="padding:7px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;" oninput="loadNovels()">
+        <input type="text" id="cui-novel-search" placeholder="搜索小说标题、作者或标签..." style="padding:7px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;" oninput="cuiResetPage('novels'); loadNovels();">
       </div>
       <table>
         <thead>
@@ -243,6 +249,7 @@
         </thead>
         <tbody id="cui-novel-tbody"></tbody>
       </table>
+      <div id="cui-novel-pager" class="cui_pager"></div>
     </div>
   </div>
 
@@ -252,12 +259,16 @@
       <button class="btn btn-primary" onclick="openCategoryModal()">+ 新增分类</button>
     </div>
     <div class="table-card">
+      <div class="table-toolbar">
+        <input type="text" id="cui-category-search" placeholder="搜索分类名称..." style="padding:7px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;" oninput="cuiResetPage('categories'); loadCategories();">
+      </div>
       <table>
         <thead>
           <tr><th>ID</th><th>分类名称</th><th>小说数量</th><th>图标</th><th>操作</th></tr>
         </thead>
         <tbody id="cui-category-tbody"></tbody>
       </table>
+      <div id="cui-category-pager" class="cui_pager"></div>
     </div>
   </div>
 
@@ -266,12 +277,16 @@
       <div><h1>👥 用户管理</h1><div class="breadcrumb">首页 / 用户管理</div></div>
     </div>
     <div class="table-card">
+      <div class="table-toolbar">
+        <input type="text" id="cui-user-search" placeholder="搜索用户名..." style="padding:7px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;" oninput="cuiResetPage('users'); loadUsers();">
+      </div>
       <table>
         <thead>
           <tr><th>ID</th><th>用户名</th><th>角色</th><th>创建时间</th><th>操作</th></tr>
         </thead>
         <tbody id="cui-user-tbody"></tbody>
       </table>
+      <div id="cui-user-pager" class="cui_pager"></div>
     </div>
   </div>
 
@@ -302,15 +317,59 @@
 <script src="js/cui_common.js"></script>
 <script>
 var CUI = CUI || {};
-CUI.apiBase = (location.port === '9122' || location.port === '') ? '' : 'http://' + location.hostname + ':9122';
+var cuiOriginalApi = CUI.api;
 CUI.api = function(url, opts) {
-  opts = opts || {};
-  return fetch(CUI.apiBase + url, {
-    method: opts.method || 'GET',
-    headers: Object.assign({'Content-Type':'application/json'}, opts.headers||{}),
-    body: opts.body ? JSON.stringify(opts.body) : undefined
-  }).then(function(r){ return r.json(); });
+  return cuiOriginalApi(url, opts).then(function(res){
+    console.log('[CUI API]', url, res);
+    if (res && res.code !== 0) console.error('[CUI API ERROR]', url, res.msg);
+    return res;
+  }).catch(function(err){
+    console.error('[CUI API ERROR]', url, err);
+    throw err;
+  });
 };
+
+var cuiPageState = {
+  novels: { page: 1, pageSize: 10 },
+  categories: { page: 1, pageSize: 10 },
+  users: { page: 1, pageSize: 10 }
+};
+
+function cuiResetPage(cuiKey) {
+  cuiPageState[cuiKey].page = 1;
+}
+
+function cuiPageQuery(cuiKey, cuiKeyword) {
+  var cuiState = cuiPageState[cuiKey];
+  return 'keyword=' + encodeURIComponent(cuiKeyword || '') +
+    '&limit=' + cuiState.pageSize +
+    '&offset=' + ((cuiState.page - 1) * cuiState.pageSize);
+}
+
+function cuiRenderPager(cuiKey, cuiTotal, cuiContainerId) {
+  var cuiState = cuiPageState[cuiKey];
+  var cuiPages = Math.max(1, Math.ceil(cuiTotal / cuiState.pageSize));
+  if (cuiState.page > cuiPages) {
+    cuiState.page = cuiPages;
+    cuiLoadPage(cuiKey);
+    return;
+  }
+  document.getElementById(cuiContainerId).innerHTML =
+    '<button class="btn btn-outline" ' + (cuiState.page <= 1 ? 'disabled' : '') + ' onclick="cuiChangePage(\'' + cuiKey + '\',-1)">上一页</button>' +
+    '<span class="cui_page_info">第 ' + cuiState.page + ' / ' + cuiPages + ' 页 · 共 ' + cuiTotal + ' 条</span>' +
+    '<button class="btn btn-outline" ' + (cuiState.page >= cuiPages ? 'disabled' : '') + ' onclick="cuiChangePage(\'' + cuiKey + '\',1)">下一页</button>';
+}
+
+function cuiChangePage(cuiKey, cuiDelta) {
+  cuiPageState[cuiKey].page += cuiDelta;
+  cuiLoadPage(cuiKey);
+}
+
+function cuiLoadPage(cuiKey) {
+  if (cuiKey === 'novels') loadNovels();
+  if (cuiKey === 'categories') loadCategories();
+  if (cuiKey === 'users') loadUsers();
+}
 
 function switchPage(page) {
   document.querySelectorAll('.menu-item').forEach(function(el){ el.classList.toggle('active', el.dataset.page === page); });
@@ -411,61 +470,71 @@ function loadDashboard() {
 
 function loadNovels() {
   var kw = (document.getElementById('cui-novel-search') || {}).value || '';
+  var cuiQuery = cuiPageQuery('novels', kw);
   CUI.api('/api/categories').then(function(catRes){
-  var catNames = {};
-  ((catRes && catRes.data) || []).forEach(function(c){ catNames[c.cui_id] = c.cui_name; });
-  return CUI.api('/api/admin/novels?keyword=' + encodeURIComponent(kw)).then(function(res){
-    if (res.code !== 0) return;
-    var list = res.data || [];
-    var html = '';
-    list.forEach(function(n){
-      html += '<tr>';
-      html += '<td>' + n.cui_id + '</td>';
-      html += '<td><b>' + n.cui_title + '</b></td>';
-      html += '<td>' + n.cui_author + '</td>';
-      html += '<td><span class="badge badge-active">' + (catNames[n.cui_category_id] || '未分类') + '</span></td>';
-      html += '<td>' + (n.cui_rating_avg || 0) + '</td>';
-      html += '<td>' + (n.cui_word_count || 0) + '</td>';
-      html += '<td>';
-      html += '<button class="btn btn-outline" style="margin-right:6px;" onclick="openNovelModal(' + n.cui_id + ')">编辑</button>';
-      html += '<button class="btn btn-danger" onclick="deleteNovel(' + n.cui_id + ', \'' + n.cui_title.replace(/'/g,"\\'") + '\')">删除</button>';
-      html += '</td></tr>';
+    var catNames = {};
+    ((catRes && catRes.data) || []).forEach(function(c){ catNames[c.cui_id] = c.cui_name; });
+    return CUI.api('/api/admin/novels?' + cuiQuery).then(function(res){
+      if (res.code !== 0) return;
+      var list = (res.data && res.data.list) || [];
+      var total = (res.data && res.data.total) || 0;
+      var html = '';
+      list.forEach(function(n){
+        html += '<tr>';
+        html += '<td>' + n.cui_id + '</td>';
+        html += '<td><b>' + n.cui_title + '</b></td>';
+        html += '<td>' + n.cui_author + '</td>';
+        html += '<td><span class="badge badge-active">' + (catNames[n.cui_category_id] || '未分类') + '</span></td>';
+        html += '<td>' + (n.cui_rating_avg || 0) + '</td>';
+        html += '<td>' + (n.cui_word_count || 0) + '</td>';
+        html += '<td>';
+        html += '<button class="btn btn-outline" style="margin-right:6px;" onclick="openNovelModal(' + n.cui_id + ')">编辑</button>';
+        html += '<button class="btn btn-danger" onclick="deleteNovel(' + n.cui_id + ', \'' + n.cui_title.replace(/'/g,"\\'") + '\')">删除</button>';
+        html += '</td></tr>';
+      });
+      document.getElementById('cui-novel-tbody').innerHTML = html || '<tr><td colspan="7" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>';
+      cuiRenderPager('novels', total, 'cui-novel-pager');
     });
-    document.getElementById('cui-novel-tbody').innerHTML = html || '<tr><td colspan="7" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>';
-  });
   });
 }
 
 function loadCategories() {
+  var kw = (document.getElementById('cui-category-search') || {}).value || '';
+  var cuiQuery = cuiPageQuery('categories', kw);
   CUI.api('/api/admin/overview').then(function(ov){
     var counts = {};
     if (ov.code === 0 && ov.data && ov.data.categoryStats) {
       ov.data.categoryStats.forEach(function(s){ counts[s.cui_name] = s.cnt; });
     }
-    return CUI.api('/api/categories').then(function(res){
-    if (res.code !== 0) return;
-    var list = res.data || [];
-    var html = '';
-    list.forEach(function(c){
-      html += '<tr>';
-      html += '<td>' + c.cui_id + '</td>';
-      html += '<td>' + c.cui_name + '</td>';
-      html += '<td>' + (counts[c.cui_name] || 0) + '</td>';
-      html += '<td>' + (c.cui_icon || '📖') + '</td>';
-      html += '<td>';
-      html += '<button class="btn btn-outline" style="margin-right:6px;" onclick="openCategoryModal(' + c.cui_id + ')">编辑</button>';
-      html += '<button class="btn btn-danger" onclick="deleteCategory(' + c.cui_id + ', \'' + c.cui_name + '\')">删除</button>';
-      html += '</td></tr>';
-    });
-    document.getElementById('cui-category-tbody').innerHTML = html;
+    return CUI.api('/api/categories/page?' + cuiQuery).then(function(res){
+      if (res.code !== 0) return;
+      var list = (res.data && res.data.list) || [];
+      var total = (res.data && res.data.total) || 0;
+      var html = '';
+      list.forEach(function(c){
+        html += '<tr>';
+        html += '<td>' + c.cui_id + '</td>';
+        html += '<td>' + c.cui_name + '</td>';
+        html += '<td>' + (counts[c.cui_name] || 0) + '</td>';
+        html += '<td>' + (c.cui_icon || '📖') + '</td>';
+        html += '<td>';
+        html += '<button class="btn btn-outline" style="margin-right:6px;" onclick="openCategoryModal(' + c.cui_id + ')">编辑</button>';
+        html += '<button class="btn btn-danger" onclick="deleteCategory(' + c.cui_id + ', \'' + c.cui_name + '\')">删除</button>';
+        html += '</td></tr>';
+      });
+      document.getElementById('cui-category-tbody').innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>';
+      cuiRenderPager('categories', total, 'cui-category-pager');
     });
   });
 }
 
 function loadUsers() {
-  CUI.api('/api/users').then(function(res){
+  var kw = (document.getElementById('cui-user-search') || {}).value || '';
+  var cuiQuery = cuiPageQuery('users', kw);
+  CUI.api('/api/users/page?' + cuiQuery).then(function(res){
     if (res.code !== 0) return;
-    var list = res.data || [];
+    var list = (res.data && res.data.list) || [];
+    var total = (res.data && res.data.total) || 0;
     var html = '';
     list.forEach(function(u){
       var roleBadge = (Number(u.cui_role) === 2) ? '<span class="badge badge-admin">管理员</span>' : '<span class="badge badge-user">普通用户</span>';
@@ -477,7 +546,8 @@ function loadUsers() {
       html += '<td><button class="btn btn-danger" onclick="deleteUser(' + u.cui_id + ', \'' + u.cui_username + '\')">删除</button></td>';
       html += '</tr>';
     });
-    document.getElementById('cui-user-tbody').innerHTML = html;
+    document.getElementById('cui-user-tbody').innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:#999;padding:30px;">暂无数据</td></tr>';
+    cuiRenderPager('users', total, 'cui-user-pager');
   });
 }
 
@@ -589,7 +659,22 @@ function deleteUser(id, name) {
   cuiAskDelete('/api/users/' + id, '确定要删除用户「' + name + '」吗？删除后无法恢复。', loadUsers);
 }
 
-switchPage('dashboard');
+function cuiCheckAdmin() {
+  return CUI.api('/api/users/current').then(function(res){
+    if (res.code !== 0 || !res.data || Number(res.data.role) !== 2) {
+      window.location.replace('login.html?redirect=admin.html');
+      return false;
+    }
+    switchPage('dashboard');
+    return true;
+  }).catch(function(err){
+    console.error('管理员身份校验失败', err);
+    window.location.replace('login.html?redirect=admin.html');
+    return false;
+  });
+}
+
+cuiCheckAdmin();
 </script>
 </body>
 </html>

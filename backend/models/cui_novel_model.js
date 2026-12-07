@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-03 |大模型：Seed-Code
+时间：2026-12-07 |大模型：claude-opus-6
 小说数据模型
 */
 const cuiPool = require('../config/cui_db');
@@ -19,6 +19,24 @@ const cuiNovelModel = {
     cuiSql += ' LIMIT ' + cuiLimit + ' OFFSET ' + cuiOffset;
     const [rows] = await cuiPool.query(cuiSql, cuiParams);
     return rows;
+  },
+  async cuiPage(params = {}) {
+    const cuiKeyword = params.keyword || '';
+    const cuiLimit = parseInt(params.limit) || 10;
+    const cuiOffset = parseInt(params.offset) || 0;
+    const cuiParams = [];
+    let cuiSql = 'SELECT * FROM cui_novels WHERE 1=1';
+    if (cuiKeyword) {
+      cuiSql += ' AND (cui_title LIKE ? OR cui_author LIKE ? OR cui_tags LIKE ?)';
+      const kw = '%' + cuiKeyword + '%';
+      cuiParams.push(kw, kw, kw);
+    }
+    cuiSql += ' ORDER BY cui_bookshelf_count DESC, cui_id DESC LIMIT ' + cuiLimit + ' OFFSET ' + cuiOffset;
+    const [rows] = await cuiPool.query(cuiSql, cuiParams);
+    let countSql = 'SELECT COUNT(*) AS cnt FROM cui_novels WHERE 1=1';
+    if (cuiKeyword) countSql += ' AND (cui_title LIKE ? OR cui_author LIKE ? OR cui_tags LIKE ?)';
+    const [count] = await cuiPool.query(countSql, cuiParams);
+    return { list: rows, total: count[0].cnt };
   },
   async cuiCount(params = {}) {
     let cuiSql = 'SELECT COUNT(*) AS cnt FROM cui_novels WHERE 1=1';
