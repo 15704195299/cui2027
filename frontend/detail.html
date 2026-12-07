@@ -1,6 +1,6 @@
 <!--
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-03 |大模型：Seed-Code
+时间：2026-12-07 |大模型：claude-opus-6
 小说详情页
 -->
 <!DOCTYPE html>
@@ -124,26 +124,85 @@
       background: var(--cui-primary);
       color: #fff;
     }
+    .cui-detail-page { padding-bottom: 80px; }
     .cui-comment-item {
-      padding: 10px 0;
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--cui-border);
     }
     .cui-comment-item:last-child { border-bottom: none; }
+    .cui-comment-avatar {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #71d6cd, #9fe4de);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cui-comment-body { min-width: 0; flex: 1; }
     .cui-comment-head {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       color: var(--cui-text-gray);
       margin-bottom: 4px;
     }
-    .cui-comment-name { color: var(--cui-primary); font-weight: 600; }
+    .cui-comment-name { color: var(--cui-primary-dark); font-weight: 600; }
     .cui-comment-content { font-size: 13px; color: #333; line-height: 1.6; }
+    .cui-empty-comments { padding: 24px 8px; text-align: center; color: var(--cui-text-gray); font-size: 13px; }
+
+    @media (min-width: 768px) {
+      .cui-detail-page {
+        max-width: 1240px;
+        padding: 24px clamp(24px, 4vw, 56px) 110px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 20px 24px;
+        align-items: start;
+        background: transparent;
+      }
+      .cui-detail-page .cui-header,
+      .cui-detail-page .cui-detail-hero,
+      .cui-detail-page .cui-stats-bar,
+      .cui-detail-page .cui-actions-bar { grid-column: 1 / -1; }
+      .cui-header { padding: 18px 24px; border-radius: 16px 16px 0 0; }
+      .cui-header .cui-title { font-size: 22px; }
+      .cui-detail-hero { padding: 32px; gap: 32px; border-radius: 20px; align-items: center; }
+      .cui-detail-cover { width: 200px; height: 268px; border-radius: 14px; }
+      .cui-detail-info h1 { font-size: 30px; margin-bottom: 10px; }
+      .cui-detail-info .cui-author { font-size: 16px; margin-bottom: 8px; }
+      .cui-detail-info .cui-cat-pill { padding: 5px 14px; border-radius: 14px; font-size: 13px; }
+      .cui-stats-bar { margin: 0; padding: 20px 0; border-radius: 16px; }
+      .cui-stat .cui-num { font-size: 24px; }
+      .cui-stat .cui-label { font-size: 13px; }
+      .cui-detail-section { margin: 0; padding: 26px 28px; border-radius: 16px; min-height: 280px; }
+      .cui-detail-section h3 { font-size: 20px; margin-bottom: 16px; }
+      .cui-detail-section .cui-intro { font-size: 16px; line-height: 1.9; }
+      .cui-comment-item { gap: 14px; padding: 14px 0; }
+      .cui-comment-avatar { width: 40px; height: 40px; flex-basis: 40px; font-size: 16px; }
+      .cui-comment-head { font-size: 13px; }
+      .cui-comment-content { font-size: 15px; }
+      .cui-actions-bar {
+        width: min(1240px, calc(100% - clamp(24px, 4vw, 56px) * 2));
+        max-width: none;
+        border-radius: 16px 16px 0 0;
+        padding: 14px 24px;
+      }
+      .cui-action-btn { padding: 13px; font-size: 16px; }
+    }
   </style>
 </head>
 <body>
 <canvas id="cui-canvas-bg"></canvas>
 
-<div class="cui-mobile" style="padding-bottom:70px;">
+<div class="cui-mobile cui-detail-page">
   <div class="cui-header">
     <div class="cui-back" onclick="history.back()">‹</div>
     <div class="cui-title">小说详情</div>
@@ -161,13 +220,13 @@
     <div class="cui-stat"><div class="cui-num" id="cui-chap-count">-</div><div class="cui-label">章节</div></div>
   </div>
 
-  <div class="cui-detail-section">
+  <div class="cui-detail-section cui-detail-intro">
     <h3>📖 作品简介</h3>
     <div id="cui-intro" class="cui-intro">加载中...</div>
   </div>
 
-  <div class="cui-detail-section">
-    <h3>💬 读者评论</h3>
+  <div class="cui-detail-section cui-detail-comments">
+    <h3 id="cui-comments-title">💬 读者评论</h3>
     <div id="cui-comments">加载中...</div>
   </div>
 
@@ -266,6 +325,23 @@ function cuiStartRead() {
   else CUI.go('reader.html?chapter_id=' + cuiChapters[0].cui_id + '&novel_id=' + cuiNovelId);
 }
 
+function cuiRenderCommentList(cuiComments) {
+  var cuiHtml = '';
+  var cuiList = cuiComments || [];
+  cuiList.forEach(function (c) {
+    var cuiName = c.cui_username || ('用户' + c.cui_user_id);
+    cuiHtml += '<div class="cui-comment-item">';
+    cuiHtml += '<div class="cui-comment-avatar">' + cuiName.charAt(0) + '</div>';
+    cuiHtml += '<div class="cui-comment-body">';
+    cuiHtml += '<div class="cui-comment-head"><span class="cui-comment-name">' + cuiName + '</span><span>' + (c.cui_created_at || '') + '</span></div>';
+    cuiHtml += '<div class="cui-comment-content">' + (c.cui_content || '') + '</div>';
+    cuiHtml += '</div></div>';
+  });
+  if (!cuiHtml) cuiHtml = '<div class="cui-empty-comments">还没有评论，快来抢沙发～</div>';
+  document.getElementById('cui-comments').innerHTML = cuiHtml;
+  document.getElementById('cui-comments-title').textContent = '💬 读者评论（' + cuiList.length + '）';
+}
+
 function cuiRenderStaticDetail() {
   var cuiBook = cuiFindBook(cuiKey);
   if (!cuiBook) {
@@ -292,13 +368,7 @@ function cuiRenderStaticDetail() {
   document.getElementById('cui-chap-count').textContent = cuiChapters.length;
   document.getElementById('cui-rating-count').textContent = 128;
 
-  var cuiCommentHtml = '';
-  cuiBuildComments(cuiBook).forEach(function (c) {
-    cuiCommentHtml += '<div class="cui-comment-item">';
-    cuiCommentHtml += '<div class="cui-comment-head"><span class="cui-comment-name">👤 ' + c.cui_username + '</span><span>' + c.cui_created_at + '</span></div>';
-    cuiCommentHtml += '<div class="cui-comment-content">' + c.cui_content + '</div></div>';
-  });
-  document.getElementById('cui-comments').innerHTML = cuiCommentHtml;
+  cuiRenderCommentList(cuiBuildComments(cuiBook));
 
   cuiSetShelfUi(cuiIsInShelf(cuiBook));
 }
@@ -338,17 +408,9 @@ if (cuiIsStatic) {
   }).catch(function (e) { console.error('load chapters failed:', e); });
 
   CUI.api('/api/actions/comments/' + cuiNovelId).then(function (res) {
+    console.log('comments:', res);
     if (res.code !== 0) return;
-    var comments = res.data || [];
-    var html = '';
-    comments.forEach(function (c) {
-      html += '<div class="cui-comment-item">';
-      html += '<div class="cui-comment-head"><span class="cui-comment-name">👤 ' + (c.cui_username || ('用户' + c.cui_user_id)) + '</span><span>' + (c.cui_created_at || '') + '</span></div>';
-      html += '<div class="cui-comment-content">' + (c.cui_content || '') + '</div>';
-      html += '</div>';
-    });
-    if (!html) html = '<div style="padding:16px;text-align:center;color:var(--cui-text-gray);">还没有评论，快来抢沙发～</div>';
-    document.getElementById('cui-comments').innerHTML = html;
+    cuiRenderCommentList(res.data || []);
   }).catch(function (e) { console.error('load comments failed:', e); });
 }
 </script>

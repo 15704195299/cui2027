@@ -2522,4 +2522,22 @@ INSERT INTO cui_comments (cui_user_id, cui_novel_id, cui_content) VALUES
 -- 2026-12-07 密码加密升级：在全部测试数据 INSERT 之后执行
 UPDATE cui_users SET cui_password='7cd2363ab775f48219f43115d77474e6' WHERE cui_username='admin';
 UPDATE cui_users SET cui_password='c5bd4df0d2eb1c4af859c009ea2ae9a2' WHERE cui_username LIKE 'reader%';
+
+-- 2026-12-07 为全部小说补充读者评论（每本 6 条，可重复执行不产生重复数据）
+INSERT INTO cui_comments (cui_user_id, cui_novel_id, cui_content)
+SELECT cui_tpl.cui_user_id, n.cui_id, CONCAT('《', n.cui_title, '》', cui_tpl.cui_content)
+FROM cui_novels n
+CROSS JOIN (
+  SELECT 2 AS cui_user_id, '的节奏把握得很好，读完还想再翻一遍。' AS cui_content
+  UNION ALL SELECT 3, '人物塑造很立体，尤其是主角的成长线，看着特别有代入感。'
+  UNION ALL SELECT 4, '已经加入书架了，每天睡前都要读一章，太上头了。'
+  UNION ALL SELECT 5, '文笔细腻，细节铺垫到位，结尾的处理很有余味。'
+  UNION ALL SELECT 6, '推荐给朋友了，大家一起追更讨论才更有意思。'
+  UNION ALL SELECT 7, '从开头就被引住了，一口气看到深夜，完全停不下来。'
+) cui_tpl
+WHERE NOT EXISTS (
+  SELECT 1 FROM cui_comments c
+  WHERE c.cui_novel_id = n.cui_id
+    AND c.cui_content = CONCAT('《', n.cui_title, '》', cui_tpl.cui_content)
+);
 -- 说明：摘要为 MD5(cui_ + 明文密码)，与 backend/models/cui_user_model.js 的 cuiHashPassword 保持一致。

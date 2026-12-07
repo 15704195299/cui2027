@@ -96,8 +96,14 @@ function cuiBuildChapters(cuiBook) {
 
 function cuiBuildComments(cuiBook) {
   if (!cuiBook) return [];
+  var cuiTitle = cuiBook.cui_title || '这本书';
+  var cuiCategory = cuiBook.cui_category || '作品';
   return [
-    { cui_username: '月光读者', cui_content: '追完了，剧情很细腻，人物也很鲜活。', cui_created_at: '2026-12-05' },
-    { cui_username: '小书虫', cui_content: '《' + cuiBook.cui_title + '》真的越看越上头，期待后续。', cui_created_at: '2026-12-06' }
+    { cui_username: '月光读者', cui_content: '《' + cuiTitle + '》的节奏把握得很好，读完还想再翻一遍。', cui_created_at: '2026-12-02' },
+    { cui_username: '小书虫', cui_content: '人物塑造很立体，尤其是主角的成长线，看着特别有代入感。', cui_created_at: '2026-12-03' },
+    { cui_username: '晚风翻书', cui_content: '已经把《' + cuiTitle + '》加入书架了，每天睡前都要读一章。', cui_created_at: '2026-12-04' },
+    { cui_username: '橘子汽水', cui_content: '作为' + cuiCategory + '题材，文笔细腻，细节铺垫到位，结尾也很有余味。', cui_created_at: '2026-12-05' },
+    { cui_username: '追更小队', cui_content: '推荐给朋友了，大家一起追《' + cuiTitle + '》讨论才更有意思。', cui_created_at: '2026-12-06' },
+    { cui_username: '林间来信', cui_content: '从开头就被引住了，一口气看到深夜，完全停不下来。', cui_created_at: '2026-12-07' }
   ];
 }
