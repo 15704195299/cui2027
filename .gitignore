@@ -4,3 +4,7 @@ node_modules/
 .DS_Store
 .trae-html-share-packages/
 .playwright-cli/
+.empty_info
+_debug_old.log
+*.pyc
+__pycache__/
