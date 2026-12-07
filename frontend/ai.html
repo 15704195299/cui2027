@@ -1,0 +1,171 @@
+<!--
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+AI 选书助手页面
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 选书助手 - 轻悦小说</title>
+  <link rel="stylesheet" href="css/cui_mobile.css">
+  <style>
+    body { background: #f7f7f7; }
+    .cui_ai_wrap { max-width: 480px; margin: 0 auto; padding: 24px 18px 40px; }
+    .cui_ai_header { margin-bottom: 20px; }
+    .cui_ai_header h1 { font-size: 24px; color: #1a1a2e; margin-bottom: 8px; font-family: "STKaiti", "KaiTi", serif; }
+    .cui_ai_header p { font-size: 13px; color: #8a8a8a; line-height: 1.6; }
+    .cui_ai_card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 16px; }
+    .cui_ai_label { display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 10px; }
+    .cui_ai_input { width: 100%; min-height: 96px; padding: 12px 14px; border: 1px solid #e5e5e5; border-radius: 12px; font-size: 14px; font-family: inherit; resize: vertical; outline: none; background: #fafafa; }
+    .cui_ai_input:focus { border-color: #71d6cd; background: #fff; }
+    .cui_ai_tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .cui_ai_tag { padding: 6px 12px; border: 1px solid #d8f1ec; border-radius: 999px; background: #f2fbf9; color: #4bb8af; font-size: 12px; cursor: pointer; }
+    .cui_ai_actions { display: flex; gap: 10px; margin-top: 14px; }
+    .cui_ai_button { flex: 1; padding: 12px; border: none; border-radius: 12px; background: #71d6cd; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .cui_ai_button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .cui_ai_button_plain { flex: 0 0 96px; background: #fff; color: #666; border: 1px solid #ddd; }
+    .cui_ai_status { margin-top: 10px; font-size: 12px; color: #8a8a8a; line-height: 1.6; }
+    .cui_ai_badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eaf8f7; color: #4bb8af; font-size: 11px; margin-left: 8px; }
+    .cui_ai_summary { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 14px; }
+    .cui_ai_item { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #f0f0f0; text-decoration: none; color: inherit; }
+    .cui_ai_cover { width: 62px; height: 82px; object-fit: cover; border-radius: 8px; background: #eaf8f7; flex-shrink: 0; }
+    .cui_ai_item_body { flex: 1; min-width: 0; }
+    .cui_ai_item_title { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+    .cui_ai_item_author { font-size: 12px; color: #8a8a8a; margin-bottom: 6px; }
+    .cui_ai_item_reason { font-size: 12px; color: #4bb8af; line-height: 1.6; }
+    .cui_ai_empty { text-align: center; color: #999; font-size: 13px; padding: 28px 0; }
+  </style>
+</head>
+<body>
+<div class="cui_ai_wrap">
+  <header class="cui_ai_header">
+    <h1>AI 选书助手 <span class="cui_ai_badge" id="cui-ai-source">待调用</span></h1>
+    <p>说出你想读的题材、情绪或关键词，助手会从本站书库中挑选合适的作品。</p>
+  </header>
+
+  <section class="cui_ai_card">
+    <label class="cui_ai_label" for="cui-ai-preference">你的阅读偏好</label>
+    <textarea id="cui-ai-preference" class="cui_ai_input" placeholder="例如：喜欢悬疑推理、成长题材、评分高的经典作品"></textarea>
+    <div class="cui_ai_tags">
+      <span class="cui_ai_tag" onclick="cuiFillPreference('悬疑 推理 成长')">悬疑推理</span>
+      <span class="cui_ai_tag" onclick="cuiFillPreference('言情 校园 甜宠')">甜蜜言情</span>
+      <span class="cui_ai_tag" onclick="cuiFillPreference('经典 散文 外国文学')">经典文学</span>
+      <span class="cui_ai_tag" onclick="cuiFillPreference('仙侠 师徒 原创')">仙侠幻想</span>
+    </div>
+    <div class="cui_ai_actions">
+      <button id="cui-ai-submit" class="cui_ai_button" onclick="cuiAskAi()">生成推荐</button>
+      <button class="cui_ai_button cui_ai_button_plain" onclick="CUI.go('index.html')">返回书城</button>
+    </div>
+    <div id="cui-ai-status" class="cui_ai_status"></div>
+  </section>
+
+  <section class="cui_ai_card">
+    <div class="cui_ai_label">推荐结果</div>
+    <div id="cui-ai-result" class="cui_ai_empty">填写偏好后点击“生成推荐”</div>
+  </section>
+</div>
+
+<script src="js/cui_common.js"></script>
+<script>
+function cuiFillPreference(cuiText) {
+  document.getElementById('cui-ai-preference').value = cuiText;
+}
+
+function cuiSetStatus(cuiText) {
+  document.getElementById('cui-ai-status').textContent = cuiText || '';
+}
+
+function cuiRenderAiResult(cuiData) {
+  var cuiResult = document.getElementById('cui-ai-result');
+  cuiResult.className = '';
+  cuiResult.textContent = '';
+  document.getElementById('cui-ai-source').textContent = cuiData.source === 'llm' ? '大模型生成' : '本地智能推荐';
+
+  var cuiSummary = document.createElement('div');
+  cuiSummary.className = 'cui_ai_summary';
+  cuiSummary.textContent = cuiData.summary || '';
+  cuiResult.appendChild(cuiSummary);
+
+  if (cuiData.note) {
+    var cuiNote = document.createElement('div');
+    cuiNote.className = 'cui_ai_status';
+    cuiNote.textContent = cuiData.note;
+    cuiResult.appendChild(cuiNote);
+  }
+
+  var cuiItems = cuiData.items || [];
+  if (!cuiItems.length) {
+    cuiResult.innerHTML = '<div class="cui_ai_empty">暂时没有匹配的书籍</div>';
+    return;
+  }
+  cuiItems.forEach(function (cuiItem) {
+    var cuiLink = document.createElement('a');
+    cuiLink.className = 'cui_ai_item';
+    cuiLink.href = 'detail.html?id=' + encodeURIComponent(cuiItem.id);
+
+    var cuiCover = document.createElement('img');
+    cuiCover.className = 'cui_ai_cover';
+    cuiCover.src = cuiItem.cover || 'images/cui_week_1.jpg';
+    cuiCover.alt = cuiItem.title;
+
+    var cuiBody = document.createElement('div');
+    cuiBody.className = 'cui_ai_item_body';
+    var cuiTitle = document.createElement('div');
+    cuiTitle.className = 'cui_ai_item_title';
+    cuiTitle.textContent = cuiItem.title;
+    var cuiAuthor = document.createElement('div');
+    cuiAuthor.className = 'cui_ai_item_author';
+    cuiAuthor.textContent = '作者：' + (cuiItem.author || '佚名');
+    var cuiReason = document.createElement('div');
+    cuiReason.className = 'cui_ai_item_reason';
+    cuiReason.textContent = cuiItem.reason;
+    cuiBody.appendChild(cuiTitle);
+    cuiBody.appendChild(cuiAuthor);
+    cuiBody.appendChild(cuiReason);
+
+    cuiLink.appendChild(cuiCover);
+    cuiLink.appendChild(cuiBody);
+    cuiResult.appendChild(cuiLink);
+  });
+}
+
+function cuiAskAi() {
+  var cuiPreference = document.getElementById('cui-ai-preference').value.trim();
+  if (!cuiPreference) {
+    cuiSetStatus('请先填写阅读偏好');
+    return;
+  }
+  var cuiButton = document.getElementById('cui-ai-submit');
+  cuiButton.disabled = true;
+  cuiSetStatus('正在分析你的阅读偏好…');
+  CUI.api('/api/ai/recommend', { method: 'POST', body: { preference: cuiPreference, limit: 3 } })
+    .then(function (cuiRes) {
+      console.log('AI recommend:', cuiRes);
+      if (cuiRes.code !== 0) {
+        console.error('AI recommend failed:', cuiRes.msg);
+        cuiSetStatus(cuiRes.msg || '推荐失败');
+        return;
+      }
+      cuiRenderAiResult(cuiRes.data || {});
+      cuiSetStatus('推荐完成，点击书籍可查看详情。');
+    })
+    .catch(function (cuiError) {
+      console.error('AI recommend error:', cuiError);
+      cuiSetStatus('网络异常，请稍后重试');
+    })
+    .finally(function () { cuiButton.disabled = false; });
+}
+
+CUI.api('/api/ai/status').then(function (cuiRes) {
+  console.log('AI status:', cuiRes);
+  if (cuiRes.code === 0 && cuiRes.data && cuiRes.data.configured) {
+    cuiSetStatus('大模型接口已配置，可以开始推荐。');
+  } else {
+    cuiSetStatus('当前未配置大模型密钥，将使用本地智能推荐；配置方法见 backend/.env.example。');
+  }
+}).catch(function (cuiError) { console.error('AI status error:', cuiError); });
+</script>
+</body>
+</html>
