@@ -45,6 +45,12 @@
       background: #fafafa;
     }
     .cui-form-input:focus { border-color: var(--cui-primary); background: #fff; }
+    .cui-captcha-row { display: flex; gap: 10px; align-items: center; }
+    .cui-captcha-row .cui-form-input { flex: 1; min-width: 0; }
+    .cui-captcha-img {
+      width: 110px; height: 42px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--cui-border); background: #f2fbf9;
+    }
     .cui-form-submit {
       width: 100%;
       padding: 13px;
@@ -97,6 +103,10 @@
     <div class="cui-form-group">
       <input type="password" id="cui-password" class="cui-form-input" placeholder="密码" value="admin123">
     </div>
+    <div class="cui-form-group cui-captcha-row">
+      <input type="text" id="cui-captcha" class="cui-form-input" placeholder="验证码" maxlength="4">
+      <img id="cui-captcha-img" class="cui-captcha-img" alt="点击刷新验证码" onclick="cuiRefreshCaptcha()">
+    </div>
     <div class="cui-error" id="cui-error-msg">登录失败</div>
     <button class="cui-form-submit" onclick="doLogin()">登 录</button>
     <div class="cui-tip">测试账号：admin / admin123（普通用户：reader / reader123）</div>
@@ -111,24 +121,41 @@
 <script>
 CUI.renderCanvas('cui-canvas-bg');
 
+function cuiRefreshCaptcha() {
+  document.getElementById('cui-captcha-img').src = CUI.apiBase + '/api/captcha?t=' + Date.now();
+}
+
 function doLogin() {
   var username = document.getElementById('cui-username').value.trim();
   var password = document.getElementById('cui-password').value;
-  if (!username || !password) {
-    showError('请填写用户名和密码');
+  var captcha = document.getElementById('cui-captcha').value.trim();
+  if (!username || !password || !captcha) {
+    showError('请填写用户名、密码和验证码');
     return;
   }
   showError('');
-  CUI.api('/api/users/login', { method: 'POST', body: { username: username, password: password } })
+  CUI.api('/api/users/login', { method: 'POST', body: { username: username, password: password, captcha: captcha } })
     .then(function (res) {
       console.log('login:', res);
       if (res.code === 0) {
         alert('登录成功！欢迎 ' + res.data.username);
-        CUI.go('profile.html');
+        var cuiRedirect = new URLSearchParams(location.search).get('redirect');
+        if (cuiRedirect === 'admin.html' && Number(res.data.role) === 2) {
+          CUI.go('admin.html');
+        } else {
+          CUI.go('profile.html');
+        }
       } else {
+        console.error('login failed:', res.msg);
         showError(res.msg);
+        cuiRefreshCaptcha();
+        document.getElementById('cui-captcha').value = '';
       }
-    }).catch(function (e) { showError('网络错误'); });
+    }).catch(function (e) {
+      console.error('login error:', e);
+      showError('网络错误');
+      cuiRefreshCaptcha();
+    });
 }
 
 function showError(msg) {
@@ -140,6 +167,8 @@ function showError(msg) {
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') doLogin();
 });
+
+cuiRefreshCaptcha();
 </script>
 </body>
 </html>

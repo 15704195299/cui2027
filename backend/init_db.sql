@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-03 |大模型：Seed-Code
+时间：2026-12-07 |大模型：claude-opus-6
 数据库初始化脚本 - 好书推荐展示网站
 */
 
@@ -104,34 +104,34 @@ INSERT INTO cui_categories (cui_name, cui_sort, cui_icon) VALUES
 ('灵异鬼怪', 10, '👻');
 
 INSERT INTO cui_novels (cui_title, cui_author, cui_cover_url, cui_category_id, cui_intro, cui_status, cui_word_count, cui_rating_avg, cui_bookshelf_count, cui_tags) VALUES
-('斗破苍穹', '天蚕土豆', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20illustration%20dragon%20mountain%20sky&image_size=square', 1, '这里是属于斗气的世界，没有花俏艳丽的魔法，有的仅仅是繁衍到巅峰的斗气！主角萧炎因药老成为了真正的强者，一个崭新的大陆因他而颤抖。', 2, 5300000, 4.6, 28500, '热血,升级,爽文,经典'),
-('凡人修仙传', '忘语', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20xianxia%20novel%20cover%20mountain%20spirit%20cultivation&image_size=square', 5, '一个普通的山村穷小子，偶然之下进入江湖门派，依靠自身努力和合理算计，最终成为修仙界的一代天骄。', 2, 7400000, 4.8, 35200, '修真,修仙,励志,成长'),
-('全职高手', '蝴蝶蓝', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20esports%20novel%20cover%20gaming%20keyboard%20arena&image_size=square', 8, '网游荣耀中被誉为教科书级别的顶尖高手叶修，因为种种原因遭到俱乐部的驱逐，离开职业圈的他寄身于一家网吧成了一个小小的网管。', 2, 5300000, 4.7, 22100, '电竞,网游,职业,团队'),
-('诡秘之主', '爱潜水的乌贼', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20mystery%20novel%20cover%20clock%20arcane%20symbol&image_size=square', 7, '蒸汽与机械的浪潮中，谁能触及非凡？历史和黑暗的迷雾里，又是谁在耳语？我从诡秘中醒来，睁眼看见这个世界。', 2, 3800000, 4.9, 42800, '克苏鲁,蒸汽,神秘,奇幻'),
-('赘婿', '愤怒的香蕉', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ancient%20novel%20cover%20dynasty%20wedding%20portrait&image_size=square', 4, '一个商业巨贾穿越成了苏家的上门女婿，在古代的江南小镇上，他凭自己的商业头脑和超前知识，一步步走向人生巅峰。', 2, 4100000, 4.5, 18900, '穿越,经商,古代,家庭'),
-('流浪地球', '刘慈欣', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20sci-fi%20novel%20cover%20earth%20space%20engine&image_size=square', 3, '太阳即将毁灭，人类在地球表面建造出巨大的推进器，寻找新的家园。然而宇宙之路危机四伏，为了拯救地球，流浪地球时代的年轻人再次挺身而出。', 2, 320000, 4.8, 56700, '科幻,末日,人类,希望'),
-('三体', '刘慈欣', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20sci-fi%20novel%20cover%20three%20bodies%20universe&image_size=square', 3, '文化大革命如火如荼进行的同时，军方探寻外星文明的绝秘计划红岸工程取得了突破性进展。但在按下发射键的那一刻，历经劫难的叶文洁没有意识到，她彻底改变了人类的命运。', 2, 880000, 4.9, 68900, '科幻,硬科幻,宇宙,文明'),
-('神墓', '辰东', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20ancient%20tomb%20warrior&image_size=square', 1, '一个死去万载岁月的平凡青年从远古神墓中复活而出，他究竟是谁？为什么会复活？远古时代到底发生了什么？这一切将由他来揭开。', 2, 4200000, 4.4, 15300, '复活,远古,谜团,热血'),
-('庆余年', '猫腻', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20historical%20novel%20cover%20dynasty%20young%20scholar&image_size=square', 4, '积劳成疾的老中医重生在一个婴儿身上，成了庆国的尚书大人的私生子。他从小在澹州小城中长大，却因为身世之谜一步步卷入朝堂纷争。', 2, 3800000, 4.6, 31200, '穿越,权谋,朝堂,历史'),
-('仙逆', '耳根', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20xianxia%20novel%20cover%20white%20robed%20sword%20mountain&image_size=square', 5, '顺为凡，逆为仙，仙逆之路，逆天而行。少年王林因意外走上修仙之路，在尔虞我诈的修仙界中，他以坚定的意志和过人的智慧，一步步成为仙界强者。', 2, 6500000, 4.7, 27800, '修真,逆天,成长,仙侠'),
-('完美世界', '辰东', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20stone%20village%20primitive&image_size=square', 1, '一粒尘可填海，一根草斩尽日月星辰，弹指间天翻地覆。少年石昊从大荒中走出，开启了他的逆天之旅。', 2, 4800000, 4.5, 19400, '热血,成长,神话,经典'),
-('他从火光中走来', '耳东兔子', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20romance%20novel%20cover%20firefighter%20couple&image_size=square', 6, '十六岁的林鹿，遇见了二十岁的陆沉。一个是在火场中冲锋陷阵的消防队长，一个是娱乐圈冉冉升起的新星。他们的爱情，从火光中走来。', 2, 680000, 4.3, 12100, '言情,现代,消防,娱乐圈'),
-('左耳', '饶雪漫', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20youth%20novel%20cover%20school%20teenagers&image_size=square', 9, '十七岁的女孩李珥，左耳听力不好，却遇见了一群让她成长的人。这是一个关于青春、梦想、爱情和友情的故事。', 2, 320000, 4.2, 9800, '青春,校园,成长,友情'),
-('盗墓笔记', '南派三叔', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20adventure%20novel%20cover%20ancient%20tomb%20mystery&image_size=square', 7, '五十年前，一群长沙土夫子挖到了一部战国帛书，残篇中记载了一个怪异的古墓布局。五十年后，其中一位土夫子的孙子带着探寻真相的念头，进入了这个古墓。', 2, 4500000, 4.6, 38500, '盗墓,探险,悬疑,经典'),
-('心理罪', '雷米', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20detective%20novel%20cover%20dark%20shadow%20crime&image_size=square', 7, '一个喜欢把牛奶和人血搅拌在一起喝下去的杀手，他是有特殊的疾病还是传说中千年不死的吸血鬼？犯罪心理学天才方木，用他敏锐的洞察力揭开一个又一个谜题。', 2, 1200000, 4.5, 16700, '犯罪,心理,推理,悬疑'),
-('都市之最强狂兵', '大水蛇', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20urban%20novel%20cover%20city%20strong%20man&image_size=square', 2, '五年前他被人陷害入狱，五年后他载誉而归，铁血归来，他要用自己的方式守护他爱的人，让那些曾经伤害过他的人付出代价。', 1, 2800000, 4.1, 11200, '都市,复仇,爽文,兵王');
+('斗破苍穹', '天蚕土豆', 'images/cui_classic_moon_sixpence.jpg', 1, '这里是属于斗气的世界，没有花俏艳丽的魔法，有的仅仅是繁衍到巅峰的斗气！主角萧炎因药老成为了真正的强者，一个崭新的大陆因他而颤抖。', 2, 5300000, 4.6, 28500, '热血,升级,爽文,经典'),
+('凡人修仙传', '忘语', 'images/cui_classic_zhao_hua.jpg', 5, '一个普通的山村穷小子，偶然之下进入江湖门派，依靠自身努力和合理算计，最终成为修仙界的一代天骄。', 2, 7400000, 4.8, 35200, '修真,修仙,励志,成长'),
+('全职高手', '蝴蝶蓝', 'images/cui_classic_mockingbird.jpg', 8, '网游荣耀中被誉为教科书级别的顶尖高手叶修，因为种种原因遭到俱乐部的驱逐，离开职业圈的他寄身于一家网吧成了一个小小的网管。', 2, 5300000, 4.7, 22100, '电竞,网游,职业,团队'),
+('诡秘之主', '爱潜水的乌贼', 'images/cui_classic_bian_cheng.jpg', 7, '蒸汽与机械的浪潮中，谁能触及非凡？历史和黑暗的迷雾里，又是谁在耳语？我从诡秘中醒来，睁眼看见这个世界。', 2, 3800000, 4.9, 42800, '克苏鲁,蒸汽,神秘,奇幻'),
+('赘婿', '愤怒的香蕉', 'images/cui_classic_kite_runner.jpg', 4, '一个商业巨贾穿越成了苏家的上门女婿，在古代的江南小镇上，他凭自己的商业头脑和超前知识，一步步走向人生巅峰。', 2, 4100000, 4.5, 18900, '穿越,经商,古代,家庭'),
+('流浪地球', '刘慈欣', 'images/cui_classic_to_live.jpg', 3, '太阳即将毁灭，人类在地球表面建造出巨大的推进器，寻找新的家园。然而宇宙之路危机四伏，为了拯救地球，流浪地球时代的年轻人再次挺身而出。', 2, 320000, 4.8, 56700, '科幻,末日,人类,希望'),
+('三体', '刘慈欣', 'images/cui_classic_20000_leagues.jpg', 3, '文化大革命如火如荼进行的同时，军方探寻外星文明的绝秘计划红岸工程取得了突破性进展。但在按下发射键的那一刻，历经劫难的叶文洁没有意识到，她彻底改变了人类的命运。', 2, 880000, 4.9, 68900, '科幻,硬科幻,宇宙,文明'),
+('神墓', '辰东', 'images/cui_classic_litchi_road.jpg', 1, '一个死去万载岁月的平凡青年从远古神墓中复活而出，他究竟是谁？为什么会复活？远古时代到底发生了什么？这一切将由他来揭开。', 2, 4200000, 4.4, 15300, '复活,远古,谜团,热血'),
+('庆余年', '猫腻', 'images/cui_classic_convenience_store.jpg', 4, '积劳成疾的老中医重生在一个婴儿身上，成了庆国的尚书大人的私生子。他从小在澹州小城中长大，却因为身世之谜一步步卷入朝堂纷争。', 2, 3800000, 4.6, 31200, '穿越,权谋,朝堂,历史'),
+('仙逆', '耳根', 'images/cui_classic_pride_prejudice.jpg', 5, '顺为凡，逆为仙，仙逆之路，逆天而行。少年王林因意外走上修仙之路，在尔虞我诈的修仙界中，他以坚定的意志和过人的智慧，一步步成为仙界强者。', 2, 6500000, 4.7, 27800, '修真,逆天,成长,仙侠'),
+('完美世界', '辰东', 'images/cui_classic_little_prince.jpg', 1, '一粒尘可填海，一根草斩尽日月星辰，弹指间天翻地覆。少年石昊从大荒中走出，开启了他的逆天之旅。', 2, 4800000, 4.5, 19400, '热血,成长,神话,经典'),
+('他从火光中走来', '耳东兔子', 'images/cui_classic_solitude.jpg', 6, '十六岁的林鹿，遇见了二十岁的陆沉。一个是在火场中冲锋陷阵的消防队长，一个是娱乐圈冉冉升起的新星。他们的爱情，从火光中走来。', 2, 680000, 4.3, 12100, '言情,现代,消防,娱乐圈'),
+('左耳', '饶雪漫', 'images/cui_classic_norwegian_wood.jpg', 9, '十七岁的女孩李珥，左耳听力不好，却遇见了一群让她成长的人。这是一个关于青春、梦想、爱情和友情的故事。', 2, 320000, 4.2, 9800, '青春,校园,成长,友情'),
+('盗墓笔记', '南派三叔', 'images/cui_classic_red_mansion.jpg', 7, '五十年前，一群长沙土夫子挖到了一部战国帛书，残篇中记载了一个怪异的古墓布局。五十年后，其中一位土夫子的孙子带着探寻真相的念头，进入了这个古墓。', 2, 4500000, 4.6, 38500, '盗墓,探险,悬疑,经典'),
+('心理罪', '雷米', 'images/cui_classic_notre_dame.jpg', 7, '一个喜欢把牛奶和人血搅拌在一起喝下去的杀手，他是有特殊的疾病还是传说中千年不死的吸血鬼？犯罪心理学天才方木，用他敏锐的洞察力揭开一个又一个谜题。', 2, 1200000, 4.5, 16700, '犯罪,心理,推理,悬疑'),
+('都市之最强狂兵', '大水蛇', 'images/cui_classic_seventh_day.jpg', 2, '五年前他被人陷害入狱，五年后他载誉而归，铁血归来，他要用自己的方式守护他爱的人，让那些曾经伤害过他的人付出代价。', 1, 2800000, 4.1, 11200, '都市,复仇,爽文,兵王');
 
 INSERT INTO cui_users (cui_username, cui_password, cui_role) VALUES
-('admin', 'admin123', 2),
-('reader01', 'reader123', 1),
-('reader02', 'reader123', 1),
-('reader03', 'reader123', 1),
-('reader04', 'reader123', 1),
-('reader05', 'reader123', 1),
-('reader06', 'reader123', 1),
-('reader07', 'reader123', 1),
-('reader08', 'reader123', 1),
-('reader09', 'reader123', 1);
+('admin', '7cd2363ab775f48219f43115d77474e6', 2),
+('reader01', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader02', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader03', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader04', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader05', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader06', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader07', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader08', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+('reader09', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1);
 
 INSERT INTO cui_chapters (cui_novel_id, cui_chapter_no, cui_title, cui_content, cui_word_count) VALUES
 (1, 1, '陨落的天才', '这里是属于斗气的世界，没有花俏艳丽的魔法，有的，仅仅是繁衍到巅峰的斗气！萧家，加玛帝国东北部的乌坦城三大家族之一。今日的萧家，气氛颇为凝重...\n\n萧炎，萧家历史上空前绝后的斗气修炼天才。4岁就开始修炼斗之气，10岁拥有了九段斗之气，11岁突破十段斗之气，一跃成为家族百年之内最年轻的斗者！然而，从12岁那年开始，他的修为却是突然停滞下来，三年时间，依然没有丝毫进步。\n\n所有人都说是他体内的那股神秘力量在作怪，但真相如何，无人知晓...', 2800),

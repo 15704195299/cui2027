@@ -113,22 +113,22 @@ INSERT INTO cui_categories (cui_name, cui_sort, cui_icon) VALUES
 ('鐏靛紓楝兼€?, 10, '馃懟');
 
 INSERT INTO cui_novels (cui_title, cui_author, cui_cover_url, cui_category_id, cui_intro, cui_status, cui_word_count, cui_rating_avg, cui_bookshelf_count, cui_tags) VALUES
-('鏂楃牬鑻嶇┕', '澶╄殨鍦熻眴', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20illustration%20dragon%20mountain%20sky&image_size=square', 1, '杩欓噷鏄睘浜庢枟姘旂殑涓栫晫锛屾病鏈夎姳淇忚壋涓界殑榄旀硶锛屾湁鐨勪粎浠呮槸绻佽鍒板穮宄扮殑鏂楁皵锛佷富瑙掕惂鐐庡洜鑽€佹垚涓轰簡鐪熸鐨勫己鑰咃紝涓€涓喘鏂扮殑澶ч檰鍥犱粬鑰岄ⅳ鎶栥€?, 2, 5300000, 4.6, 28500, '鐑,鍗囩骇,鐖芥枃,缁忓吀'),
-('鍑′汉淇粰浼?, '蹇樿', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20xianxia%20novel%20cover%20mountain%20spirit%20cultivation&image_size=square', 5, '涓€涓櫘閫氱殑灞辨潙绌峰皬瀛愶紝鍋剁劧涔嬩笅杩涘叆姹熸箹闂ㄦ淳锛屼緷闈犺嚜韬姫鍔涘拰鍚堢悊绠楄锛屾渶缁堟垚涓轰慨浠欑晫鐨勪竴浠ｅぉ楠勩€?, 2, 7400000, 4.8, 35200, '淇湡,淇粰,鍔卞織,鎴愰暱'),
-('鍏ㄨ亴楂樻墜', '铦磋澏钃?, 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20esports%20novel%20cover%20gaming%20keyboard%20arena&image_size=square', 8, '缃戞父鑽ｈ€€涓瑾変负鏁欑涔︾骇鍒殑椤跺皷楂樻墜鍙朵慨锛屽洜涓虹绉嶅師鍥犻伃鍒颁勘涔愰儴鐨勯┍閫愶紝绂诲紑鑱屼笟鍦堢殑浠栧瘎韬簬涓€瀹剁綉鍚ф垚浜嗕竴涓皬灏忕殑缃戠銆?, 2, 5300000, 4.7, 22100, '鐢电珵,缃戞父,鑱屼笟,鍥㈤槦'),
-('璇＄涔嬩富', '鐖辨綔姘寸殑涔岃醇', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20mystery%20novel%20cover%20clock%20arcane%20symbol&image_size=square', 7, '钂告苯涓庢満姊扮殑娴疆涓紝璋佽兘瑙﹀強闈炲嚒锛熷巻鍙插拰榛戞殫鐨勮糠闆鹃噷锛屽張鏄皝鍦ㄨ€宠锛熸垜浠庤绉樹腑閱掓潵锛岀潄鐪肩湅瑙佽繖涓笘鐣屻€?, 2, 3800000, 4.9, 42800, '鍏嬭嫃椴?钂告苯,绁炵,濂囧够'),
-('璧樺┛', '鎰ゆ€掔殑棣欒晧', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ancient%20novel%20cover%20dynasty%20wedding%20portrait&image_size=square', 4, '涓€涓晢涓氬法璐剧┛瓒婃垚浜嗚嫃瀹剁殑涓婇棬濂冲┛锛屽湪鍙や唬鐨勬睙鍗楀皬闀囦笂锛屼粬鍑嚜宸辩殑鍟嗕笟澶磋剳鍜岃秴鍓嶇煡璇嗭紝涓€姝ユ璧板悜浜虹敓宸呭嘲銆?, 2, 4100000, 4.5, 18900, '绌胯秺,缁忓晢,鍙や唬,瀹跺涵'),
-('娴佹氮鍦扮悆', '鍒樻厛娆?, 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20sci-fi%20novel%20cover%20earth%20space%20engine&image_size=square', 3, '澶槼鍗冲皢姣佺伃锛屼汉绫诲湪鍦扮悆琛ㄩ潰寤洪€犲嚭宸ㄥぇ鐨勬帹杩涘櫒锛屽鎵炬柊鐨勫鍥€傜劧鑰屽畤瀹欎箣璺嵄鏈哄洓浼忥紝涓轰簡鎷晳鍦扮悆锛屾祦娴湴鐞冩椂浠ｇ殑骞磋交浜哄啀娆℃尯韬€屽嚭銆?, 2, 320000, 4.8, 56700, '绉戝够,鏈棩,浜虹被,甯屾湜'),
-('涓変綋', '鍒樻厛娆?, 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20sci-fi%20novel%20cover%20three%20bodies%20universe&image_size=square', 3, '鏂囧寲澶ч潻鍛藉鐏鑽艰繘琛岀殑鍚屾椂锛屽啗鏂规帰瀵诲鏄熸枃鏄庣殑缁濈璁″垝绾㈠哺宸ョ▼鍙栧緱浜嗙獊鐮存€ц繘灞曘€備絾鍦ㄦ寜涓嬪彂灏勯敭鐨勯偅涓€鍒伙紝鍘嗙粡鍔毦鐨勫彾鏂囨磥娌℃湁鎰忚瘑鍒帮紝濂瑰交搴曟敼鍙樹簡浜虹被鐨勫懡杩愩€?, 2, 880000, 4.9, 68900, '绉戝够,纭骞?瀹囧畽,鏂囨槑'),
-('绁炲', '杈颁笢', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20ancient%20tomb%20warrior&image_size=square', 1, '涓€涓鍘讳竾杞藉瞾鏈堢殑骞冲嚒闈掑勾浠庤繙鍙ょ澧撲腑澶嶆椿鑰屽嚭锛屼粬绌剁珶鏄皝锛熶负浠€涔堜細澶嶆椿锛熻繙鍙ゆ椂浠ｅ埌搴曞彂鐢熶簡浠€涔堬紵杩欎竴鍒囧皢鐢变粬鏉ユ彮寮€銆?, 2, 4200000, 4.4, 15300, '澶嶆椿,杩滃彜,璋滃洟,鐑'),
-('搴嗕綑骞?, '鐚吇', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20historical%20novel%20cover%20dynasty%20young%20scholar&image_size=square', 4, '绉姵鎴愮柧鐨勮€佷腑鍖婚噸鐢熷湪涓€涓┐鍎胯韩涓婏紝鎴愪簡搴嗗浗鐨勫皻涔﹀ぇ浜虹殑绉佺敓瀛愩€備粬浠庡皬鍦ㄦ竟宸炲皬鍩庝腑闀垮ぇ锛屽嵈鍥犱负韬笘涔嬭皽涓€姝ユ鍗峰叆鏈濆爞绾蜂簤銆?, 2, 3800000, 4.6, 31200, '绌胯秺,鏉冭皨,鏈濆爞,鍘嗗彶'),
-('浠欓€?, '鑰虫牴', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20xianxia%20novel%20cover%20white%20robed%20sword%20mountain&image_size=square', 5, '椤轰负鍑★紝閫嗕负浠欙紝浠欓€嗕箣璺紝閫嗗ぉ鑰岃銆傚皯骞寸帇鏋楀洜鎰忓璧颁笂淇粰涔嬭矾锛屽湪灏旇櫈鎴戣瘓鐨勪慨浠欑晫涓紝浠栦互鍧氬畾鐨勬剰蹇楀拰杩囦汉鐨勬櫤鎱э紝涓€姝ユ鎴愪负浠欑晫寮鸿€呫€?, 2, 6500000, 4.7, 27800, '淇湡,閫嗗ぉ,鎴愰暱,浠欎緺'),
-('瀹岀編涓栫晫', '杈颁笢', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20fantasy%20novel%20cover%20stone%20village%20primitive&image_size=square', 1, '涓€绮掑皹鍙～娴凤紝涓€鏍硅崏鏂╁敖鏃ユ湀鏄熻景锛屽脊鎸囬棿澶╃炕鍦拌銆傚皯骞寸煶鏄婁粠澶ц崚涓蛋鍑猴紝寮€鍚簡浠栫殑閫嗗ぉ涔嬫梾銆?, 2, 4800000, 4.5, 19400, '鐑,鎴愰暱,绁炶瘽,缁忓吀'),
-('浠栦粠鐏厜涓蛋鏉?, '鑰充笢鍏斿瓙', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20romance%20novel%20cover%20firefighter%20couple&image_size=square', 6, '鍗佸叚宀佺殑鏋楅箍锛岄亣瑙佷簡浜屽崄宀佺殑闄嗘矇銆備竴涓槸鍦ㄧ伀鍦轰腑鍐查攱闄烽樀鐨勬秷闃查槦闀匡紝涓€涓槸濞变箰鍦堝唹鍐夊崌璧风殑鏂版槦銆備粬浠殑鐖辨儏锛屼粠鐏厜涓蛋鏉ャ€?, 2, 680000, 4.3, 12100, '瑷€鎯?鐜颁唬,娑堥槻,濞变箰鍦?),
-('宸﹁€?, '楗堕洩婕?, 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20youth%20novel%20cover%20school%20teenagers&image_size=square', 9, '鍗佷竷宀佺殑濂冲鏉庣彞锛屽乏鑰冲惉鍔涗笉濂斤紝鍗撮亣瑙佷簡涓€缇よ濂规垚闀跨殑浜恒€傝繖鏄竴涓叧浜庨潚鏄ャ€佹ⅵ鎯炽€佺埍鎯呭拰鍙嬫儏鐨勬晠浜嬨€?, 2, 320000, 4.2, 9800, '闈掓槬,鏍″洯,鎴愰暱,鍙嬫儏'),
-('鐩楀绗旇', '鍗楁淳涓夊彅', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20adventure%20novel%20cover%20ancient%20tomb%20mystery&image_size=square', 7, '浜斿崄骞村墠锛屼竴缇ら暱娌欏湡澶瓙鎸栧埌浜嗕竴閮ㄦ垬鍥藉笡涔︼紝娈嬬瘒涓杞戒簡涓€涓€紓鐨勫彜澧撳竷灞€銆備簲鍗佸勾鍚庯紝鍏朵腑涓€浣嶅湡澶瓙鐨勫瓩瀛愬甫鐫€鎺㈠鐪熺浉鐨勫康澶达紝杩涘叆浜嗚繖涓彜澧撱€?, 2, 4500000, 4.6, 38500, '鐩楀,鎺㈤櫓,鎮枒,缁忓吀'),
-('蹇冪悊缃?, '闆风背', 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20detective%20novel%20cover%20dark%20shadow%20crime&image_size=square', 7, '涓€涓枩娆㈡妸鐗涘ザ鍜屼汉琛€鎼呮媽鍦ㄤ竴璧峰枬涓嬪幓鐨勬潃鎵嬶紝浠栨槸鏈夌壒娈婄殑鐤剧梾杩樻槸浼犺涓崈骞翠笉姝荤殑鍚歌楝硷紵鐘姜蹇冪悊瀛﹀ぉ鎵嶆柟鏈紝鐢ㄤ粬鏁忛攼鐨勬礊瀵熷姏鎻紑涓€涓張涓€涓皽棰樸€?, 2, 1200000, 4.5, 16700, '鐘姜,蹇冪悊,鎺ㄧ悊,鎮枒'),
-('閮藉競涔嬫渶寮虹媯鍏?, '澶ф按铔?, 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20urban%20novel%20cover%20city%20strong%20man&image_size=square', 2, '浜斿勾鍓嶄粬琚汉闄峰鍏ョ嫳锛屼簲骞村悗浠栬浇瑾夎€屽綊锛岄搧琛€褰掓潵锛屼粬瑕佺敤鑷繁鐨勬柟寮忓畧鎶や粬鐖辩殑浜猴紝璁╅偅浜涙浘缁忎激瀹宠繃浠栫殑浜轰粯鍑轰唬浠枫€?, 1, 2800000, 4.1, 11200, '閮藉競,澶嶄粐,鐖芥枃,鍏电帇');
+('鏂楃牬鑻嶇┕', '澶╄殨鍦熻眴', 'images/cui_classic_moon_sixpence.jpg', 1, '杩欓噷鏄睘浜庢枟姘旂殑涓栫晫锛屾病鏈夎姳淇忚壋涓界殑榄旀硶锛屾湁鐨勪粎浠呮槸绻佽鍒板穮宄扮殑鏂楁皵锛佷富瑙掕惂鐐庡洜鑽€佹垚涓轰簡鐪熸鐨勫己鑰咃紝涓€涓喘鏂扮殑澶ч檰鍥犱粬鑰岄ⅳ鎶栥€?, 2, 5300000, 4.6, 28500, '鐑,鍗囩骇,鐖芥枃,缁忓吀'),
+('鍑′汉淇粰浼?, '蹇樿', 'images/cui_classic_zhao_hua.jpg', 5, '涓€涓櫘閫氱殑灞辨潙绌峰皬瀛愶紝鍋剁劧涔嬩笅杩涘叆姹熸箹闂ㄦ淳锛屼緷闈犺嚜韬姫鍔涘拰鍚堢悊绠楄锛屾渶缁堟垚涓轰慨浠欑晫鐨勪竴浠ｅぉ楠勩€?, 2, 7400000, 4.8, 35200, '淇湡,淇粰,鍔卞織,鎴愰暱'),
+('鍏ㄨ亴楂樻墜', '铦磋澏钃?, 'images/cui_classic_mockingbird.jpg', 8, '缃戞父鑽ｈ€€涓瑾変负鏁欑涔︾骇鍒殑椤跺皷楂樻墜鍙朵慨锛屽洜涓虹绉嶅師鍥犻伃鍒颁勘涔愰儴鐨勯┍閫愶紝绂诲紑鑱屼笟鍦堢殑浠栧瘎韬簬涓€瀹剁綉鍚ф垚浜嗕竴涓皬灏忕殑缃戠銆?, 2, 5300000, 4.7, 22100, '鐢电珵,缃戞父,鑱屼笟,鍥㈤槦'),
+('璇＄涔嬩富', '鐖辨綔姘寸殑涔岃醇', 'images/cui_classic_bian_cheng.jpg', 7, '钂告苯涓庢満姊扮殑娴疆涓紝璋佽兘瑙﹀強闈炲嚒锛熷巻鍙插拰榛戞殫鐨勮糠闆鹃噷锛屽張鏄皝鍦ㄨ€宠锛熸垜浠庤绉樹腑閱掓潵锛岀潄鐪肩湅瑙佽繖涓笘鐣屻€?, 2, 3800000, 4.9, 42800, '鍏嬭嫃椴?钂告苯,绁炵,濂囧够'),
+('璧樺┛', '鎰ゆ€掔殑棣欒晧', 'images/cui_classic_kite_runner.jpg', 4, '涓€涓晢涓氬法璐剧┛瓒婃垚浜嗚嫃瀹剁殑涓婇棬濂冲┛锛屽湪鍙や唬鐨勬睙鍗楀皬闀囦笂锛屼粬鍑嚜宸辩殑鍟嗕笟澶磋剳鍜岃秴鍓嶇煡璇嗭紝涓€姝ユ璧板悜浜虹敓宸呭嘲銆?, 2, 4100000, 4.5, 18900, '绌胯秺,缁忓晢,鍙や唬,瀹跺涵'),
+('娴佹氮鍦扮悆', '鍒樻厛娆?, 'images/cui_classic_to_live.jpg', 3, '澶槼鍗冲皢姣佺伃锛屼汉绫诲湪鍦扮悆琛ㄩ潰寤洪€犲嚭宸ㄥぇ鐨勬帹杩涘櫒锛屽鎵炬柊鐨勫鍥€傜劧鑰屽畤瀹欎箣璺嵄鏈哄洓浼忥紝涓轰簡鎷晳鍦扮悆锛屾祦娴湴鐞冩椂浠ｇ殑骞磋交浜哄啀娆℃尯韬€屽嚭銆?, 2, 320000, 4.8, 56700, '绉戝够,鏈棩,浜虹被,甯屾湜'),
+('涓変綋', '鍒樻厛娆?, 'images/cui_classic_20000_leagues.jpg', 3, '鏂囧寲澶ч潻鍛藉鐏鑽艰繘琛岀殑鍚屾椂锛屽啗鏂规帰瀵诲鏄熸枃鏄庣殑缁濈璁″垝绾㈠哺宸ョ▼鍙栧緱浜嗙獊鐮存€ц繘灞曘€備絾鍦ㄦ寜涓嬪彂灏勯敭鐨勯偅涓€鍒伙紝鍘嗙粡鍔毦鐨勫彾鏂囨磥娌℃湁鎰忚瘑鍒帮紝濂瑰交搴曟敼鍙樹簡浜虹被鐨勫懡杩愩€?, 2, 880000, 4.9, 68900, '绉戝够,纭骞?瀹囧畽,鏂囨槑'),
+('绁炲', '杈颁笢', 'images/cui_classic_litchi_road.jpg', 1, '涓€涓鍘讳竾杞藉瞾鏈堢殑骞冲嚒闈掑勾浠庤繙鍙ょ澧撲腑澶嶆椿鑰屽嚭锛屼粬绌剁珶鏄皝锛熶负浠€涔堜細澶嶆椿锛熻繙鍙ゆ椂浠ｅ埌搴曞彂鐢熶簡浠€涔堬紵杩欎竴鍒囧皢鐢变粬鏉ユ彮寮€銆?, 2, 4200000, 4.4, 15300, '澶嶆椿,杩滃彜,璋滃洟,鐑'),
+('搴嗕綑骞?, '鐚吇', 'images/cui_classic_convenience_store.jpg', 4, '绉姵鎴愮柧鐨勮€佷腑鍖婚噸鐢熷湪涓€涓┐鍎胯韩涓婏紝鎴愪簡搴嗗浗鐨勫皻涔﹀ぇ浜虹殑绉佺敓瀛愩€備粬浠庡皬鍦ㄦ竟宸炲皬鍩庝腑闀垮ぇ锛屽嵈鍥犱负韬笘涔嬭皽涓€姝ユ鍗峰叆鏈濆爞绾蜂簤銆?, 2, 3800000, 4.6, 31200, '绌胯秺,鏉冭皨,鏈濆爞,鍘嗗彶'),
+('浠欓€?, '鑰虫牴', 'images/cui_classic_pride_prejudice.jpg', 5, '椤轰负鍑★紝閫嗕负浠欙紝浠欓€嗕箣璺紝閫嗗ぉ鑰岃銆傚皯骞寸帇鏋楀洜鎰忓璧颁笂淇粰涔嬭矾锛屽湪灏旇櫈鎴戣瘓鐨勪慨浠欑晫涓紝浠栦互鍧氬畾鐨勬剰蹇楀拰杩囦汉鐨勬櫤鎱э紝涓€姝ユ鎴愪负浠欑晫寮鸿€呫€?, 2, 6500000, 4.7, 27800, '淇湡,閫嗗ぉ,鎴愰暱,浠欎緺'),
+('瀹岀編涓栫晫', '杈颁笢', 'images/cui_classic_little_prince.jpg', 1, '涓€绮掑皹鍙～娴凤紝涓€鏍硅崏鏂╁敖鏃ユ湀鏄熻景锛屽脊鎸囬棿澶╃炕鍦拌銆傚皯骞寸煶鏄婁粠澶ц崚涓蛋鍑猴紝寮€鍚簡浠栫殑閫嗗ぉ涔嬫梾銆?, 2, 4800000, 4.5, 19400, '鐑,鎴愰暱,绁炶瘽,缁忓吀'),
+('浠栦粠鐏厜涓蛋鏉?, '鑰充笢鍏斿瓙', 'images/cui_classic_solitude.jpg', 6, '鍗佸叚宀佺殑鏋楅箍锛岄亣瑙佷簡浜屽崄宀佺殑闄嗘矇銆備竴涓槸鍦ㄧ伀鍦轰腑鍐查攱闄烽樀鐨勬秷闃查槦闀匡紝涓€涓槸濞变箰鍦堝唹鍐夊崌璧风殑鏂版槦銆備粬浠殑鐖辨儏锛屼粠鐏厜涓蛋鏉ャ€?, 2, 680000, 4.3, 12100, '瑷€鎯?鐜颁唬,娑堥槻,濞变箰鍦?),
+('宸﹁€?, '楗堕洩婕?, 'images/cui_classic_norwegian_wood.jpg', 9, '鍗佷竷宀佺殑濂冲鏉庣彞锛屽乏鑰冲惉鍔涗笉濂斤紝鍗撮亣瑙佷簡涓€缇よ濂规垚闀跨殑浜恒€傝繖鏄竴涓叧浜庨潚鏄ャ€佹ⅵ鎯炽€佺埍鎯呭拰鍙嬫儏鐨勬晠浜嬨€?, 2, 320000, 4.2, 9800, '闈掓槬,鏍″洯,鎴愰暱,鍙嬫儏'),
+('鐩楀绗旇', '鍗楁淳涓夊彅', 'images/cui_classic_red_mansion.jpg', 7, '浜斿崄骞村墠锛屼竴缇ら暱娌欏湡澶瓙鎸栧埌浜嗕竴閮ㄦ垬鍥藉笡涔︼紝娈嬬瘒涓杞戒簡涓€涓€紓鐨勫彜澧撳竷灞€銆備簲鍗佸勾鍚庯紝鍏朵腑涓€浣嶅湡澶瓙鐨勫瓩瀛愬甫鐫€鎺㈠鐪熺浉鐨勫康澶达紝杩涘叆浜嗚繖涓彜澧撱€?, 2, 4500000, 4.6, 38500, '鐩楀,鎺㈤櫓,鎮枒,缁忓吀'),
+('蹇冪悊缃?, '闆风背', 'images/cui_classic_notre_dame.jpg', 7, '涓€涓枩娆㈡妸鐗涘ザ鍜屼汉琛€鎼呮媽鍦ㄤ竴璧峰枬涓嬪幓鐨勬潃鎵嬶紝浠栨槸鏈夌壒娈婄殑鐤剧梾杩樻槸浼犺涓崈骞翠笉姝荤殑鍚歌楝硷紵鐘姜蹇冪悊瀛﹀ぉ鎵嶆柟鏈紝鐢ㄤ粬鏁忛攼鐨勬礊瀵熷姏鎻紑涓€涓張涓€涓皽棰樸€?, 2, 1200000, 4.5, 16700, '鐘姜,蹇冪悊,鎺ㄧ悊,鎮枒'),
+('閮藉競涔嬫渶寮虹媯鍏?, '澶ф按铔?, 'images/cui_classic_seventh_day.jpg', 2, '浜斿勾鍓嶄粬琚汉闄峰鍏ョ嫳锛屼簲骞村悗浠栬浇瑾夎€屽綊锛岄搧琛€褰掓潵锛屼粬瑕佺敤鑷繁鐨勬柟寮忓畧鎶や粬鐖辩殑浜猴紝璁╅偅浜涙浘缁忎激瀹宠繃浠栫殑浜轰粯鍑轰唬浠枫€?, 1, 2800000, 4.1, 11200, '閮藉競,澶嶄粐,鐖芥枃,鍏电帇');
 
 INSERT INTO cui_users (cui_username, cui_password, cui_role) VALUES
 ('admin', 'admin123', 2),
@@ -2518,3 +2518,8 @@ INSERT INTO cui_comments (cui_user_id, cui_novel_id, cui_content) VALUES
 (4, 35, '细节描写到位，能感受到作者的用心。');
 
 `
+
+-- 2026-12-07 密码加密升级：在全部测试数据 INSERT 之后执行
+UPDATE cui_users SET cui_password='7cd2363ab775f48219f43115d77474e6' WHERE cui_username='admin';
+UPDATE cui_users SET cui_password='c5bd4df0d2eb1c4af859c009ea2ae9a2' WHERE cui_username LIKE 'reader%';
+-- 说明：摘要为 MD5(cui_ + 明文密码)，与 backend/models/cui_user_model.js 的 cuiHashPassword 保持一致。

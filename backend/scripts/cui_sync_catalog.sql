@@ -1,3 +1,8 @@
+/*
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-07 |大模型：claude-opus-6
+目录同步脚本 - 好书推荐展示网站
+*/
 USE `cuiyiwen_db`;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS cui_comments;
@@ -1391,16 +1396,16 @@ INSERT INTO cui_chapters (cui_novel_id, cui_chapter_no, cui_title, cui_content, 
 
 -- 用户测试数据
 INSERT INTO cui_users (cui_id, cui_username, cui_password, cui_role) VALUES
-(1, 'admin', 'admin123', 2),
-(2, 'reader01', 'reader123', 1),
-(3, 'reader02', 'reader123', 1),
-(4, 'reader03', 'reader123', 1),
-(5, 'reader04', 'reader123', 1),
-(6, 'reader05', 'reader123', 1),
-(7, 'reader06', 'reader123', 1),
-(8, 'reader07', 'reader123', 1),
-(9, 'reader08', 'reader123', 1),
-(10, 'reader09', 'reader123', 1);
+(1, 'admin', '7cd2363ab775f48219f43115d77474e6', 2),
+(2, 'reader01', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(3, 'reader02', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(4, 'reader03', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(5, 'reader04', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(6, 'reader05', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(7, 'reader06', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(8, 'reader07', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(9, 'reader08', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1),
+(10, 'reader09', 'c5bd4df0d2eb1c4af859c009ea2ae9a2', 1);
 
 -- 书架测试数据
 INSERT INTO cui_bookshelf (cui_user_id, cui_novel_id) VALUES

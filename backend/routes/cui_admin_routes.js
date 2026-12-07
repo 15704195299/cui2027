@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-03 |大模型：Seed-Code
+时间：2026-12-07 |大模型：claude-opus-6
 管理后台路由
 */
 const express = require('express');
@@ -11,6 +11,10 @@ const cuiNovelModel = require('../models/cui_novel_model');
 const cuiCategoryModel = require('../models/cui_category_model');
 const cuiChapterModel = require('../models/cui_chapter_model');
 const cuiRes = require('../config/cui_res');
+const { cuiAdminRequired } = require('../middleware/cui_auth');
+
+// 所有后台管理接口均需管理员登录
+cuiRouter.use(cuiAdminRequired);
 
 cuiRouter.get('/overview', async (req, res) => {
   try {
