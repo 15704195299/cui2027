@@ -38,3 +38,7 @@
 2026-12-07 | 给每个小说详情点进去都多加几条评论，@image#1:image.png 另外把所有小说详情页点进去变得更加协调和好看（C:\Users\pc\AppData\Local\Temp\image.f790951ae9.png） | claude-opus-6
 2026-12-07 | [5张首页参考图，无附加文字说明]（C:\Users\pc\Documents\WXWork\1688854466605591\Cache\Image\2026-12\a1998b625e754cce23f532ad82177bba_compress.jpg；C:\Users\pc\AppData\Local\Temp\c7e79fafa879c4c8b609646ddafa383d_compress.848a10bee7.jpg；C:\Users\pc\AppData\Local\Temp\1fbc950528ecd297c4b73f0c23779a82_compress.989cb5fa90.jpg；C:\Users\pc\AppData\Local\Temp\61f5eb68163b67903f8a1e400d247c4c_compress.2bab75233d.jpg；C:\Users\pc\AppData\Local\Temp\101b7820911bf5cbaf953c5f1408f081_compress.a664a3d26f.jpg） | claude-opus-6
 2026-12-07 | 首页只出现图片上的这些书，剩下的书不要在首页出现，可以在别的地方出现 | claude-opus-6
+2026-12-07 | 打开地址 | claude-opus-6
+2026-12-07 | 启动9122 | claude-opus-6
+2026-12-07 | http://localhost:9122以后都要启动这个地址 | claude-opus-6
+2026-12-07 | 所有页面都要适应电脑屏幕 | claude-opus-6
