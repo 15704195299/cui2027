@@ -13,8 +13,20 @@
   };
   var cuiOffsetByGroup = { weekly: 0, selling: 0, rising: 0, short: 0, new: 0 };
 
+  // 首页只展示参考图中的书籍，其他书籍仍保留在书库、搜索等页面
+  var cuiHomeKeys = [
+    'hu_yue_jiu_hua_yuan', 'xian_ren_guan_wo', 'bu_ting_hua', 'hu_die_ying_xiang',
+    'fei_chang_guan_xi', 'ni_gan_li_hun', 'qing_jie_xian_zhu', 'dong_xin_bei_lun',
+    'yu_ci', 'mao_mao_shi_zun', 'qiang_shang_de_zheng_zi',
+    'meng_ni_de_hu_die', 'lan_peng_zi', 'wu_mai_guan_yin',
+    'mai_di_xin', 'shi_xiong_wei_a_huo', 'gou_wu_kuang_huan_jie',
+    'nuo_wei_hai', 'yin_yuan', 'ren_sheng_tong_ye'
+  ];
+
   function cuiGetGroup(cuiGroup) {
-    return cuiCatalog.filter(function (cuiBook) { return cuiBook.cui_group === cuiGroup; });
+    return cuiCatalog.filter(function (cuiBook) {
+      return cuiBook.cui_group === cuiGroup && cuiHomeKeys.indexOf(cuiBook.cui_key) >= 0;
+    });
   }
 
   function cuiRotated(cuiList, cuiOffset) {
