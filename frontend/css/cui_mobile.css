@@ -577,11 +577,8 @@ a { text-decoration: none; color: inherit; }
 
   .cui-tabbar {
     left: 0;
-    right: 0;
     transform: none;
-    max-width: 1600px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none;
     height: 74px;
     background: #fff;
     border-top: 1px solid var(--cui-border);
@@ -590,36 +587,4 @@ a { text-decoration: none; color: inherit; }
 
   .cui-tabbar-icon { width: 32px; height: 32px; }
   .cui-tabbar-label { font-size: 14px; }
-
-  .cui-mobile.cui-auth-bg .cui-auth-logo { padding: 72px 24px 36px; }
-  .cui-mobile.cui-auth-bg .cui-auth-card {
-    max-width: 420px;
-    margin: 0 auto 24px;
-    padding: 32px;
-    flex: none;
-  }
-  .cui-mobile.cui-auth-bg .cui-auth-footer { padding: 8px 20px 40px; }
-
-  .cui-mobile.cui-reader-page .cui-reader-topbar,
-  .cui-mobile.cui-reader-page .cui-reader-toolbar,
-  .cui-mobile.cui-reader-page .cui-settings-panel { max-width: 1600px; }
-  .cui-mobile.cui-reader-page .cui-reader-content {
-    max-width: 820px;
-    padding: 72px 32px 56px;
-  }
-  .cui-mobile.cui-reader-page .cui-reader-content p { font-size: 18px; }
-
-  .cui-mobile .cui-search-history-section,
-  .cui-mobile .cui-hot-section,
-  .cui-mobile .cui-result-list,
-  .cui-mobile .cui-filter-bar {
-    padding-left: clamp(24px, 5vw, 72px);
-    padding-right: clamp(24px, 5vw, 72px);
-  }
-  .cui-mobile #cui-hot-search {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
-  }
-  .cui-mobile #cui-hot-search .cui-hot-search-item { margin-bottom: 0; }
 }

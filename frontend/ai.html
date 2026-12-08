@@ -36,27 +36,6 @@ AI 选书助手页面
     .cui_ai_item_author { font-size: 12px; color: #8a8a8a; margin-bottom: 6px; }
     .cui_ai_item_reason { font-size: 12px; color: #4bb8af; line-height: 1.6; }
     .cui_ai_empty { text-align: center; color: #999; font-size: 13px; padding: 28px 0; }
-
-    @media (min-width: 768px) {
-      .cui_ai_wrap { max-width: 1100px; padding: 40px 32px 60px; }
-      .cui_ai_header h1 { font-size: 32px; }
-      .cui_ai_card { padding: 26px 28px; }
-      .cui_ai_input { min-height: 120px; font-size: 15px; }
-      .cui_ai_cover { width: 72px; height: 96px; }
-      #cui-ai-result:not(.cui_ai_empty) {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-      #cui-ai-result .cui_ai_summary,
-      #cui-ai-result .cui_ai_status { grid-column: 1 / -1; }
-      #cui-ai-result .cui_ai_item {
-        display: flex;
-        border: 1px solid var(--cui-border);
-        border-radius: 12px;
-        padding: 12px;
-      }
-    }
   </style>
 </head>
 <body>
