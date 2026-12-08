@@ -43,3 +43,13 @@
 2026-12-07 | http://localhost:9122以后都要启动这个地址 | claude-opus-6
 2026-12-07 | 所有页面都要适应电脑屏幕 | claude-opus-6
 2026-12-07 | 把刚才的修改撤回 | claude-opus-6
+2026-12-07 | 2.1.6　其他页面 图：其他页面（如LLM调用）【请自行截取并插入：阅读页、搜索页与 AI 选书助手运行截图】这都是截什么图 | claude-opus-6
+2026-12-07 | 2.2　其他佐证截图 2.2.1　项目目录结构 项目目录结构截图 | claude-opus-6
+2026-12-07 | [3张项目目录结构截图]（C:\Users\pc\AppData\Local\Temp\image.ec460cc255.png；C:\Users\pc\AppData\Local\Temp\image_1.1ba8a200ac.png；C:\Users\pc\AppData\Local\Temp\image_2.eed7f2b9bf.png） | claude-opus-6
+2026-12-07 | 提示词记录文件 【请在此处手动插入截图】 【请自行截取并插入：cuiyiwen_prompt.md 提示词记录截图】 | claude-opus-6
+2026-12-07 | 2.2.3　数据库记录 / 数据文件 【请在此处手动插入截图】 【请自行截取并插入：cui_database.md 建表与测试数据截图】 | claude-opus-6
+2026-12-07 | 这个测试数据怎么截图 | claude-opus-6
+2026-12-07 | 2.2.3　数据库记录 / 数据文件 数据库表与测试数据截图 | claude-opus-6
+2026-12-07 | 这个测试数据能不能直接截MySQL 查询结果截图 | claude-opus-6
+2026-12-07 | 我应该怎么截图 | claude-opus-6
+2026-12-08 | 补吧 | claude-opus-6

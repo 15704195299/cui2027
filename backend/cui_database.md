@@ -1,4 +1,4 @@
-﻿## 数据库记录
+﻿﻿## 数据库记录
 
 （暂无建表和数据插入操作，后续按业务需求追加。）
 
@@ -2541,3 +2541,16 @@ WHERE NOT EXISTS (
     AND c.cui_content = CONCAT('《', n.cui_title, '》', cui_tpl.cui_content)
 );
 -- 说明：摘要为 MD5(cui_ + 明文密码)，与 backend/models/cui_user_model.js 的 cuiHashPassword 保持一致。
+
+-- 2026-12-08 补充分类测试数据，使 cui_categories 达到 10 条
+INSERT INTO cui_categories (cui_name, cui_sort, cui_icon)
+SELECT t.cui_name, t.cui_sort, t.cui_icon
+FROM (
+  SELECT '悬疑推理' AS cui_name, 7 AS cui_sort, '🔍' AS cui_icon
+  UNION ALL SELECT '科幻未来', 8, '🚀'
+  UNION ALL SELECT '都市生活', 9, '🏙️'
+  UNION ALL SELECT '奇幻玄幻', 10, '🔮'
+) t
+WHERE NOT EXISTS (
+  SELECT 1 FROM cui_categories c WHERE c.cui_name = t.cui_name
+);
