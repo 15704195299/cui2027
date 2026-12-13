@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 公共工具库 - API 封装 + Canvas 背景 + 轮播
 */
 var CUI = CUI || {};
@@ -22,7 +22,7 @@ CUI.renderCanvas = function (cuiCanvasId) {
   if (!cuiCanvas) return;
   var cuiCtx = cuiCanvas.getContext('2d');
   var cuiP = [];
-  var cuiD = 120;
+  var cuiD = 140;
   function cuiR() { cuiCanvas.width = window.innerWidth; cuiCanvas.height = window.innerHeight; }
   cuiR();
   window.addEventListener('resize', cuiR);
@@ -31,9 +31,9 @@ CUI.renderCanvas = function (cuiCanvasId) {
     this.y = Math.random() * cuiCanvas.height;
     this.vx = (Math.random() - 0.5) * 0.4;
     this.vy = (Math.random() - 0.5) * 0.4;
-    this.r = Math.random() * 1.5 + 0.8;
+    this.r = Math.random() * 1.8 + 1.2;
   }
-  for (var i = 0; i < 60; i++) cuiP.push(new CuiParticle());
+  for (var i = 0; i < 80; i++) cuiP.push(new CuiParticle());
   (function cuiLoop() {
     cuiCtx.clearRect(0, 0, cuiCanvas.width, cuiCanvas.height);
     for (var i = 0; i < cuiP.length; i++) {
@@ -43,7 +43,7 @@ CUI.renderCanvas = function (cuiCanvasId) {
       if (p.y < 0 || p.y > cuiCanvas.height) p.vy *= -1;
       cuiCtx.beginPath();
       cuiCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      cuiCtx.fillStyle = 'rgba(113,214,205,0.6)';
+      cuiCtx.fillStyle = 'rgba(32,183,170,0.85)';
       cuiCtx.fill();
       for (var j = i + 1; j < cuiP.length; j++) {
         var p2 = cuiP[j];
@@ -52,8 +52,8 @@ CUI.renderCanvas = function (cuiCanvasId) {
         if (dist < cuiD) {
           cuiCtx.beginPath();
           cuiCtx.moveTo(p.x, p.y); cuiCtx.lineTo(p2.x, p2.y);
-          cuiCtx.strokeStyle = 'rgba(113,214,205,' + (1 - dist / cuiD) * 0.3 + ')';
-          cuiCtx.lineWidth = 0.6; cuiCtx.stroke();
+          cuiCtx.strokeStyle = 'rgba(32,183,170,' + (1 - dist / cuiD) * 0.55 + ')';
+          cuiCtx.lineWidth = 0.8; cuiCtx.stroke();
         }
       }
     }

@@ -1,11 +1,11 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 首页仿图专属样式
 */
 
 .cui-home {
-  background: #f7f7f7;
+  background: transparent;
   padding-bottom: 67px;
 }
 
@@ -100,6 +100,7 @@
 
 .cui-home-banner {
   display: block;
+  position: relative;
   width: calc(100% - 28px);
   margin: 0 14px;
   aspect-ratio: 1020 / 270;
@@ -113,6 +114,29 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.cui-float-badge {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  pointer-events: none;
+  animation: cui-float 4s ease-in-out infinite;
+}
+
+@keyframes cui-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .cui-home-quick {

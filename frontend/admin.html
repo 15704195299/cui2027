@@ -1,6 +1,6 @@
 <!--
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 后台管理端 - 仪表盘 + CRUD
 -->
 <!DOCTYPE html>
@@ -311,6 +311,16 @@
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeConfirm()">取消</button>
       <button class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="cui-result-modal">
+  <div class="modal" style="max-width:420px;">
+    <h3 id="cui-result-title">保存成功</h3>
+    <div id="cui-result-message" style="font-size:14px;color:#555;line-height:1.8;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeResultModal()">确定</button>
     </div>
   </div>
 </div>
@@ -642,8 +652,14 @@ function saveModal() {
     var url = modalState.id ? '/api/admin/novels/' + modalState.id : '/api/admin/novels';
     var method = modalState.id ? 'PUT' : 'POST';
     CUI.api(url, { method: method, body: data }).then(function(res){
-      if (res.code === 0) { alert('保存成功'); closeModal(); loadNovels(); }
-      else alert('保存失败: ' + res.msg);
+      if (res.code === 0) {
+        var cuiAction = modalState.id ? '编辑成功' : '新增成功';
+        closeModal();
+        loadNovels();
+        openResultModal('保存成功', '小说' + cuiAction + '，列表已更新。');
+      } else {
+        openResultModal('保存失败', res.msg || '请稍后重试');
+      }
     });
   } else if (modalState.type === 'category') {
     var cd = { cui_name: document.getElementById('f-catname').value, cui_icon: document.getElementById('f-caticon').value };
@@ -651,8 +667,14 @@ function saveModal() {
     var url2 = modalState.id ? '/api/categories/' + modalState.id : '/api/categories';
     var method2 = modalState.id ? 'PUT' : 'POST';
     CUI.api(url2, { method: method2, body: cd }).then(function(res){
-      if (res.code === 0) { alert('保存成功'); closeModal(); loadCategories(); }
-      else alert('保存失败: ' + res.msg);
+      if (res.code === 0) {
+        var cuiAction2 = modalState.id ? '编辑成功' : '新增成功';
+        closeModal();
+        loadCategories();
+        openResultModal('保存成功', '分类' + cuiAction2 + '，列表已更新。');
+      } else {
+        openResultModal('保存失败', res.msg || '请稍后重试');
+      }
     });
   } else if (modalState.type === 'user') {
     var ud = {
@@ -666,8 +688,14 @@ function saveModal() {
     var url3 = modalState.id ? '/api/users/' + modalState.id : '/api/users';
     var method3 = modalState.id ? 'PUT' : 'POST';
     CUI.api(url3, { method: method3, body: ud }).then(function(res){
-      if (res.code === 0) { alert('保存成功'); closeModal(); loadUsers(); }
-      else alert('保存失败: ' + res.msg);
+      if (res.code === 0) {
+        var cuiAction3 = modalState.id ? '编辑成功' : '新增成功';
+        closeModal();
+        loadUsers();
+        openResultModal('保存成功', '用户' + cuiAction3 + '，列表已更新。');
+      } else {
+        openResultModal('保存失败', res.msg || '请稍后重试');
+      }
     });
   }
 }
@@ -683,6 +711,16 @@ function cuiAskDelete(cuiUrl, cuiMessage, cuiDone) {
 function closeConfirm() {
   document.getElementById('cui-confirm-modal').classList.remove('show');
   cuiPendingDelete = null;
+}
+
+function openResultModal(cuiTitle, cuiMessage) {
+  document.getElementById('cui-result-title').textContent = cuiTitle;
+  document.getElementById('cui-result-message').textContent = cuiMessage || '';
+  document.getElementById('cui-result-modal').classList.add('show');
+}
+
+function closeResultModal() {
+  document.getElementById('cui-result-modal').classList.remove('show');
 }
 
 function confirmDelete() {

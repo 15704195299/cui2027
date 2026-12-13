@@ -1,6 +1,6 @@
 /*
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 移动端全局样式 - 好书推荐展示网站
 */
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -33,8 +33,9 @@ a { text-decoration: none; color: inherit; }
   max-width: 375px;
   margin: 0 auto;
   min-height: 100vh;
-  background: var(--cui-bg);
+  background: transparent;
   position: relative;
+  z-index: 1;
   overflow-x: hidden;
   padding-bottom: 67px;
 }
@@ -459,7 +460,8 @@ a { text-decoration: none; color: inherit; }
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  z-index: -1;
+  z-index: 0;
+  opacity: 0.85;
   pointer-events: none;
 }
 

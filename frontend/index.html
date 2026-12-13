@@ -1,6 +1,6 @@
 <!--
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 移动端首页 - 仿参考图首页与底部导航
 -->
 <!DOCTYPE html>
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/cui_home.css">
 </head>
 <body>
+<canvas id="cui-canvas-bg"></canvas>
 <div class="cui-mobile cui-home">
   <header class="cui-home-header">
     <img class="cui-status-bar" src="images/cui_status_bar.png" alt="状态栏">
@@ -36,6 +37,7 @@
   <main class="cui-home-main">
     <div class="cui-home-banner">
       <img id="cui-banner-image" src="images/cui_banner_1.jpg" alt="顶部轮播图">
+      <div class="cui-float-badge" aria-hidden="true">📖</div>
     </div>
 
     <div class="cui-home-quick">
@@ -110,5 +112,6 @@
 <script src="js/cui_common.js"></script>
 <script src="js/cui_catalog.js"></script>
 <script src="js/cui_home.js"></script>
+<script>CUI.renderCanvas('cui-canvas-bg');</script>
 </body>
 </html>
