@@ -32,7 +32,7 @@ screenshots/ 页面运行截图
 ## 三、本地运行步骤
 
 1. 安装 MySQL，新建数据库 `cuiyiwen_db`，导入 `backend/cui_database.md` 中的建表 SQL（含测试数据）。
-2. 配置 `backend/.env`（参考 `backend/.env.example`：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`、`PORT=9122`）。可选配置 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` 启用真实大模型推荐；未配置时自动使用本地智能推荐。`.env` 不提交到 Git。
+2. 配置 `backend/.env`（参考 `backend/.env.example`：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`、`PORT=9122`）。可选配置 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL` 启用真实大模型推荐；未配置密钥时请求免密钥公开文本模型 `text.pollinations.ai`，网络异常才回退本地智能推荐。`.env` 不提交到 Git。
 3. 安装后端依赖：
 
 ```bash
@@ -50,7 +50,7 @@ node index.js
 - 接口文档：`backend/cui_interface.md`（含每个接口的路径、方法、请求参数与响应示例）
 - 数据库文档：`backend/cui_database.md`（按执行顺序记录建表 SQL 与测试数据）
 - 提示词记录：`cuiyiwen_prompt.md`
-- 前后台数据已同步：后台展示的 43 本书与前台共享书库 `frontend/js/cui_catalog.js` 完全一致。
+- 前后台数据已同步：首页按参考图展示 20 本，书库列表与搜索页可展示全部 43 本；后台展示的 43 本书与前台共享书库 `frontend/js/cui_catalog.js` 保持一致。
 - AI 接口：`GET /api/ai/status` 查询密钥配置状态；`POST /api/ai/recommend` 根据阅读偏好返回推荐书籍。推荐结果含 `source` 字段，区分大模型生成与本地回退。
 
 ## 五、JavaScript 效果与动画
@@ -64,12 +64,13 @@ JavaScript 效果（含用途与触发方式）：
 5. **表单校验**：登录、注册、数据库连接表单的必填与格式校验（submit/keydown 触发）。
 6. **搜索过滤**：搜索页按关键词实时匹配书库，鱼塘发布文字帖（input/click 触发）。
 7. **换一换**：首页榜单点击按钮轮换书籍（click 触发）。
+8. **搜索结果关键词高亮**：搜索结果标题、作者、简介中匹配关键词的部分用浅黄色高亮显示（input/keydown/click 触发搜索后生效）。
 
 动画（含触发条件、时长、缓动）：
 
 1. **Canvas 粒子背景**：页面加载即运行，`requestAnimationFrame` 循环，粒子青绿色，缓慢漂移（无限循环，线性）。
 2. **CSS transition**：按钮悬停、tab 切换、弹窗淡入，`transition: all 0.2s ease`（hover/click 触发，200ms，ease）。
-3. **CSS 导航切换动画**：底部导航选中项颜色渐变（click 触发，200ms，ease）。
+3. **CSS keyframes 浮动动画**：首页装饰元素使用 `@keyframes cui-float`，`4s ease-in-out infinite`（页面加载即循环）。
 
 ## 六、安全与后台能力
 
@@ -107,7 +108,7 @@ JavaScript 效果（含用途与触发方式）：
 - 详情页如何做到“一份模板对应多条数据”：列表项携带 id，详情页用 `URLSearchParams` 解析后请求 `/api/novels/:id`。
 - 后台如何鉴权：登录写 HttpOnly Cookie，中间件读取并校验 `role=2`，未登录 401、越权 403。
 - LLM 如何保证密钥安全：只在后端读取环境变量，前端仅提交偏好文本；无密钥时自动降级，不影响演示。
-- 数据库如何重建：按 `backend/cui_database.md` 顺序执行 SQL，含 10 个用户与 43 本书等测试数据。
+- 数据库如何重建：按 `backend/cui_database.md` 顺序执行 SQL，含 11 个用户、10 个分类、43 本书等测试数据。
 
 ## 十一、发布链接
 

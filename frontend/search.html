@@ -27,6 +27,7 @@
     .cui-rank.top2 { background: #71d6cd; color: #fff; }
     .cui-rank.top3 { background: #ffb400; color: #fff; }
     .cui-result-list { padding: 0 16px; }
+    .cui-highlight { background: #fff3a3; color: #222; border-radius: 2px; padding: 0 1px; }
   </style>
 </head>
 <body>
@@ -103,6 +104,25 @@ function quickSearch(k) {
   doSearch();
 }
 
+function cuiHighlightText(cuiText, cuiKeyword) {
+  var cuiSource = String(cuiText == null ? '' : cuiText);
+  if (!cuiKeyword) return cuiSource;
+  var cuiKeywordText = String(cuiKeyword);
+  var cuiLowerSource = cuiSource.toLowerCase();
+  var cuiLowerKeyword = cuiKeywordText.toLowerCase();
+  var cuiResult = '';
+  var cuiIndex = 0;
+  var cuiPos = cuiLowerSource.indexOf(cuiLowerKeyword, cuiIndex);
+  while (cuiPos >= 0) {
+    cuiResult += cuiSource.slice(cuiIndex, cuiPos);
+    cuiResult += '<span class="cui-highlight">' + cuiSource.slice(cuiPos, cuiPos + cuiKeywordText.length) + '</span>';
+    cuiIndex = cuiPos + cuiKeywordText.length;
+    cuiPos = cuiLowerSource.indexOf(cuiLowerKeyword, cuiIndex);
+  }
+  cuiResult += cuiSource.slice(cuiIndex);
+  return cuiResult;
+}
+
 function cuiRenderSearchResults(cuiList, cuiKeyword) {
   document.getElementById('cui-result-count').textContent = '找到 ' + cuiList.length + ' 本与「' + cuiKeyword + '」相关的小说';
   var html = '';
@@ -114,9 +134,9 @@ function cuiRenderSearchResults(cuiList, cuiKeyword) {
     html += '<div class="cui-book-item" onclick="CUI.go(\'' + cuiUrl + '\')">';
     html += cuiCover;
     html += '<div class="cui-book-info">';
-    html += '<h4>' + n.cui_title + '</h4>';
-    html += '<div class="cui-book-meta">' + n.cui_author + '</div>';
-    html += '<div class="cui-book-intro">' + (n.cui_intro || '') + '</div>';
+    html += '<h4>' + cuiHighlightText(n.cui_title, cuiKeyword) + '</h4>';
+    html += '<div class="cui-book-meta">' + cuiHighlightText(n.cui_author, cuiKeyword) + '</div>';
+    html += '<div class="cui-book-intro">' + cuiHighlightText(n.cui_intro || '', cuiKeyword) + '</div>';
     html += '</div></div>';
   });
   if (!html) html = '<div class="cui-empty"><div class="cui-empty-icon">🔍</div>没有找到相关小说</div>';

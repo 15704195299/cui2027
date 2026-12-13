@@ -53,3 +53,18 @@
 2026-12-07 | 这个测试数据能不能直接截MySQL 查询结果截图 | claude-opus-6
 2026-12-07 | 我应该怎么截图 | claude-opus-6
 2026-12-08 | 补吧 | claude-opus-6
+2026-12-08 | 所以都需要截什么 | claude-opus-6
+2026-12-08 | cui_database.md 建表 SQL + MySQL 查询结果（表清单/条数、样例数据）这个都截什么怎么截 | claude-opus-6
+2026-12-08 | [MySQL 查询报错截图：ERROR 1064，中文别名乱码，且连到含 cui_article/cui_news 的错误数据库]（C:\Users\pc\AppData\Local\Temp\image.ef330926e2.png） | claude-opus-6
+2026-12-08 | [3张MySQL查询结果截图：表清单/条数、小说与用户样例、评论样例]（C:\Users\pc\AppData\Local\Temp\image.736176a555.png；C:\Users\pc\AppData\Local\Temp\image_1.242a6b8875.png；C:\Users\pc\AppData\Local\Temp\image_2.8ac3377030.png） | claude-opus-6
+2026-12-08 | 2.2.4　接口测试 接口测试截图 【请在此处手动插入截图】 【请自行截取并插入：接口测试截图（Apifox/Postman 或 Network）】 | claude-opus-6
+2026-12-08 | [2张接口截图：/api/novels/home 原始JSON、/api/admin/overview 登录后原始JSON]（C:\Users\pc\AppData\Local\Temp\image.f78bca8c50.png；C:\Users\pc\AppData\Local\Temp\image_1.c051f56fec.png） | claude-opus-6
+2026-12-08 | 或者用 Apifox / Postman 新建 GET 请求，填入 URL，点 Send，截图右下角 Pretty / JSON 视图 + Status 200。这样最规范。 | claude-opus-6
+2026-12-08 | [Postman 截图：GET /api/novels/home，Status 200 OK，Pretty JSON 显示 code:0]（C:\Users\pc\AppData\Local\Temp\image.469397724e.png） | claude-opus-6
+2026-12-08 | GET /api/actions/comments/1：同样用 Postman 截 200 OK + Pretty JSON。GET /api/admin/overview：用浏览器 Network → Preview 截，因为需要登录 Cookie。怎么截 | claude-opus-6
+2026-12-08 | 最后这个要用postman截 | claude-opus-6
+2026-12-08 | [Postman 截图：GET /api/admin/overview，Cookie cui_user，Status 200 OK，Pretty JSON 显示 code:0 和统计数据]（C:\Users\pc\AppData\Local\Temp\image.eaa24e3187.png） | claude-opus-6
+2026-12-08 | 2.2.5　后台管理与仪表盘 后台管理 / 仪表盘截图 图：后台管理 / 仪表盘截图 【请自行截取并插入：后台管理与仪表盘截图】 | claude-opus-6
+2026-12-08 | [4张后台截图：仪表盘、小说管理、分类管理、用户管理]（C:\Users\pc\AppData\Local\Temp\image.c8ea16ad24.png；C:\Users\pc\AppData\Local\Temp\image_1.6d9e69b50a.png；C:\Users\pc\AppData\Local\Temp\image_2.9a08f47ab2.png；C:\Users\pc\AppData\Local\Temp\image_3.7c79b9efe2.png） | claude-opus-6
+2026-12-08 | 请在 frontend/search.html 中实现搜索结果关键词高亮：在 cuiRenderSearchResults 渲染小说标题、作者、简介时，把匹配 cuiKeyword 的部分用 <span class="cui-highlight">...</span> 包裹；在同文件的 <style> 中新增 .cui-highlight 样式，背景浅黄、文字深色、圆角 2px。不要改动文件头部注释、接口调用和现有“没有找到相关小说”提示。完成后列出修改位置和验证方法。 | claude-opus-6
+2026-12-08 | 清理并同步 README | claude-opus-6
