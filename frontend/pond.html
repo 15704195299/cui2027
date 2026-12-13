@@ -1,6 +1,6 @@
 <!--
 姓名：【崔溢文】|学号：【24001010122】 |
-时间：2026-12-07 |大模型：claude-opus-6
+时间：2026-12-13 |大模型：claude-opus-6
 鱼塘页 - 纯文字发帖讨论社区
 -->
 <!DOCTYPE html>
@@ -11,6 +11,27 @@
   <title>鱼塘 - 轻悦小说</title>
   <link rel="stylesheet" href="css/cui_mobile.css">
   <link rel="stylesheet" href="css/cui_social.css">
+  <link rel="stylesheet" href="css/cui_desktop_social.css">
+  <style>
+    .cui-comment-panel { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+    .cui-comment-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 6px; border-radius: 8px; cursor: pointer; }
+    .cui-comment-item:hover { background: #f7faf9; }
+    .cui-comment-avatar { width: 30px; height: 30px; border-radius: 50%; background: #eaf8f7; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 30px; }
+    .cui-comment-body { flex: 1; min-width: 0; }
+    .cui-comment-head { display: flex; align-items: center; gap: 8px; }
+    .cui-comment-name { font-size: 13px; font-weight: 700; color: #333; }
+    .cui-comment-time { font-size: 11px; color: #999; }
+    .cui-comment-text { margin-top: 3px; font-size: 13px; color: #555; line-height: 1.5; }
+    .cui-comment-likes { font-size: 11px; color: #20b7aa; margin-top: 4px; }
+    .cui-comment-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .cui-comment-modal.active { display: flex; }
+    .cui-comment-dialog { background: #fff; border-radius: 14px; width: min(520px, 100%); padding: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+    .cui-comment-dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cui-comment-dialog-title { font-family: "STKaiti", "KaiTi", "楷体", serif; font-size: 18px; font-weight: 700; color: #2f2f2f; }
+    .cui-comment-dialog-close { border: 0; background: #f0f7f6; color: #209d92; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+    .cui-comment-dialog-text { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 12px; }
+    .cui-comment-dialog-meta { font-size: 12px; color: #999; }
+  </style>
 </head>
 <body>
 <div class="cui-mobile cui-social-page">
@@ -32,6 +53,18 @@
 
   <div class="cui-pond-feed" id="cui-pond-feed"></div>
 
+  <div class="cui-comment-modal" id="cui-comment-modal" onclick="cuiCloseComment()">
+    <div class="cui-comment-dialog" onclick="event.stopPropagation()">
+      <div class="cui-comment-dialog-head">
+        <span class="cui-comment-dialog-title">评论详情</span>
+        <button class="cui-comment-dialog-close" onclick="cuiCloseComment()">关闭</button>
+      </div>
+      <div class="cui-comment-dialog-text" id="cui-comment-dialog-text"></div>
+      <div class="cui-comment-dialog-meta"><span id="cui-comment-dialog-name"></span> · <span id="cui-comment-dialog-time"></span></div>
+      <div class="cui-comment-dialog-meta" id="cui-comment-dialog-likes" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
   <div class="cui-tabbar" data-cui-active="pond">
     <a class="cui-tabbar-item" href="bookshelf.html" aria-label="书架"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5 0 4 .8 5 2v11c-1-1.3-2.5-2-5-2z"/><path d="M20 5.5c-2.5 0-4 .8-5 2v11c1-1.3 2.5-2 5-2z"/><path d="M6.4 9h1.4M6.4 11.5h1.4"/></svg></span><span class="cui-tabbar-label">书架</span></a>
     <a class="cui-tabbar-item" href="index.html" aria-label="书城"><span class="cui-tabbar-icon"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 14c1.2 1.3 3.8 1.3 5 0"/></svg></span><span class="cui-tabbar-label">书城</span></a>
@@ -43,17 +76,134 @@
 <script src="js/cui_common.js"></script>
 <script>
 var cuiCurrentTab = 'follow';
+function cuiMakeComments(cuiRows) {
+  var cuiAvatars = ['🐾', '🍀', '📖', '🌙', '😊', '🐟'];
+  return cuiRows.map(function (cuiRow, cuiIndex) {
+    return { avatar: cuiAvatars[cuiIndex % cuiAvatars.length], name: cuiRow[0], time: cuiRow[1], text: cuiRow[2], likes: cuiRow[3] };
+  });
+}
+
 var cuiPosts = [
-  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '5小时前', text: '《直男就是这样》by奶神不落 网页链接<br>已完结 / 血皿 / 直掰弯 / 透心事<br>假绿茶真阴湿男大 × 花花蝴蝶直男大少<br>赵景年 × 谢闻', tag: '#非原文', likes: 7, comments: 6 },
-  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '昨天 12:00', text: '《初恋大件事》by扑呲 网页链接<br>破镜重圆 / 都市 / 酸甜<br>久别重逢后，他还是先低下了头。', tag: '#完结可看', likes: 12, comments: 3 },
-  { tab: 'follow', avatar: '📖', name: '今晚读什么', badge: '', time: '2小时前', text: '最近沉迷短篇，三万字以内那种。看完《麦迪心》之后一直走不出来，太会写暗恋了。', tag: '#短篇完结', likes: 9, comments: 4 },
-  { tab: 'follow', avatar: '💬', name: '书荒互助会', badge: '', time: '3小时前', text: '求推荐“先婚后爱 + 都市”的完结文，不要狗血误会，最好双方都长嘴。', tag: '#求书', likes: 15, comments: 11 },
-  { tab: 'follow', avatar: '🌙', name: '月下读书', badge: '', time: '6小时前', text: '《仙人观我》的师徒线好细腻，仙人跌落凡尘之后反而更像人了。', tag: '#同人', likes: 8, comments: 2 },
-  { tab: 'square', avatar: '📚', name: '今晚读什么', badge: '', time: '2小时前', text: '《狐月旧花园》真的好适合夜晚看。旧花园、月光和未寄出的信，氛围感拉满。', tag: '#本周力荐', likes: 24, comments: 8 },
-  { tab: 'square', avatar: '💬', name: '书荒互助会', badge: '', time: '4小时前', text: '求推荐完结甜宠，不要虐，最好有猫！评论区互换书单～', tag: '#求书', likes: 16, comments: 21 },
-  { tab: 'square', avatar: '🐟', name: '鱼塘管理员', badge: '✓', time: '1小时前', text: '广场新规：发帖请文明讨论，剧透请打标记，书荒求助请写清喜欢的类型。', tag: '#公告', likes: 32, comments: 5 },
-  { tab: 'square', avatar: '🍵', name: '绿茶研究所', badge: '', time: '5小时前', text: '《非常关系》里两个人的相处方式太真实了，明明在意却装作无所谓。', tag: '#言情', likes: 18, comments: 7 },
-  { tab: 'square', avatar: '✍️', name: '写文的小周', badge: '', time: '昨天 21:30', text: '新手作者报到！想问问大家，开头三章怎么留人比较自然？', tag: '#创作讨论', likes: 11, comments: 13 }
+  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '5小时前', text: '《直男就是这样》by奶神不落 网页链接<br>已完结 / 血皿 / 直掰弯 / 透心事<br>假绿茶真阴湿男大 × 花花蝴蝶直男大少<br>赵景年 × 谢闻', tag: '#非原文', likes: 7, commentList: cuiMakeComments([
+    ['阿栀', '4小时前', '假绿茶这个设定太带感了，赵景年表面温柔其实心眼多。', 12],
+    ['小满', '3小时前', '谢闻那种大大咧咧却很护短的性格，我真的会反复看。', 9],
+    ['书页', '3小时前', '已经完结可看，不用蹲连载，这点很加分。', 7],
+    ['青柚', '2小时前', '透心事那几章看得我脸红，作者好会写暧昧。', 15],
+    ['南风', '1小时前', '求同类型推荐，喜欢这种阴湿攻和直球受的组合。', 4]
+  ]) },
+  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '昨天 12:00', text: '《初恋大件事》by扑呲 网页链接<br>破镜重圆 / 都市 / 酸甜<br>久别重逢后，他还是先低下了头。', tag: '#完结可看', likes: 12, commentList: cuiMakeComments([
+    ['橘子汽水', '昨天 13:10', '破镜重圆必须先低头这个点太真实了，甜中带酸。', 18],
+    ['林间', '昨天 15:22', '久别重逢那场雨戏写得好细腻，氛围感直接拉满。', 11],
+    ['阿栀', '昨天 18:40', '年少时没说出口的话，长大后都变成了试探。', 8],
+    ['书页', '今天 09:15', '都市部分不悬浮，职场线也写得挺靠谱。', 6],
+    ['小满', '今天 10:02', '已经加入待看清单，谢谢小组安利。', 3]
+  ]) },
+  { tab: 'follow', avatar: '📖', name: '今晚读什么', badge: '', time: '2小时前', text: '最近沉迷短篇，三万字以内那种。看完《麦迪心》之后一直走不出来，太会写暗恋了。', tag: '#短篇完结', likes: 9, commentList: cuiMakeComments([
+    ['青柚', '1小时前', '暗恋最苦也最甜，短短几章把那种克制写透了。', 14],
+    ['南风', '1小时前', '我也喜欢短篇，睡前读完刚好，不会熬夜。', 7],
+    ['书页', '50分钟前', '《麦迪心》结尾那句没说出口的话，我记了好久。', 10],
+    ['小满', '35分钟前', '求更多三万字内的暗恋短篇，最好是完结。', 5],
+    ['橘子汽水', '20分钟前', '同走不出来，已经二刷了，还是很难受。', 4]
+  ]) },
+  { tab: 'follow', avatar: '💬', name: '书荒互助会', badge: '', time: '3小时前', text: '求推荐“先婚后爱 + 都市”的完结文，不要狗血误会，最好双方都长嘴。', tag: '#求书', likes: 15, commentList: cuiMakeComments([
+    ['林间', '2小时前', '强烈推荐《非常关系》，两个人明明在意却装作无所谓，很好看。', 21],
+    ['阿栀', '2小时前', '双方都长嘴这个要求太难得了，先婚后爱最怕误会拖剧情。', 16],
+    ['南风', '1小时前', '可以看看《狐狸精抚养手册》，轻松一点，不虐。', 12],
+    ['橘子汽水', '1小时前', '我喜欢《不听话》，婚后慢慢培养感情那段很自然。', 9],
+    ['青柚', '40分钟前', '楼上几本我都看过，确实沟通顺畅，不憋屈。', 6]
+  ]) },
+  { tab: 'follow', avatar: '🌙', name: '月下读书', badge: '', time: '6小时前', text: '《仙人观我》的师徒线好细腻，仙人跌落凡尘之后反而更像人了。', tag: '#同人', likes: 8, commentList: cuiMakeComments([
+    ['小满', '5小时前', '仙人下凡之后才学会心疼人，这个转变写得很动人。', 13],
+    ['书页', '4小时前', '师徒线最怕写得居高临下，这本还好，是互相救赎。', 10],
+    ['青柚', '3小时前', '我看完只想说，作者真的很懂那种克制的深情。', 8],
+    ['阿栀', '2小时前', '同人里这一版的仙人观我算比较贴合原著气质的。', 7],
+    ['南风', '1小时前', '求原文出处，想补一下原作再来看同人。', 3]
+  ]) },
+  { tab: 'square', avatar: '📚', name: '今晚读什么', badge: '', time: '2小时前', text: '《狐月旧花园》真的好适合夜晚看。旧花园、月光和未寄出的信，氛围感拉满。', tag: '#本周力荐', likes: 24, commentList: cuiMakeComments([
+    ['橘子汽水', '1小时前', '旧花园和未寄出的信，这几个意象一出来我就决定看了。', 20],
+    ['林间', '1小时前', '夜晚读确实更有感觉，月光那条线写得像电影镜头。', 16],
+    ['阿栀', '50分钟前', '氛围感很强，但剧情也不空，情感递进很稳。', 14],
+    ['青柚', '40分钟前', '看完去翻了作者其他文，文笔一直在线。', 11],
+    ['南风', '30分钟前', '我已经加入书架，周末找个晚上慢慢读。', 9],
+    ['小满', '15分钟前', '同感，这种带点遗憾美的故事最耐看。', 5]
+  ]) },
+  { tab: 'square', avatar: '💬', name: '书荒互助会', badge: '', time: '4小时前', text: '求推荐完结甜宠，不要虐，最好有猫！评论区互换书单～', tag: '#求书', likes: 16, commentList: cuiMakeComments([
+    ['书页', '3小时前', '有猫的甜宠首选《猫系男友》，全程无虐，很治愈。', 18],
+    ['小满', '3小时前', '《今天也在装乖》也不错，猫和小孩都超级可爱。', 15],
+    ['青柚', '2小时前', '想要带猫的日常甜文，《遇见你之后》可以看看。', 12],
+    ['橘子汽水', '2小时前', '求互书单，我推荐《先生他太黏人》，完结无虐。', 10],
+    ['南风', '1小时前', '有猫这点太戳我了，蹲一个完整书单。', 8],
+    ['阿栀', '1小时前', '盘一下，喜欢猫的都来评论区集合。', 6]
+  ]) },
+  { tab: 'square', avatar: '🐟', name: '鱼塘管理员', badge: '✓', time: '1小时前', text: '广场新规：发帖请文明讨论，剧透请打标记，书荒求助请写清喜欢的类型。', tag: '#公告', likes: 32, commentList: cuiMakeComments([
+    ['林间', '55分钟前', '支持，剧透打标真的很重要，不然看文体验全没了。', 22],
+    ['阿栀', '50分钟前', '书荒求助写清类型，推荐质量也会高很多。', 17],
+    ['青柚', '40分钟前', '文明讨论这条希望大家都遵守，鱼塘氛围挺好的。', 14],
+    ['书页', '30分钟前', '收到，以后发帖会注意格式。', 9],
+    ['小满', '20分钟前', '管理员辛苦啦，规则清楚一点大家都方便。', 7]
+  ]) },
+  { tab: 'square', avatar: '🍵', name: '绿茶研究所', badge: '', time: '5小时前', text: '《非常关系》里两个人的相处方式太真实了，明明在意却装作无所谓。', tag: '#言情', likes: 18, commentList: cuiMakeComments([
+    ['南风', '4小时前', '明明在意却嘴硬，这种拉扯看得我非常上头。', 19],
+    ['橘子汽水', '3小时前', '他们俩每次假装不在意，其实都在偷偷关注对方。', 15],
+    ['阿栀', '3小时前', '这种成熟期的暧昧比直白表白更有味道。', 12],
+    ['林间', '2小时前', '现实里很多人也是这样，不肯先认输。', 10],
+    ['青柚', '1小时前', '研究所取名也很贴切，这对真的很会装。', 8]
+  ]) },
+  { tab: 'square', avatar: '✍️', name: '写文的小周', badge: '', time: '昨天 21:30', text: '新手作者报到！想问问大家，开头三章怎么留人比较自然？', tag: '#创作讨论', likes: 11, commentList: cuiMakeComments([
+    ['书页', '昨天 22:05', '第一章先抛一个小冲突，比慢慢铺背景更容易留人。', 17],
+    ['林间', '昨天 22:40', '人设要尽快立住，读者得先知道主角为什么值得追。', 13],
+    ['青柚', '今天 08:12', '别急着把所有设定讲完，留点悬念给后面。', 11],
+    ['小满', '今天 09:30', '我个人很吃开篇一个小反转，但不硬凹。', 8],
+    ['阿栀', '今天 10:15', '三章内给一个小高潮，读者会有继续看的动力。', 7]
+  ]) },
+  { tab: 'follow', avatar: '📖', name: '今晚读什么', badge: '', time: '4小时前', text: '重读《绿山墙的安妮》，小时候只觉得安妮话多，现在才看懂她的乐观有多珍贵。', tag: '#经典重读', likes: 13, commentList: cuiMakeComments([
+    ['阿栀', '3小时前', '安妮那种把普通日子过成诗的能力，真的很治愈。', 11],
+    ['小满', '3小时前', '小时候嫌她啰嗦，长大后反而最喜欢她。', 9],
+    ['书页', '2小时前', '绿山墙的风景描写也很有画面感，适合慢慢读。', 7],
+    ['青柚', '1小时前', '准备重刷一遍，谢谢提醒。', 4]
+  ]) },
+  { tab: 'follow', avatar: '💬', name: '书荒互助会', badge: '', time: '5小时前', text: '求悬疑推理向的完结文，不要灵异，逻辑在线、结局能自圆其说就行。', tag: '#求推理', likes: 17, commentList: cuiMakeComments([
+    ['林间', '4小时前', '可以看看《彗星来的那一夜》同人，逻辑线挺扎实。', 14],
+    ['南风', '3小时前', '喜欢封闭空间推理的话，某本短篇集很合适，回头补名字。', 10],
+    ['橘子汽水', '2小时前', '推理文最怕烂尾，结局能收住真的很重要。', 8],
+    ['阿栀', '1小时前', '蹲一个书单，最近正好想看这个类型。', 5]
+  ]) },
+  { tab: 'follow', avatar: '🌙', name: '月下读书', badge: '', time: '7小时前', text: '《不听话》里那种小心翼翼的喜欢写得太好了，连沉默都像在告白。', tag: '#暗恋', likes: 10, commentList: cuiMakeComments([
+    ['青柚', '6小时前', '沉默比台词更有张力，这本真的很会。', 12],
+    ['小满', '5小时前', '暗恋最怕被看穿又希望被看穿，矛盾感写绝了。', 9],
+    ['书页', '4小时前', '我看完直接去补了作者其他短篇。', 6],
+    ['南风', '2小时前', '同意，连呼吸都像在试探。', 4]
+  ]) },
+  { tab: 'follow', avatar: '🐱', name: '长佩扫文小组', badge: '✓', time: '昨天 20:15', text: '《狐月旧花园》的评论区太会形容了：“像一封没有寄出的信”。这句话直接让我入坑。', tag: '#本周力荐', likes: 19, commentList: cuiMakeComments([
+    ['橘子汽水', '昨天 21:00', '这个形容太准了，整本书就是这个气质。', 15],
+    ['阿栀', '昨天 22:10', '旧花园那几章我反复看了两遍，太美了。', 12],
+    ['林间', '今天 08:30', '被评论区种草，已经加入书架。', 8],
+    ['小满', '今天 09:40', '读完记得回来写长评呀。', 5]
+  ]) },
+  { tab: 'square', avatar: '📚', name: '今晚读什么', badge: '', time: '3小时前', text: '周五书单来了：轻松、治愈、不费脑。最近想给自己放个假，大家有推荐的吗？', tag: '#周五书单', likes: 21, commentList: cuiMakeComments([
+    ['青柚', '2小时前', '《非常关系》可以算轻松甜向，看着不累。', 13],
+    ['南风', '2小时前', '推荐《猫系男友》，有猫且全程无虐。', 11],
+    ['书页', '1小时前', '《绿山墙的安妮》也很适合周末慢慢看。', 9],
+    ['小满', '1小时前', '我先蹲一个合集，收藏了。', 6]
+  ]) },
+  { tab: 'square', avatar: '🍵', name: '绿茶研究所', badge: '', time: '6小时前', text: '《非常关系》里最妙的是细节：每次装作不在意，其实都把对方的消息看了三遍。', tag: '#细节控', likes: 16, commentList: cuiMakeComments([
+    ['阿栀', '5小时前', '对，尤其是已读不回那段，太真实了。', 14],
+    ['橘子汽水', '4小时前', '这种嘴硬心软的角色最有吸引力。', 10],
+    ['林间', '3小时前', '研究所每次都能抓到最微妙的点。', 8],
+    ['青柚', '2小时前', '我已经准备二刷找细节了。', 5]
+  ]) },
+  { tab: 'square', avatar: '🐟', name: '鱼塘管理员', badge: '✓', time: '2小时前', text: '本周热门话题：你最近最想安利给别人的一本书是哪本？一句话说明原因。', tag: '#热门话题', likes: 28, commentList: cuiMakeComments([
+    ['书页', '1小时前', '《狐月旧花园》，氛围感太强，像做了一场温柔的梦。', 18],
+    ['小满', '1小时前', '《麦迪心》，短小但后劲很大。', 15],
+    ['阿栀', '50分钟前', '《仙人观我》，师徒线写得克制又深情。', 11],
+    ['南风', '30分钟前', '《不听话》，暗恋描写真的没人能替代。', 8]
+  ]) },
+  { tab: 'square', avatar: '✍️', name: '写文的小周', badge: '', time: '昨天 22:10', text: '书名和封面哪个更重要？我的稿子写完了，但一直纠结标题，想听听读者怎么看。', tag: '#创作讨论', likes: 12, commentList: cuiMakeComments([
+    ['林间', '昨天 23:00', '书名决定第一印象，封面决定要不要点进去，都重要。', 13],
+    ['青柚', '今天 08:20', '作为读者，我先看书名，名字有意思才会看封面。', 10],
+    ['橘子汽水', '今天 09:10', '标题最好能抛出一点悬念，别太直白。', 8],
+    ['阿栀', '今天 10:00', '封面风格要和正文调性一致，不然会劝退。', 6]
+  ]) }
 ];
 
 function cuiEscape(cuiText) {
@@ -65,6 +215,8 @@ function cuiRenderPond(cuiTab) {
   for (var i = 0; i < cuiPosts.length; i++) {
     var p = cuiPosts[i];
     if (p.tab !== cuiTab) continue;
+    var cuiPostIndex = i;
+    var cuiCount = p.commentList.length;
     cuiHtml += '<article class="cui-post-card">';
     cuiHtml += '<div class="cui-post-head"><div class="cui-post-avatar">' + p.avatar + '</div>' +
       '<div class="cui-post-user"><div class="cui-post-name">' + p.name + ' ' + p.badge + '</div>' +
@@ -72,10 +224,55 @@ function cuiRenderPond(cuiTab) {
     cuiHtml += '<div class="cui-post-text">' + p.text + '</div>';
     if (p.tag) cuiHtml += '<span class="cui-post-tag">' + p.tag + '</span>';
     cuiHtml += '<div class="cui-post-actions"><span onclick="cuiLike(this)">👍 ' + p.likes + '</span>' +
-      '<span onclick="alert(\'评论区整理中\')">💬 评论 ' + p.comments + '</span></div>';
-    cuiHtml += '</article>';
+      '<span class="cui-comment-toggle" data-cui-comment-index="' + cuiPostIndex + '" onclick="cuiToggleComments(this, ' + cuiPostIndex + ')">💬 评论 ' + cuiCount + '</span></div>';
+    cuiHtml += '<div class="cui-comment-panel" id="cui-comment-panel-' + cuiPostIndex + '">';
+    for (var j = 0; j < cuiCount; j++) {
+      var c = p.commentList[j];
+      cuiHtml += '<div class="cui-comment-item" onclick="cuiOpenComment(' + cuiPostIndex + ', ' + j + ')">' +
+        '<div class="cui-comment-avatar">' + c.avatar + '</div>' +
+        '<div class="cui-comment-body">' +
+        '<div class="cui-comment-head"><span class="cui-comment-name">' + cuiEscape(c.name) + '</span>' +
+        '<span class="cui-comment-time">' + cuiEscape(c.time) + '</span></div>' +
+        '<div class="cui-comment-text">' + cuiEscape(c.text) + '</div>' +
+        '<div class="cui-comment-likes">👍 ' + c.likes + '</div></div></div>';
+    }
+    cuiHtml += '</div></article>';
   }
   document.getElementById('cui-pond-feed').innerHTML = cuiHtml;
+}
+
+function cuiToggleComments(cuiEl, cuiPostIndex) {
+  var cuiPanel = document.getElementById('cui-comment-panel-' + cuiPostIndex);
+  if (!cuiPanel) return;
+  var cuiOpen = cuiPanel.style.display === 'block';
+
+  var cuiAllPanels = document.querySelectorAll('.cui-comment-panel');
+  for (var i = 0; i < cuiAllPanels.length; i++) cuiAllPanels[i].style.display = 'none';
+
+  var cuiAllButtons = document.querySelectorAll('.cui-comment-toggle');
+  for (var j = 0; j < cuiAllButtons.length; j++) {
+    var cuiIndex = parseInt(cuiAllButtons[j].getAttribute('data-cui-comment-index'), 10);
+    cuiAllButtons[j].textContent = '💬 评论 ' + cuiPosts[cuiIndex].commentList.length;
+  }
+
+  if (!cuiOpen) {
+    cuiPanel.style.display = 'block';
+    cuiEl.textContent = '💬 收起评论';
+  }
+}
+
+function cuiOpenComment(cuiPostIndex, cuiCommentIndex) {
+  var c = cuiPosts[cuiPostIndex].commentList[cuiCommentIndex];
+  if (!c) return;
+  document.getElementById('cui-comment-dialog-name').textContent = c.name;
+  document.getElementById('cui-comment-dialog-time').textContent = c.time;
+  document.getElementById('cui-comment-dialog-text').textContent = c.text;
+  document.getElementById('cui-comment-dialog-likes').textContent = '👍 ' + c.likes + '　💬 1 条回复';
+  document.getElementById('cui-comment-modal').classList.add('active');
+}
+
+function cuiCloseComment() {
+  document.getElementById('cui-comment-modal').classList.remove('active');
 }
 
 function cuiLike(cuiEl) {
@@ -96,7 +293,7 @@ function cuiPublish() {
   if (!cuiText) { alert('先写点内容吧'); return; }
   cuiPosts.unshift({
     tab: cuiCurrentTab, avatar: '😊', name: '轻悦读者', badge: '', time: '刚刚',
-    text: cuiEscape(cuiText).replace(/\n/g, '<br>'), tag: '#我的帖子', likes: 0, comments: 0
+    text: cuiEscape(cuiText).replace(/\n/g, '<br>'), tag: '#我的帖子', likes: 0, commentList: []
   });
   document.getElementById('cui-compose-text').value = '';
   document.getElementById('cui-compose').style.display = 'none';

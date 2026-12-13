@@ -68,3 +68,8 @@
 2026-12-08 | [4张后台截图：仪表盘、小说管理、分类管理、用户管理]（C:\Users\pc\AppData\Local\Temp\image.c8ea16ad24.png；C:\Users\pc\AppData\Local\Temp\image_1.6d9e69b50a.png；C:\Users\pc\AppData\Local\Temp\image_2.9a08f47ab2.png；C:\Users\pc\AppData\Local\Temp\image_3.7c79b9efe2.png） | claude-opus-6
 2026-12-08 | 请在 frontend/search.html 中实现搜索结果关键词高亮：在 cuiRenderSearchResults 渲染小说标题、作者、简介时，把匹配 cuiKeyword 的部分用 <span class="cui-highlight">...</span> 包裹；在同文件的 <style> 中新增 .cui-highlight 样式，背景浅黄、文字深色、圆角 2px。不要改动文件头部注释、接口调用和现有“没有找到相关小说”提示。完成后列出修改位置和验证方法。 | claude-opus-6
 2026-12-08 | 清理并同步 README | claude-opus-6
+2026-12-13 | [3张页面截图：书架页、鱼塘页、个人中心页]（C:\Users\pc\AppData\Local\Temp\image.816eca0b04.png；C:\Users\pc\AppData\Local\Temp\image_1.1312845501.png；C:\Users\pc\AppData\Local\Temp\image_2.2b4438965e.png）把这三张图片的页面完全适配电脑屏幕，占满电脑屏幕 | claude-opus-6
+2026-12-13 | [书架页截图：我的书架标题与书籍卡片]（C:\Users\pc\AppData\Local\Temp\image.576936df5f.png）给这些书放在我的书架那行字下边 | claude-opus-6
+2026-12-13 | 给关注和广场里面多加点评论，并且每个要能点开 | claude-opus-6
+2026-12-13 | 点击一个评论时，其他没点的不要展开，把关注和广场里面的帖子多发几条 | claude-opus-6
+2026-12-13 | [鱼塘页截图：红圈标出展开评论时其他卡片被拉高的空白区域] 展开一条评论时，红圈里的位置不要展开 | claude-opus-6

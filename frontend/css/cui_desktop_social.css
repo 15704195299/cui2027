@@ -1,0 +1,80 @@
+/*
+姓名：【崔溢文】|学号：【24001010122】 |
+时间：2026-12-13 |大模型：claude-opus-6
+书架、鱼塘、个人中心电脑宽屏适配
+*/
+
+@media (min-width: 768px) {
+  .cui-mobile.cui-social-page {
+    max-width: none;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .cui-social-page > .cui-social-header,
+  .cui-social-page > .cui-social-chips,
+  .cui-social-page > .cui-shelf-list,
+  .cui-social-page > .cui-pond-feed,
+  .cui-social-page > .cui-profile-hero,
+  .cui-social-page > .cui-profile-grid-card,
+  .cui-social-page > .cui-profile-card {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: clamp(24px, 4vw, 80px);
+    padding-right: clamp(24px, 4vw, 80px);
+  }
+
+  .cui-profile-grid-card,
+  .cui-profile-card {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .cui-shelf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  .cui-shelf-list > .cui-social-section-title,
+  .cui-shelf-list > .cui-social-empty {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .cui-shelf-item {
+    margin: 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--cui-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .cui-pond-feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  .cui-post-card {
+    margin-bottom: 0;
+  }
+
+  .cui-profile-grid-card {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .cui-tabbar {
+    width: 100%;
+    max-width: none;
+    left: 0;
+    transform: none;
+  }
+}
