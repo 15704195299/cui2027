@@ -8,3 +8,4 @@ node_modules/
 _debug_old.log
 *.pyc
 __pycache__/
+~$*.docx

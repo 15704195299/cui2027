@@ -310,7 +310,19 @@ document.querySelectorAll('.cui-social-tab[data-cui-tab]').forEach(function (el)
   });
 });
 
+function cuiLoadPondDraft() {
+  try {
+    var cuiDraft = localStorage.getItem('cui_pond_draft');
+    if (!cuiDraft) return;
+    document.getElementById('cui-compose-text').value = cuiDraft;
+    document.getElementById('cui-compose').style.display = 'block';
+    localStorage.removeItem('cui_pond_draft');
+    console.log('已载入分享草稿:', cuiDraft);
+  } catch (cuiError) { console.error('载入分享草稿失败:', cuiError); }
+}
+
 cuiRenderPond(cuiCurrentTab);
+cuiLoadPondDraft();
 </script>
 </body>
 </html>

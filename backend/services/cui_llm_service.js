@@ -201,10 +201,104 @@ async function cuiRecommend(cuiPreference, cuiCandidates, cuiLimit) {
   }, cuiLocalRecommend(cuiPreference, cuiCandidates, cuiLimitSafe));
 }
 
+// AI 书友问答：把候选书库摘要装入提示词，返回带可点击书籍的答复
+function cuiBuildAskPrompt(cuiQuestion, cuiBrief) {
+  return '你是轻悦小说书城的书友问答助手，回答要简短、友好、基于下列本站书库。' +
+    '如果推荐书籍，只能从候选列表中选，并在回答里用《书名》标注。' +
+    '候选书籍（id/书名/作者/标签/评分）：' + JSON.stringify(cuiBrief) +
+    '。读者的问题是：' + cuiQuestion;
+}
+
+function cuiLocalAsk(cuiQuestion, cuiCandidates) {
+  var cuiTokens = String(cuiQuestion || '')
+    .split(/[，,、\s;；《》?？吗呢啊的]/)
+    .filter(function (t) { return t.length >= 2; })
+    .slice(0, 8);
+  var cuiScored = cuiCandidates.map(function (cuiBook) {
+    var cuiText = [cuiBook.cui_title, cuiBook.cui_author, cuiBook.cui_tags, cuiBook.cui_intro].join(' ');
+    var cuiHits = cuiTokens.filter(function (t) { return cuiText.indexOf(t) >= 0; });
+    return { book: cuiBook, hits: cuiHits, score: cuiHits.length * 5 + (parseFloat(cuiBook.cui_rating_avg) || 0) };
+  }).sort(function (a, b) { return b.score - a.score; });
+  var cuiTop = cuiScored.filter(function (r) { return r.hits.length > 0; }).slice(0, 3);
+  if (!cuiTop.length) cuiTop = cuiScored.slice(0, 3);
+  var cuiItems = cuiTop.map(function (r) {
+    return {
+      id: r.book.cui_id,
+      title: r.book.cui_title,
+      author: r.book.cui_author,
+      cover: r.book.cui_cover_url,
+      reason: r.hits.length ? '匹配你问的「' + r.hits.join('、') + '」' : '书库高分作品'
+    };
+  });
+  var cuiNames = cuiItems.map(function (x) { return '《' + x.title + '》'; }).join('、');
+  return {
+    answer: '我根据书库内容为你找到这些相关作品：' + cuiNames + '，可以点开看看是否合口味。',
+    source: 'local',
+    items: cuiItems
+  };
+}
+
+function cuiExtractAsked(cuiAnswer, cuiCandidates) {
+  var cuiItems = [];
+  var cuiSeen = {};
+  for (var i = 0; i < cuiCandidates.length && cuiItems.length < 4; i++) {
+    var cuiBook = cuiCandidates[i];
+    if (cuiAnswer.indexOf('《' + cuiBook.cui_title + '》') >= 0 && !cuiSeen[cuiBook.cui_id]) {
+      cuiSeen[cuiBook.cui_id] = 1;
+      cuiItems.push({
+        id: cuiBook.cui_id,
+        title: cuiBook.cui_title,
+        author: cuiBook.cui_author,
+        cover: cuiBook.cui_cover_url,
+        reason: '书中提到，点击查看'
+      });
+    }
+  }
+  return cuiItems;
+}
+
+async function cuiAsk(cuiQuestion, cuiCandidates) {
+  var cuiBrief = cuiCandidates.slice(0, 30).map(function (cuiBook) {
+    return {
+      id: cuiBook.cui_id,
+      title: cuiBook.cui_title,
+      author: cuiBook.cui_author,
+      tags: cuiBook.cui_tags,
+      rating: cuiBook.cui_rating_avg
+    };
+  });
+  var cuiPrompt = cuiBuildAskPrompt(cuiQuestion, cuiBrief);
+  var cuiMessages = [
+    { role: 'system', content: '你是轻悦小说书城的书友问答助手，只回答与本站书库相关的问题，回答控制在 120 字内。' },
+    { role: 'user', content: cuiPrompt }
+  ];
+  var cuiResult = { ok: false, reason: 'LLM_API_KEY_NOT_SET' };
+  if (cuiConfigured()) cuiResult = await cuiChat(cuiMessages);
+  if (!cuiResult.ok && cuiKeylessAvailable()) cuiResult = await cuiKeylessChat(cuiPrompt);
+  var cuiAnswer = cuiResult.ok ? String(cuiResult.content || '').trim() : '';
+  if (cuiAnswer) {
+    var cuiItems = cuiExtractAsked(cuiAnswer, cuiCandidates);
+    if (!cuiItems.length) {
+      var cuiTop = cuiCandidates.slice(0, 2).map(function (cuiBook) {
+        return { id: cuiBook.cui_id, title: cuiBook.cui_title, author: cuiBook.cui_author, cover: cuiBook.cui_cover_url, reason: '书库推荐' };
+      });
+      cuiItems = cuiTop;
+    }
+    return {
+      answer: cuiAnswer.slice(0, 500),
+      source: 'llm',
+      provider: cuiResult.provider || 'configured',
+      items: cuiItems
+    };
+  }
+  return Object.assign({ note: '大模型不可用，已用本地书库匹配：' + cuiResult.reason }, cuiLocalAsk(cuiQuestion, cuiCandidates));
+}
+
 module.exports = {
   cuiConfigured,
   cuiKeylessAvailable,
   cuiRecommend,
+  cuiAsk,
   cuiChat,
   cuiKeylessChat
 };

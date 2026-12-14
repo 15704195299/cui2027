@@ -233,11 +233,13 @@
   <div class="cui-actions-bar">
     <button class="cui-action-btn cui-btn-shelf" id="cui-shelf-btn" onclick="cuiToggleShelf()">❤️ 加入书架</button>
     <button class="cui-action-btn cui-btn-read" onclick="cuiStartRead()">📖 开始阅读</button>
+    <button class="cui-action-btn" onclick="cuiOpenPoster()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#667eea;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">🖼️ 生成海报</button>
   </div>
 </div>
 
 <script src="js/cui_common.js"></script>
 <script src="js/cui_catalog.js"></script>
+<script src="js/cui_poster.js"></script>
 <script>
 CUI.renderCanvas('cui-canvas-bg');
 
@@ -276,6 +278,20 @@ function cuiSetShelfUi(cuiAdded) {
     cuiBtn.style.color = '';
     cuiBtn.style.borderColor = '';
   }
+}
+
+function cuiOpenPoster() {
+  if (!cuiCurrentNovel) { alert('书籍信息加载中，请稍后再试'); return; }
+  var cuiBook = {
+    cui_title: cuiCurrentNovel.cui_title,
+    cui_author: cuiCurrentNovel.cui_author,
+    cui_cover: cuiCurrentNovel.cui_cover || cuiCurrentNovel.cui_cover_url || '',
+    cui_tags: cuiCurrentNovel.cui_tags || [],
+    cui_rating_avg: cuiCurrentNovel.cui_rating_avg || cuiCurrentNovel.cui_rating || 0,
+    cui_word_count: cuiCurrentNovel.cui_word_count || cuiCurrentNovel.cui_words || 0
+  };
+  CuiPoster.open(cuiBook);
+  console.log('生成海报:', cuiBook.cui_title);
 }
 
 function cuiToggleShelf() {

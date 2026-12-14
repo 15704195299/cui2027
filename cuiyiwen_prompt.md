@@ -76,3 +76,4 @@
 2026-12-13 | 处理 font 图标包：移动到 frontend/fonts 并在书架、鱼塘、个人中心页面引用，同时清理 Word 锁文件 | claude-opus-6
 2026-12-13 | 把 @keyframes cui-float 动画改成在首页可见 | claude-opus-6
 2026-12-13 | 新增和编辑之后点保存要出现弹窗 | claude-opus-6
+2026-12-14 | 亮点路线拓展：Canvas 书籍分享海报、书摘/成就一键分享到鱼塘、AI 书友问答助手（含后端接口） | claude-opus-6

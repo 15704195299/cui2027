@@ -27,6 +27,19 @@ const cuiAiController = {
       console.error(cuiError);
       cuiRes(res, 1, cuiError.message);
     }
+  },
+  async cuiAsk(req, res) {
+    try {
+      const cuiQuestion = String((req.body && req.body.question) || '').trim().slice(0, 300);
+      if (!cuiQuestion) return cuiRes(res, 1, '请输入你想问的问题');
+      const cuiCandidates = await cuiNovelModel.cuiList({ limit: 50 });
+      const cuiResult = await cuiLlmService.cuiAsk(cuiQuestion, cuiCandidates);
+      console.log('[AI] question answered:', cuiQuestion, '->', cuiResult.source);
+      cuiRes(res, 0, 'ok', cuiResult);
+    } catch (cuiError) {
+      console.error(cuiError);
+      cuiRes(res, 1, cuiError.message);
+    }
   }
 };
 

@@ -137,3 +137,93 @@ CUI.pageSize = function () {
     CUI.renderTabbar();
   }
 })();
+
+/* ===== AI 书友问答（悬浮组件） ===== */
+CUI.renderAskWidget = function () {
+  if (document.getElementById('cui-ask-fab')) return;
+  var cuiStyle = document.createElement('style');
+  cuiStyle.textContent = [
+    '#cui-ask-fab { position:fixed; right:14px; bottom:150px; z-index:900; width:46px; height:46px; border-radius:50%; border:0; background:#764ba2; color:#fff; font-size:22px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }',
+    '#cui-ask-panel { display:none; position:fixed; right:12px; bottom:204px; z-index:901; width:min(340px,calc(100vw - 24px)); background:#fff; border-radius:14px; padding:14px; box-shadow:0 8px 30px rgba(0,0,0,.25); border:1px solid #eee; }',
+    '#cui-ask-panel h4 { font-size:15px; color:#1a1a2e; margin-bottom:8px; }',
+    '#cui-ask-question { width:100%; min-height:56px; border:1px solid #e0e0e0; border-radius:10px; padding:9px 10px; font-size:13px; font-family:inherit; resize:vertical; outline:none; }',
+    '#cui-ask-question:focus { border-color:#764ba2; }',
+    '#cui-ask-submit { width:100%; margin-top:8px; padding:9px; border:0; border-radius:10px; background:#764ba2; color:#fff; font-weight:700; font-size:13px; cursor:pointer; }',
+    '#cui-ask-submit:disabled { opacity:.5; }',
+    '#cui-ask-result { margin-top:10px; font-size:13px; color:#444; line-height:1.7; max-height:220px; overflow:auto; }',
+    '.cui-ask-book { display:block; padding:8px 10px; margin-top:7px; background:#f6f2fb; border-radius:8px; color:#5b3a8a; text-decoration:none; font-size:12px; }',
+    '@media (min-width:700px) { #cui-ask-fab { right:28px; bottom:86px; } #cui-ask-panel { right:28px; bottom:140px; } }'
+  ].join('\n');
+  document.head.appendChild(cuiStyle);
+
+  var cuiFab = document.createElement('button');
+  cuiFab.id = 'cui-ask-fab';
+  cuiFab.textContent = '💬';
+  cuiFab.title = 'AI 书友问答';
+  cuiFab.setAttribute('aria-label', 'AI 书友问答');
+
+  var cuiPanel = document.createElement('div');
+  cuiPanel.id = 'cui-ask-panel';
+  cuiPanel.innerHTML = '<h4>💬 AI 书友问答 <span style="float:right;cursor:pointer;color:#999;" onclick="CUI.closeAskPanel()">×</span></h4>' +
+    '<textarea id="cui-ask-question" placeholder="例如：有什么治愈的短篇推荐？"></textarea>' +
+    '<button id="cui-ask-submit" onclick="CUI.askBook()">问一问</button>' +
+    '<div id="cui-ask-result">输入问题，书友助手会从本站书库回答。</div>';
+
+  (document.body || document.documentElement).appendChild(cuiFab);
+  (document.body || document.documentElement).appendChild(cuiPanel);
+  cuiFab.addEventListener('click', function () {
+    var cuiOpen = cuiPanel.style.display === 'block';
+    cuiPanel.style.display = cuiOpen ? 'none' : 'block';
+  });
+};
+
+CUI.closeAskPanel = function () {
+  var cuiPanel = document.getElementById('cui-ask-panel');
+  if (cuiPanel) cuiPanel.style.display = 'none';
+};
+
+CUI.askBook = function () {
+  var cuiInput = document.getElementById('cui-ask-question');
+  var cuiResult = document.getElementById('cui-ask-result');
+  var cuiButton = document.getElementById('cui-ask-submit');
+  var cuiQuestion = cuiInput ? cuiInput.value.trim() : '';
+  if (!cuiQuestion) { if (cuiResult) cuiResult.textContent = '请先输入你想问的问题。'; return; }
+  if (cuiButton) cuiButton.disabled = true;
+  if (cuiResult) cuiResult.textContent = '正在思考…';
+  CUI.api('/api/ai/ask', { method: 'POST', body: { question: cuiQuestion } })
+    .then(function (cuiRes) {
+      console.log('AI ask:', cuiRes);
+      if (!cuiResult) return;
+      if (cuiRes.code !== 0) {
+        console.error('AI ask failed:', cuiRes.msg);
+        cuiResult.textContent = cuiRes.msg || '问答失败';
+        return;
+      }
+      var cuiData = cuiRes.data || {};
+      var cuiHtml = '<div>' + CUI.escapeHtml(cuiData.answer || '') + '</div>';
+      if (cuiData.note) cuiHtml += '<div style="color:#999;font-size:11px;">' + CUI.escapeHtml(cuiData.note) + '</div>';
+      (cuiData.items || []).forEach(function (cuiItem) {
+        cuiHtml += '<a class="cui-ask-book" href="detail.html?id=' + encodeURIComponent(cuiItem.id) + '">📖 《' +
+          CUI.escapeHtml(cuiItem.title) + '》 · ' + CUI.escapeHtml(cuiItem.author || '佚名') + ' →</a>';
+      });
+      cuiResult.innerHTML = cuiHtml;
+    })
+    .catch(function (cuiError) {
+      console.error('AI ask error:', cuiError);
+      if (cuiResult) cuiResult.textContent = '网络异常，请稍后重试';
+    })
+    .finally(function () { if (cuiButton) cuiButton.disabled = false; });
+};
+
+CUI.escapeHtml = function (cuiText) {
+  return String(cuiText == null ? '' : cuiText)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+};
+
+(function cuiInitAskWidget() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', CUI.renderAskWidget);
+  } else {
+    CUI.renderAskWidget();
+  }
+})();

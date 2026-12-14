@@ -11,6 +11,10 @@
   <title>详情 - 轻悦小说</title>
   <link rel="stylesheet" href="css/cui_mobile.css">
   <link rel="stylesheet" href="css/cui_social.css">
+  <style>
+    .cui-share-pond { flex: 0 0 auto; padding: 5px 9px; margin-right: 4px; border: 1px solid #d8f1ec; border-radius: 8px; background: #f2fbf9; color: #4bb8af; font-size: 11px; cursor: pointer; }
+    .cui-share-pond:hover { background: #71d6cd; color: #fff; }
+  </style>
 </head>
 <body>
 <div class="cui-mobile cui-social-page">
@@ -145,6 +149,19 @@ var cuiProfileDetailMap = {
   }
 };
 
+function cuiShareToPond(cuiEvent, cuiKey, cuiIndex) {
+  if (cuiEvent && cuiEvent.stopPropagation) cuiEvent.stopPropagation();
+  var cuiItem = (cuiProfileDetailMap[cuiKey] || {}).items[cuiIndex];
+  if (!cuiItem) return;
+  var cuiText = '【' + cuiItem.title + '】' + (cuiItem.desc || '') + '\n来自我的' +
+    (cuiKey === 'notes' ? '读书笔记' : '成就') + '，分享给大家～';
+  try {
+    localStorage.setItem('cui_pond_draft', cuiText);
+    console.log('分享草稿已保存:', cuiText);
+  } catch (cuiError) { console.error('保存分享草稿失败:', cuiError); }
+  CUI.go('pond.html');
+}
+
 function cuiRenderDetail() {
   var cuiKey = new URLSearchParams(location.search).get('key') || 'messages';
   var cuiConf = cuiProfileDetailMap[cuiKey] || cuiProfileDetailMap.messages;
@@ -153,6 +170,7 @@ function cuiRenderDetail() {
   cuiHtml += '<div class="cui-detail-head-title">' + cuiConf.title + '</div>';
   cuiHtml += '<div class="cui-detail-head-desc">' + cuiConf.desc + '</div></div>';
   cuiHtml += '<div class="cui-detail-card">';
+  var cuiCanShare = cuiKey === 'notes' || cuiKey === 'achievements';
   for (var i = 0; i < cuiConf.items.length; i++) {
     var cuiItem = cuiConf.items[i];
     var cuiAttr = cuiItem.link ? ' onclick="CUI.go(\'' + cuiItem.link + '\')"' : '';
@@ -161,6 +179,10 @@ function cuiRenderDetail() {
     cuiHtml += '<div class="cui-detail-item-main">';
     cuiHtml += '<div class="cui-detail-item-title">' + cuiItem.title + '</div>';
     cuiHtml += '<div class="cui-detail-item-desc">' + cuiItem.desc + '</div></div>';
+    if (cuiCanShare) {
+      cuiHtml += '<button class="cui-share-pond" title="分享到鱼塘" onclick="cuiShareToPond(event,\'' +
+        cuiKey + '\',' + i + ')">📤 分享</button>';
+    }
     if (cuiItem.link) cuiHtml += '<span class="cui-profile-arrow">›</span>';
     cuiHtml += '</div>';
   }

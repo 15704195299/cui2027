@@ -235,3 +235,17 @@
 ```
 - 说明：优先使用自有密钥调用 OpenAI 兼容接口；无密钥时真实请求免密钥公开文本模型；两者都失败才回退 source=local。
 - 修改时间：2026-12-07
+
+### POST /api/ai/ask（新增）
+- HTTP方法：POST
+- 请求参数（JSON）：
+```json
+{ "question": "有什么治愈的短篇推荐？" }
+```
+- 响应格式（大模型成功）：
+```json
+{ "code": 0, "msg": "ok", "data": { "answer": "推荐《麦迪心》等治愈短篇。", "source": "llm", "provider": "pollinations", "items": [{ "id": 1, "title": "麦迪心", "author": "试喻诗", "cover": null, "reason": "书中提到，点击查看" }] } }
+```
+- 响应格式（本地回退，source=local，含 note 字段）同上结构。
+- 说明：优先自有密钥，其次免密钥公开模型，均失败则用本地书库关键词匹配回退；answer 中《书名》会映射为可点击书籍。
+- 修改时间：2026-12-14

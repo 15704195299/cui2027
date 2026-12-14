@@ -9,5 +9,6 @@ const cuiCtrl = require('../controllers/cui_ai_controller');
 
 cuiRouter.get('/status', cuiCtrl.cuiStatus);
 cuiRouter.post('/recommend', cuiCtrl.cuiRecommend);
+cuiRouter.post('/ask', cuiCtrl.cuiAsk);
 
 module.exports = cuiRouter;
